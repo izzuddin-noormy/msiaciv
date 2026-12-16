@@ -73,6 +73,9 @@ no build step. `vercel.json` publishes `web/` as is.
 | Schools, teachers, enrolment by district; university academic staff | MOE, MOHE | Science yield, education lens, campuses, universities |
 | Crops by district and state; minerals; forest reserves; fish; timber | DOA, MAFS, JMG, JPSM, DOF via DOSM | Fruit and vegetable resources, Land advisor |
 | Administrative and electoral boundaries (GeoJSON) | DOSM | States, districts, every hex's owner |
+| Oil palm extent 2021, industrial and smallholder (Descals et al. 2024) | CREAF / JRC, Zenodo | Oil palm sites and lenses |
+| Rubber plantations 2021 (Wang et al. 2023, Nature) | RBG Edinburgh et al., Zenodo | Rubber sites and lens |
+| Palm oil mill list with parent companies (Oct 2026) | Procter & Gamble (RSPO disclosure) | Mills labelled by owner group |
 | ETOPO1 relief | NOAA NCEI | Relief, hill-shading, sea depth |
 | WorldCover 2021 v200 (10 m tiles, AWS Open Data) | ESA | Land cover |
 | Natural Earth 1:10m | Natural Earth | Neighbouring countries, rivers, roads, railways |

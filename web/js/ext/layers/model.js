@@ -58,6 +58,10 @@ export const SITE_RULES = {
     minRpx: (p) => (p.rank <= 12 ? 10 : p.rank <= 50 ? 22 : 40),
     size: (tier, Rpx) => clamp(Rpx * [1.0, 0.86, 0.72][tier], 13, [66, 58, 50][tier]),
   },
+  mill: {
+    minRpx: (mi) => (mi.major ? 9 : 16),
+    size: (Rpx) => clamp(Rpx * 0.72, 12, 46),
+  },
   airport: {
     minRpx: (tier) => [10, 15, 22, 36, 36][tier],
     size: (tier, Rpx) => clamp(Rpx * [1.0, 0.86, 0.72, 0.62, 0.62][tier], 12, [62, 54, 46, 40, 40][tier]),
@@ -75,7 +79,7 @@ export const SITE_RULES = {
 export function createModel(w) {
   const m = {
     w, version: 0, data: {},
-    net: null, ports: [], airports: [], installations: [], ranges: [], parks: [], wonders: [], routes: [],
+    net: null, ports: [], airports: [], mills: [], installations: [], ranges: [], parks: [], wonders: [], routes: [],
     rangeById: new Map(),
     _vis: new Map(),
   };
@@ -91,6 +95,11 @@ export function createModel(w) {
         const tier = airportTier(a);
         return { kind: "airport", data: a, cell: a.cell, tier, prio: 400 + tier * 1000 + k, minRpx: SITE_RULES.airport.minRpx(tier), pref: towards(w, a, 30) };
       });
+      // msiaciv: palm oil mills, labelled with their owner group (the biggest groups' mills show first)
+      m.mills = (data?.mills || []).filter(okCell(w)).map((mi, k) => ({
+        kind: "mill", data: { ...mi, short: mi.group_short || mi.group }, cell: mi.cell, prio: 500 + (mi.group_rank || 99) * 10 + k / 1000,
+        minRpx: SITE_RULES.mill.minRpx(mi), pref: 210,
+      }));
     } else if (name === "military") {
       m.installations = (data?.installations || []).filter(okCell(w)).map((f, k) => ({
         kind: "fort", data: f, cell: f.cell, tier: f.tier, fort: fortKind(f.component), prio: 200 + k,
@@ -213,7 +222,7 @@ function chooseCell(m, it, blocked, load) {
 function place(m) {
   const { grid } = m.w;
   const R = grid.R;
-  const all = [...m.wonders, ...m.installations, ...m.ports, ...m.airports].sort((a, b) => a.prio - b.prio);
+  const all = [...m.wonders, ...m.installations, ...m.ports, ...m.airports, ...m.mills].sort((a, b) => a.prio - b.prio);
   const res = m.w.resources?.byCell;
   const blocked = blockedCells(m.w);
   const load = new Map(); // drawCell → sites so far
@@ -257,6 +266,7 @@ export function siteSize(it, Rpx) {
   const k = Rpx >= 16 ? it.k ?? 1 : 1; // zoomed out only one site per hex shows anyway
   if (it.kind === "port") return k * SITE_RULES.port.size(it.tier, Rpx);
   if (it.kind === "airport") return k * SITE_RULES.airport.size(it.tier, Rpx);
+  if (it.kind === "mill") return k * SITE_RULES.mill.size(Rpx);
   if (it.kind === "fort") return k * SITE_RULES.fort.size(it.tier, Rpx);
   return k * SITE_RULES.wonder.size(it.data.rank || 99, Rpx);
 }

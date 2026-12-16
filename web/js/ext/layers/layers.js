@@ -11,6 +11,7 @@ import { drawRoads, drawRail, drawPort, drawAirport, drawTradeRoutes, hitRoute, 
 import { drawFort, drawRestricted, drawProtected, drawWonder, drawPlaque } from "../../render/art/sites.js";
 import { visibleSites, siteSize, hitSites } from "./model.js";
 import { esc } from "../../format.js";
+import { drawIcon } from "../../icons.js";
 
 const inVp = (it, vp, padKm) => it.x > vp.x0 - padKm && it.x < vp.x1 + padKm && it.y > vp.y0 - padKm && it.y < vp.y1 + padKm;
 
@@ -99,6 +100,20 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     hit: (x, y, Rpx) => hitSites(hubs.list(Rpx), x, y, Rpx, grid()),
     tooltip: (it) => moved(it, (it.kind === "port" ? tips.port?.(it.data, m) : tips.airport?.(it.data, m)) ?? null),
   };
+  const mills = {
+    id: "mills", z: 64, minRpx: 9,
+    visible: () => !!on.mills && m.mills.length > 0,
+    sig: ver,
+    list: (Rpx) => visibleSites(m, "mills", m.mills, Rpx),
+    draw(ctx, vp, w, o) {
+      drawSites(ctx, vp, o, mills.list(o.Rpx), (it, size) => {
+        drawIcon(ctx, "r-mill", it.x, it.y, size, { bg: "#3a2f22" });
+      });
+    },
+    warm(ctx, vp, w, o) { mills.draw(ctx, vp, w, o); },
+    hit: (x, y, Rpx) => hitSites(mills.list(Rpx), x, y, Rpx, grid()),
+    tooltip: (it) => moved(it, tips.mill?.(it.data, m) ?? null),
+  };
   const forts = {
     id: "forts", z: 66, minRpx: 8,
     visible: () => !!on.military && m.installations.length > 0,
@@ -153,11 +168,12 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
   };
   const plates = {
     id: "plates", z: 68, minRpx: 30,
-    visible: () => (!!on.wonders && m.wonders.length > 0) || (!!on.military && m.installations.length > 0),
-    sig: () => `v${m.version}|${on.wonders ? 1 : 0}${on.military ? 1 : 0}|${cvKey()}`,
+    visible: () => (!!on.wonders && m.wonders.length > 0) || (!!on.military && m.installations.length > 0) || (!!on.mills && m.mills.length > 0),
+    sig: () => `v${m.version}|${on.wonders ? 1 : 0}${on.military ? 1 : 0}${on.mills ? 1 : 0}|${cvKey()}`,
     draw(ctx, vp, w, o) {
       const list = [];
       if (on.wonders) list.push(...wonders.list(o.Rpx));
+      if (on.mills) list.push(...mills.list(o.Rpx));
       if (on.military && o.Rpx >= 60) list.push(...forts.list(o.Rpx).filter((it) => it.tier === "major"));
       if (list.length) plaques(ctx, vp, o, list);
     },
@@ -221,5 +237,5 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     o.world();
   }
 
-  return [roads, rail, protectedLand, restricted, hubs, forts, wonders, plates, trade];
+  return [roads, rail, protectedLand, restricted, hubs, mills, forts, wonders, plates, trade];
 }

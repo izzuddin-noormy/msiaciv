@@ -17,7 +17,7 @@ from ..core.hexgrid import HexGrid
 from ..core.store import load_interim, write_web
 from .mapkit import DOMAIN_NOTE, percentile_domain
 
-REQUIRES = ["_world", "_economy"]
+REQUIRES = ["_world", "_economy", "_plantations"]
 PRODUCES = ["lenses.json"]
 
 GROUPS = [
@@ -202,6 +202,29 @@ def build() -> None:
         values = [round(sum(pct[k][i] for k in keys) / 100, 2) if owner[i] >= 0 and cover[i] else None for i in range(grid.size)]
         lenses.append({"id": lid, "group": "land", **meta, "unit": "share of land", "format": "pct", "scale": "linear",
                        "higher_is": "neutral", "source": "worldcover", "values": values})
+
+    pl = load_interim("_plantations")
+    palm = [None if v is None else round(v + w, 2) for v, w in zip(pl["palm_industrial"], pl["palm_smallholder"])]
+    lenses.append({"id": "oilpalm", "group": "land", "name": "Oil palm", "icon": "r-oilpalm", "emoji": "🌴",
+                   "unit": "share of the hex", "format": "pct", "scale": "linear", "higher_is": "neutral",
+                   "ramp": ["#f3efe2", "#d6e3b0", "#a6c873", "#6e9e45", "#3f6d28", "#1d3d12"], "source": "oilpalm",
+                   "description": "Share of each hex planted with oil palm, estates and smallholdings together (Descals et al. "
+                   "2024, 10 m satellite map of 2021).", "domain": [0, 1], "values": palm})
+    lenses.append({"id": "estates", "group": "land", "name": "Palm estates", "icon": "r-oilpalm", "emoji": "🏭",
+                   "unit": "share of oil palm that is industrial", "format": "pct", "scale": "linear", "higher_is": "neutral",
+                   "ramp": ["#c9473b", "#e39a6a", "#f2e2c0", "#9cc0d8", "#3f7fb5", "#1d4a7a"], "source": "oilpalm",
+                   "description": "Of the oil palm in each hex, the share in industrial plantations (estates and land schemes) "
+                   "rather than smallholdings. Hexes with under 10% oil palm are left blank.",
+                   "note": "Smallholdings are harder to map from space (about 72% accuracy, against 91% for estates).",
+                   "domain": [0, 1],
+                   "values": [None if v is None or (v + w) < 0.1 else round(v / (v + w), 2)
+                              for v, w in zip(pl["palm_industrial"], pl["palm_smallholder"])]})
+    lenses.append({"id": "rubber", "group": "land", "name": "Rubber", "icon": "r-rubber", "emoji": "🌳",
+                   "unit": "share of the hex", "format": "pct", "scale": "linear", "higher_is": "neutral",
+                   "ramp": ["#f3efe2", "#e8dcc2", "#cdb48a", "#a7855a", "#76583a", "#46331f"], "source": "rubber",
+                   "description": "Share of each hex planted with rubber (Wang et al. 2023, 10 m satellite map of 2021).",
+                   "note": "Rubber looks much like forest from space: treat this as a good estimate.",
+                   "domain": [0, 0.6], "values": pl["rubber"]})
 
     for lens in lenses:
         if "domain" in lens:

@@ -22,6 +22,13 @@ const HUB_NAME = { L: "Large hub", M: "Medium hub", S: "Small hub", N: "Nonhub p
 const PORT_TYPE = { coastal: "Coastal port", great_lakes: "Great Lakes port", inland: "Inland river port" };
 
 export const tips = {
+  mill(mi) {
+    const lines = [`<b>${esc(mi.name)}</b>`, `Owner: ${esc(mi.group || mi.parent || "not published")}`];
+    if (mi.parent && mi.group && mi.parent !== mi.group) lines.push(muted(`Listed parent: ${esc(mi.parent)}`));
+    if (mi.rspo != null) lines.push(mi.rspo ? "RSPO certified" : muted("Not RSPO certified (as listed)"));
+    lines.push(muted(`Palm oil mill, placed at its published coordinates${mi.uml ? ` (UML ${esc(mi.uml)})` : ""}. Source: ${esc((mi.sources || []).join(", "))} mill lists.`));
+    return lines.join("<br>");
+  },
   port(p, m) {
     const yr = p.year ?? "";
     const lines = [

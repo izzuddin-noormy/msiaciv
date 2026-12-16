@@ -13,12 +13,13 @@ from ..core.store import load_interim, write_web
 from ..sources.datagovmy import table
 from .economy import gdp_model, year_of
 
-REQUIRES = ["_world", "_economy", "dgm_gdp", "dgm_land", "dosm_geo"]
+REQUIRES = ["_world", "_economy", "dgm_gdp", "dgm_land", "dosm_geo", "_plantations"]
 PRODUCES = ["resources.json"]
 
 PLANTATION_MIN = 1.5e9   # RM/yr agriculture GDP
 OIL_MIN = 1.0e9          # RM/yr mining GDP
 FRUIT_TOP, VEG_TOP = 12, 10
+PALM_DISTRICT_HA, RUBBER_DISTRICT_HA = 10_000, 5_000
 
 TYPES = [
     {"id": "oil", "name": "Oil & gas", "category": "energy", "emoji": "🛢️", "icon": "r-oil", "color": "#3b3226",
@@ -27,11 +28,16 @@ TYPES = [
      "(DOSM GDP by district, constant 2015 prices): in Malaysia that is oil and gas, onshore terminals and the "
      "offshore fields DOSM attributes to the district. Offshore output DOSM cannot attribute to a district "
      "('Supra') is not shown. Value: the district's mining GDP."},
-    {"id": "plantation", "name": "Plantations", "category": "agri", "emoji": "🌴", "icon": "r-plantation",
-     "color": "#4f7a2a", "unit": "RM/yr agriculture GDP",
-     "description": f"Districts whose agriculture, forestry & fishing GDP is at least RM {PLANTATION_MIN / 1e9:g} "
-     "billion a year (DOSM GDP by district): mostly oil palm, with rubber, timber and fisheries. Value: the "
-     "district's agriculture GDP."},
+    {"id": "oilpalm", "name": "Oil palm", "category": "agri", "emoji": "🌴", "icon": "r-oilpalm", "color": "#2f4a2a",
+     "unit": "ha",
+     "description": "Every district with at least 10,000 ha of oil palm (Descals et al. 2024, 10 m satellite map of "
+     "2021), drawn on its most-planted hex. Value: the district's hectares of oil palm; the detail splits industrial "
+     "estates from smallholdings. The Oil palm lens shows every hex."},
+    {"id": "rubber", "name": "Rubber", "category": "agri", "emoji": "🌳", "icon": "r-rubber", "color": "#3a3428",
+     "unit": "ha",
+     "description": "Every district with at least 5,000 ha of rubber (Wang et al. 2023, 10 m satellite map of 2021), "
+     "drawn on its most-planted hex. Rubber is mostly smallholdings (over 90% of the area, Malaysian Rubber Board). "
+     "Value: the district's hectares of rubber. The Rubber lens shows every hex."},
     {"id": "fruit", "name": "Fruit orchards", "category": "agri", "emoji": "🍈", "icon": "r-fruit", "color": "#c98a2e",
      "unit": "tonnes/yr",
      "description": f"The {FRUIT_TOP} districts producing the most fruit (durian, banana, pineapple, watermelon and "
@@ -72,9 +78,41 @@ def build() -> None:
             continue
         if (secs.get("p2") or 0) >= OIL_MIN:
             add("oil", g, secs["p2"], f"Mining GDP RM {secs['p2'] / 1e9:.1f} bn ({gy}), {k[0]}")
-        if (secs.get("p1") or 0) >= PLANTATION_MIN:
-            add("plantation", g, secs["p1"], f"Agriculture GDP RM {secs['p1'] / 1e9:.1f} bn ({gy}), {k[0]}")
 
+    # One oil palm and one rubber site per district: on its most-planted hex, valued at the district's whole area.
+    pl = load_interim("_plantations")
+    owner, county, geoids = world["owner"], world["county"], world["counties"]
+    from collections import defaultdict
+    agg = defaultdict(lambda: {"pi": 0.0, "ps": 0.0, "rb": 0.0, "best_p": (-1, None), "best_r": (-1, None)})
+    for i, o in enumerate(owner):
+        if o < 0 or pl["palm_industrial"][i] is None or county[i] < 0:
+            continue
+        g = geoids[county[i]]
+        pi, ps, rb = pl["palm_industrial"][i], pl["palm_smallholder"][i], pl["rubber"][i]
+        a_ = agg[g]
+        a_["pi"] += pi; a_["ps"] += ps; a_["rb"] += rb
+        if pi + ps > a_["best_p"][0]:
+            a_["best_p"] = (pi + ps, i)
+        if rb > a_["best_r"][0]:
+            a_["best_r"] = (rb, i)
+    ha = pl["hex_ha"]
+    for g, a_ in agg.items():
+        v = d[g]
+        palm = (a_["pi"] + a_["ps"]) * ha
+        if palm >= PALM_DISTRICT_HA:
+            c = a_["best_p"][1]
+            x, y = xy(c)
+            est = a_["pi"] / (a_["pi"] + a_["ps"])
+            items.append({"type": "oilpalm", "name": v["name"], "x": x, "y": y, "cell": c, "value": round(palm),
+                          "detail": f"≈{palm:,.0f} ha of oil palm in {v['name']}: estates {est:.0%}, smallholdings {1 - est:.0%}",
+                          "estate_share": round(est, 2), "state": v["state"], "cbsa": v.get("cbsa")})
+        rub = a_["rb"] * ha
+        if rub >= RUBBER_DISTRICT_HA:
+            c = a_["best_r"][1]
+            x, y = xy(c)
+            items.append({"type": "rubber", "name": v["name"], "x": x, "y": y, "cell": c, "value": round(rub),
+                          "detail": f"≈{rub:,.0f} ha of rubber in {v['name']} (mostly smallholdings)",
+                          "state": v["state"], "cbsa": v.get("cbsa")})
     prod = table(load_interim("dgm_land"), "crops_district_production")
     py = max(year_of(r["date"]) for r in prod)
     tot = defaultdict(lambda: defaultdict(float))
