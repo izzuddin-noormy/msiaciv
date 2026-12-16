@@ -1,5 +1,5 @@
-data/
-pipeline/
-tests/
-docs/
-*.lock
+/data/
+/pipeline/
+/tests/
+/docs/
+/uv.lock
