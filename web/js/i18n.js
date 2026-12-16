@@ -420,7 +420,7 @@ function phraseTr(s, long) {
 const ENGLISH = /(?<![A-Za-z'’])(the|and|where|what|how|is|are|of|to|in|with|it|its|they|their|for|by|who|from|that|this|on|at|or|not|each|any|than|was|be|can|one)(?![A-Za-z'’])/;
 
 const SHORT = 70;
-const SPLIT = /(?<!\bincl|\bGov|\bal|\be\.g|\bi\.e|\bvs|\bW\.P|\bU\.S|\bno)(?<=[.!?])(\s+)/;
+const SPLIT = /(?<!\b(?:incl|Gov|al|e\.g|i\.e|vs|W\.P|U\.S|no)\.)(?<=[.!?])(\s+)/;
 
 function seg1(seg) {
   const k = seg.trim();
