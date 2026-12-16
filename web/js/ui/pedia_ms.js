@@ -14,7 +14,7 @@ export const BM_TEXT = {
   lenses2: `Setiap heks disampel pada 7 titik. Daerah yang meliputi sebahagian titik itu dianggap meliputi bahagian heks yang
     sama. Daerah yang terlalu kecil untuk mana-mana sampel (Putrajaya) ditambah ke heksnya sendiri. Nilai dipuratakan bagi
     daerah dalam sesebuah heks, diwajarkan mengikut penduduk.`,
-  lenses3: "Petunjuk menunjukkan bilangan heks pada setiap nilai. Halakan atau seret padanya untuk menunjukkan julat itu sahaja di peta.",
+  lenses3: "Petunjuk menunjukkan bilangan heks pada setiap nilai. Tuding atau seret padanya untuk menunjukkan julat itu sahaja di peta.",
   scale: "Skala",
   better: "lebih tinggi lebih baik",
   worse: "lebih tinggi lebih buruk",
@@ -48,12 +48,12 @@ export function bmPages(data, { h2, esc }) {
       heks dimiliki oleh negeri dan daerah yang meliputi sebahagian besarnya, berdasarkan fail sempadan DOSM sendiri. Rupa
       bumi datang daripada sampel ketinggian di dalam setiap heks.</p>
       <p><b>Bandar</b>: Setiap daerah pentadbiran ialah sebuah bandar, dinamakan sempena pekan utamanya. Daerah yang pekannya
-      membentuk satu kawasan bina yang bersambung digabungkan menjadi satu konurbasi: Kuala Lumpur Raya (Lembah Klang: Kuala
+      membentuk satu kawasan terbina yang bersambung digabungkan menjadi satu konurbasi: Kuala Lumpur Raya (Lembah Klang: Kuala
       Lumpur, Petaling, Gombak, Hulu Langat, Klang, Sepang, Putrajaya), Pulau Pinang (George Town dan Seberang Perai), Johor
       Bahru (bersama Kulai) dan Kota Kinabalu (bersama Penampang dan Putatan). Angkanya meliputi seluruh daerah atau
       konurbasi, bukan pekan itu sahaja.</p>
       <h4>Kawalan</h4>
-      <p>Seret atau kekunci anak panah / WASD untuk menggerakkan peta · tatal, +/– atau klik dua kali untuk zum · klik bandar
+      <p>Seret atau kekunci anak panah / WASD untuk menggerakkan peta · skrol, +/– atau klik dua kali untuk zum · klik bandar
       atau negeri untuk membukanya · / atau ⌘K untuk mencari · L untuk menukar kanta · R untuk menunjuk atau menyembunyikan
       sumber asli · ? untuk semua pintasan · Esc untuk menutup.</p>
       <p>Bar alamat sentiasa menyimpan pautan kepada apa yang anda lihat (kanta, pilihan dan paparan); gunakan <i>Kongsi</i>
@@ -73,11 +73,11 @@ export function bmPages(data, { h2, esc }) {
       }).join("")}</table>
       <h4>Taraf hidup</h4>
       <p>Pengangguran = penganggur ÷ tenaga buruh (Survei Tenaga Buruh). Pendapatan ialah pendapatan kasar <i>bulanan</i>
-      isi rumah penengah daripada Survei Pendapatan &amp; Perbelanjaan Isi Rumah; kemiskinan ialah peratusan isi rumah di
+      isi rumah median daripada Survei Pendapatan &amp; Perbelanjaan Isi Rumah; kemiskinan ialah peratusan isi rumah di
       bawah Pendapatan Garis Kemiskinan.</p>`,
     States: () => `
       ${h2("terrain", "🗺️", "Negeri")}
-      <p>Klik mana-mana heks darat tanpa bandar untuk membuka negerinya. Angka sesebuah negeri ialah jumlah dan nilai penengah
+      <p>Klik mana-mana heks darat tanpa bandar untuk membuka negerinya. Angka sesebuah negeri ialah jumlah dan nilai median
       negeri daripada jadual yang sama seperti bandar (${esc(data.nation.vintage)}${data.nation.gdp_vintage ? `; KDNK daripada ${esc(data.nation.gdp_vintage)}` : ""}),
       bukan jumlah bandar-bandarnya, jadi kawasan luar bandar turut dikira.</p>
       <p><b>Kedudukan</b> ("#3 daripada 16") membandingkan 13 negeri dan 3 wilayah persekutuan; 1 ialah yang terbesar.
