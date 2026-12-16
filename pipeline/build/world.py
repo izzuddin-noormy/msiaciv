@@ -89,7 +89,7 @@ WATER_CODES = (0, 80)
 MONTANE_M = 1000
 PCT = {
     "forest": (10, 95), "crop": (40,), "pasture": (), "grass": (30, 100), "shrub": (20,),
-    "wetland": (90, 95), "developed": (50,),
+    "wetland": (90,), "developed": (50,),
 }
 COVER_STEP = 4.0  # map units (~1 km)
 

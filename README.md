@@ -56,7 +56,9 @@ uv run python -m pipeline all          # download → process → build web/data
 uv run python -m unittest discover -s tests
 ```
 
-The site is `web/`: static ES modules and Canvas 2D, no build step. `vercel.json` publishes `web/` as is.
+Everything is standard-library Python except reading the WorldCover GeoTIFF tiles, which needs `rasterio`
+(`uv run --with rasterio python -m pipeline process worldcover`). The site is `web/`: static ES modules and Canvas 2D,
+no build step. `vercel.json` publishes `web/` as is.
 
 ## Data sources
 
@@ -72,7 +74,7 @@ The site is `web/`: static ES modules and Canvas 2D, no build step. `vercel.json
 | Crops by district and state; minerals; forest reserves; fish; timber | DOA, MAFS, JMG, JPSM, DOF via DOSM | Fruit and vegetable resources, Land advisor |
 | Administrative and electoral boundaries (GeoJSON) | DOSM | States, districts, every hex's owner |
 | ETOPO1 relief | NOAA NCEI | Relief, hill-shading, sea depth |
-| WorldCover 2021 | ESA | Land cover |
+| WorldCover 2021 v200 (10 m tiles, AWS Open Data) | ESA | Land cover |
 | Natural Earth 1:10m | Natural Earth | Neighbouring countries, rivers, roads, railways |
 
 ## Reading the map honestly
