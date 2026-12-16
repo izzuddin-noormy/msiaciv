@@ -3,6 +3,11 @@ import { resolveTables } from "../terrain.js";
 import { esc } from "../format.js";
 import { parseHex, luminance } from "../color.js";
 import { icon, glyph } from "./icon.js";
+import { LANG, t as tr } from "../i18n.js";
+import { bmPages, BM_TEXT } from "./pedia_ms.js";
+
+const BM = LANG === "ms";
+const L = (key, en) => (BM && BM_TEXT[key] ? BM_TEXT[key] : en);
 
 const COVER_ICON = { forest_deciduous: "l-forest", forest_evergreen: "l-forest", forest_mixed: "l-forest", cropland: "l-farmland", pasture: "l-farmland", urban: "l-developed" };
 // Glyph colour that reads on a resource medallion (dark on light faces such as nuclear yellow or silver).
@@ -64,14 +69,14 @@ export function initPedia(data) {
         COVER_ICON[x.key] ? icon(COVER_ICON[x.key], "", { size: 15 }) + " " : ""}<b>${esc(x.name)}</b></td><td>${esc(x.rule || "")}</td></tr>`;
       return `
       ${h2("terrain", "🗺️", "Terrain")}
-      <p>Each hex averages the ETOPO1 elevation samples inside it. Relief comes from the mean elevation and roughness
+      <p>${L("terrain", `Each hex averages the ETOPO1 elevation samples inside it. Relief comes from the mean elevation and roughness
       (standard deviation) of those samples; shading comes from elevation differences with neighbouring hexes, lit from the
-      north-west.</p>
+      north-west.`)}</p>
       <h4>${icon("l-forest", "🌲", { size: 16 })} Land cover</h4>
       ${hasCover
-        ? `<p>The base colour of each hex is its dominant land-cover group: the largest group among the land samples inside it.
+        ? `<p>${L("cover", `The base colour of each hex is its dominant land-cover group: the largest group among the land samples inside it.
            Small symbols show the mix: trees scale with the forest share, and fields, reeds, shrubs and grass tufts mark farmland,
-           wetland, scrub and grassland.</p>
+           wetland, scrub and grassland.`)}</p>
            <table>${t.cover.filter((x) => x.id > 0).map(row).join("")}</table>`
         : `<p class="muted">This data build has no land-cover layer yet; land is coloured by elevation.</p>`}
       <h4>Relief</h4>
@@ -79,15 +84,15 @@ export function initPedia(data) {
       <h4>${icon("r-hydro", "💧", { size: 16 })} Water</h4>
       <table>${t.water.filter((x) => x.id > 0).map(row).join("")}</table>
       <h4>Beyond the borders</h4>
-      <p class="muted">Foreign land (Thailand, Indonesia, Singapore, Brunei and the Philippines) is drawn under a light fog:
-      it is shown for context and not mapped in detail.</p>`;
+      <p class="muted">${L("foreign", `Foreign land (Thailand, Indonesia, Singapore, Brunei and the Philippines) is drawn under a light fog:
+      it is shown for context and not mapped in detail.`)}</p>`;
     },
     Lenses: () => `
       ${h2("layers", "▤", "Lenses")}
-      <p>Lenses recolour the map by one measure, built from district data (${esc(data.lenses.vintage)}). Each hex is sampled
+      <p>${L("lenses1", `Lenses recolour the map by one measure, built from district data`)} (${esc(data.lenses.vintage)}). ${L("lenses2", `Each hex is sampled
       at 7 points. A district covering some of them is assumed to cover that share of the hex. Districts too small for any
-      sample (Putrajaya) are added to their own hex. Values are averaged over the districts in a hex, weighted by population.</p>
-      <p>The legend shows how many hexes fall at each value. Hover or drag on it to show only that range on the map.</p>
+      sample (Putrajaya) are added to their own hex. Values are averaged over the districts in a hex, weighted by population.`)}</p>
+      <p>${L("lenses3", `The legend shows how many hexes fall at each value. Hover or drag on it to show only that range on the map.`)}</p>
       ${(data.lenses.groups || [{ id: null, name: "" }]).map((g) => {
         const ls = data.lenses.lenses.filter((l) => !g.id || l.group === g.id);
         if (!ls.length) return "";
@@ -95,8 +100,8 @@ export function initPedia(data) {
           <div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div>
           <h4>${esc(l.name)}</h4><p>${esc(l.description)}<br>
           <i class="le-ramp" style="background:linear-gradient(90deg, ${(l.ramp || []).map(esc).join(",")})"></i>
-          <span class="muted">Scale: ${esc(l.scale)}, ${l.domain[0].toLocaleString()}–${l.domain[1].toLocaleString()} ${esc(l.unit)}${
-            l.higher_is === "good" ? " · higher is better" : l.higher_is === "bad" ? " · higher is worse" : ""}${l.source ? " · " + esc(srcName(l.source)) : ""}</span></p></div></div>`).join("")}`;
+          <span class="muted">${L("scale", "Scale")}: ${esc(l.scale)}, ${l.domain[0].toLocaleString()}–${l.domain[1].toLocaleString()} ${esc(tr(l.unit))}${
+            l.higher_is === "good" ? ` · ${L("better", "higher is better")}` : l.higher_is === "bad" ? ` · ${L("worse", "higher is worse")}` : ""}${l.source ? " · " + esc(srcName(l.source)) : ""}</span></p></div></div>`).join("")}`;
       }).join("")}`,
     Resources: () => {
       const r = data.resources;
@@ -106,9 +111,9 @@ export function initPedia(data) {
       const cats = [...new Set(r.types.map((t) => t.category || "other"))];
       return `
       ${h2("resources", "⛏️", "Resources")}
-      <p>Resources mark the country's biggest power plants, mines and oil &amp; gas fields on the tiles where they are.
+      <p>${L("resources", `Resources mark the country's biggest oil &amp; gas districts, plantations and crops on the tiles where they are.
       Only meaningful sites are shown: each type's threshold is in its description. When zoomed out, a hex shows its
-      highest-ranked resource; zoom in to see more. Press <b>R</b> to show or hide them.</p>
+      highest-ranked resource; zoom in to see more. Press <b>R</b> to show or hide them.`)}</p>
       ${cats.map((c) => `<h4>${esc(CATEGORY[c] || c)}</h4><table class="res-table">
         <tr><th></th><th>Type</th><th>What counts</th><th>Sites</th></tr>
         ${r.types.filter((t) => (t.category || "other") === c).map((t) => `<tr>
@@ -126,6 +131,7 @@ export function initPedia(data) {
         <a href="${esc(s.homepage)}" target="_blank" rel="noopener">homepage</a></span></p>
         <table>${(s.files || []).map((f) => `<tr><td><code>${esc(f.url)}</code></td><td class="muted" style="white-space:nowrap">${esc((f.retrieved || "").slice(0, 10))}<br>${((f.bytes || 0) / 1e6).toFixed(1)} MB</td></tr>`).join("")}</table>`).join("")}`,
   };
+  if (BM) Object.assign(pages, bmPages(data, { h2, esc }));
 
   const show = (name) => {
     if (!pages[name]) name = "About this map";

@@ -97,3 +97,11 @@ Code: MIT ([LICENSE](LICENSE)), © Andrej Karpathy (usaciv) and the msiaciv port
 under CC BY 4.0 (data.gov.my, OpenDOSM); ESA WorldCover (CC BY 4.0); NOAA ETOPO1 and Natural Earth (public domain).
 The look is inspired by turn-based 4X strategy games; every glyph is original and drawn in code. Not affiliated with
 any game publisher or with the Government of Malaysia.
+
+## Languages
+
+The site opens in Bahasa Malaysia; the BM | EN switch in the top bar changes to English (kept in `localStorage`,
+key `msiaciv.lang`). `web/js/i18n.js` translates what reaches the screen (DOM text, tooltips, canvas labels) from an
+English→Malay dictionary plus pattern rules, so the ~40 UI modules stay untouched; the Almanac's main pages have native
+Malay text in `web/js/ui/pedia_ms.js`. Proper names (places, companies, datasets) are not translated, and a long
+technical note with no full translation stays in English rather than being half-translated.
