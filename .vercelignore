@@ -1,0 +1,5 @@
+data/
+pipeline/
+tests/
+docs/
+*.lock

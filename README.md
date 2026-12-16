@@ -1,0 +1,94 @@
+# msiaciv: Malaysia as a strategy game, built from government open data
+
+**Live: [msiaciv.vercel.app](https://msiaciv.vercel.app)**
+
+A port of Andrej Karpathy's [usaciv](https://karpathy.ai/usaciv) to Malaysia. It is a visualizer, not a game: the
+real Malaysia drawn like a turn-based 4X strategy map. Every statistic comes from Malaysian government open data
+([data.gov.my](https://data.gov.my) and [OpenDOSM](https://open.dosm.gov.my)); the base map (relief, land cover,
+coastlines) comes from global public datasets. Every number traces back to its file in the in-app **Almanac**.
+
+The renderer, art, lenses, City View, Advisors and Almanac are Karpathy's code (MIT), unchanged where possible. What
+is new is the data pipeline (`pipeline/sources/`, `pipeline/build/`) and the Malaysian wording.
+
+## What's in it
+
+- **The map.** Peninsular Malaysia, Sarawak, Sabah and Labuan in their true positions, cut into 6 km hexes (12 km
+  corner to corner). Terrain from ETOPO1 relief and ESA WorldCover land cover; borders from DOSM's own boundary files.
+- **States and districts.** The 13 states and 3 federal territories; all 160 administrative districts (daerah).
+- **Cities.** Every district is a town named after its main town (Kinta → Ipoh, Kota Setar → Alor Setar…); districts
+  that form one built-up area are merged into conurbations: Greater Kuala Lumpur (Klang Valley), Penang, Johor Bahru,
+  Kota Kinabalu. 147 cities in all.
+- **Yields.** Gold = GDP (DOSM, constant 2015 ringgit). Food, Production and Services = workers by sector,
+  estimated as sector GDP ÷ DOSM output per worker, scaled to Labour Force Survey employment. Science = school
+  teachers (MOE) + public-university academic staff (MOHE).
+- **Lenses.** Population density, largest ethnic group, median age, growth, non-citizens, birth rate, income,
+  poverty, inequality, spending, unemployment, pupils per teacher, life expectancy, piped water, forest, farmland,
+  built-up.
+- **City View.** Citizens by sector, age and ethnic group; districts (Industrial zone, Commercial hub, Campus,
+  Government plaza, Plantations) from sector location quotients; badges such as *Capital city*, *Oil town*,
+  *Factory town*, *Farm country*.
+- **Resources and wonders.** Oil & gas and plantation districts (DOSM GDP by district), top fruit and vegetable
+  districts (DOA), World Heritage sites, national parks, the five research universities, national landmarks.
+- **Advisors.** Economy, People, Prosperity, Knowledge, Land, Culture and the Explorer.
+
+## Getting the data: bulk files, not the API
+
+data.gov.my offers both. The pipeline uses the **bulk files**:
+
+| | Bulk files (`storage.dosm.gov.my`, `storage.data.gov.my`) | Open API (`api.data.gov.my`) |
+|---|---|---|
+| Rate limit | none stated | 4 requests per minute per API; 429 beyond |
+| A whole dataset | one request | many paged requests (no documented pagination) |
+| Reproducibility | one file, sha256 recorded in `data/raw/<id>/manifest.json` | responses can change |
+| Format | CSV and Parquet | JSON rows |
+
+Each catalogue entry links a complete CSV/Parquet file, so the pipeline downloads one CSV per dataset (standard
+library only, like usaciv). Titles, agencies, caveats and links come from the official catalogue metadata
+([github.com/data-gov-my/datagovmy-meta](https://github.com/data-gov-my/datagovmy-meta)), vendored in
+`pipeline/sources/meta/catalogue.json`, so the Almanac quotes the publisher. The API is only worth it for the
+real-time feeds (GTFS, weather), which this map does not use yet.
+
+## Quick start
+
+```bash
+uv run python -m pipeline serve        # http://127.0.0.1:8765  (web/data is included)
+uv run python -m pipeline all          # download → process → build web/data → check
+uv run python -m unittest discover -s tests
+```
+
+The site is `web/`: static ES modules and Canvas 2D, no build step. `vercel.json` publishes `web/` as is.
+
+## Data sources
+
+| Source | Publisher | Used for |
+|---|---|---|
+| Population by state, district, parliament seat | DOSM | Population, growth, age, ethnic groups |
+| GDP by state and by district, by sector; productivity by state | DOSM | Gold yield, workers by sector, districts, oil & plantation resources |
+| Household Income & Expenditure Survey (district, state, parliament) | DOSM | Income, spending, poverty, inequality |
+| Labour Force Survey (district, state, parliament); wages | DOSM | Employment, unemployment, participation |
+| Basic amenities, internet access | DOSM | Piped water lens |
+| Life expectancy, births, deaths by district; hospital beds | DOSM, JPN, MOH | Health lenses |
+| Schools, teachers, enrolment by district; university academic staff | MOE, MOHE | Science yield, education lens, campuses, universities |
+| Crops by district and state; minerals; forest reserves; fish; timber | DOA, MAFS, JMG, JPSM, DOF via DOSM | Fruit and vegetable resources, Land advisor |
+| Administrative and electoral boundaries (GeoJSON) | DOSM | States, districts, every hex's owner |
+| ETOPO1 relief | NOAA NCEI | Relief, hill-shading, sea depth |
+| WorldCover 2021 | ESA | Land cover |
+| Natural Earth 1:10m | Natural Earth | Neighbouring countries, rivers, roads, railways |
+
+## Reading the map honestly
+
+- **Workers by sector are estimates.** DOSM does not publish employment by sector below the state, so they are
+  derived from sector GDP and output per worker. Gold (GDP) and population are published figures.
+- **District GDP is from 2020.** The latest year is the state's GDP split by each district's 2020 sector shares.
+  Putrajaya's GDP is inside Kuala Lumpur's in DOSM's tables.
+- **Six districts created in 2023–24** (Membakut, Gedong, Sebuyau, Lingga, Pantu, Siburan) are folded into the
+  districts they were carved from, because the boundary file predates them.
+- **Missing stays missing** (null, never 0). Every lens states its caveat.
+- **Wonders and conurbations are rules**, written into the data files and shown in the app.
+
+## Credits and terms
+
+Code: MIT ([LICENSE](LICENSE)), © Andrej Karpathy (usaciv) and the msiaciv port. Data: Malaysian government open data
+under CC BY 4.0 (data.gov.my, OpenDOSM); ESA WorldCover (CC BY 4.0); NOAA ETOPO1 and Natural Earth (public domain).
+The look is inspired by turn-based 4X strategy games; every glyph is original and drawn in code. Not affiliated with
+any game publisher or with the Government of Malaysia.

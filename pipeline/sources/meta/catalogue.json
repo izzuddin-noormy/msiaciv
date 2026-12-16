@@ -1,0 +1,3127 @@
+{
+ "population_state": {
+  "title_en": "Population Table: States",
+  "title_ms": "Jadual Penduduk: Negeri",
+  "description_en": "Population at state level from 1970 to 2026, by sex, age group and ethnic group. The preview table shows data for the latest year only, but you may download the data in full.",
+  "methodology_en": "Values for 1970, 1980, 1991, 2000, 2010 and 2020 are based on adjusted data from the Population Censuses conducted in those years. Values for all other years are intercensal mid-year population estimates. The intercensal estimates were generated using the cohort-component method, which estimates the latest year's population by taking the previous year's value, then adding births, subtracting deaths, and adding net migration. For a deeper understanding of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/population-technotes). Finally, it should be noted that:\n - Data for W.P. Kuala Lumpur is only available from 1980 onwards. Prior to 1980, the population residing in W.P. Kuala Lumpur was counted under Selangor.\n - Data for W.P. Labuan is only available from 1991 onwards. Prior to 1991, the population residing in W.P. Labuan was counted under Sabah.\n - Data for W.P. Putrajaya is only available from 2010 onwards. Prior to 2010, the population residing in W.P. Putrajaya was counted under Selangor.",
+  "caveat_en": "Values for breakdowns may be slightly different to totals when summed, due to rounding to one decimal place. Furthermore, caution should be exercised when using the dataset in full because the granularity of Malaysia's population data has been deepened over the years. Specficially, there are 3 differing ranges of granularity as follows:\n - The data from 1991 onwards is the most granular, with ethnic group breakdowns providing differentiation between Malay and Other Bumiputera, as well as Other Citizen and Other Non-Citizen. Furthermore, the oldest age category is 85+, i.e. 85 years and above.\n - The data from 1980-1990 contains a breakdown by ethnic group, but without differentiation between Malay and Other Bumiputera (i.e. there is only one Bumiputera category), or Other Citizen and Other Non-Citizen (i.e. there is only one residual category, Other). Furthermore, the 85+ age group is not present; the oldest age category is 80+. \n - For data from 1970-1979, there is no breakdown by ethnic group. Furthermore, the 75+, 80+ and 85+ age groups are not present; the oldest age category is 70+.",
+  "data_as_of": "2026",
+  "last_updated": "2026-07-31 12:00",
+  "next_update": "2027-07-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/population/population_state.csv",
+  "link_parquet": "https://storage.dosm.gov.my/population/population_state.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 1970,
+  "dataset_end": 2026,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as this is annual data"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male') or female ('female')"
+   },
+   {
+    "name": "age",
+    "title": "Age Group",
+    "description": "[Categorical] Either all age groups ('overall') or five-year age groups e.g. 0-4, 5-9, 10-14, etc. 85+ is the oldest category."
+   },
+   {
+    "name": "ethnicity",
+    "title": "Ethnic Group",
+    "description": "[Categorical] All ethnic groups ('overall'), Malay ('bumi_malay'), other Bumiputera ('bumi_other'), Chinese ('chinese'), Indian ('indian'), other citizens ('other_citizen'), or non-citizen residents ('other_noncitizen')."
+   },
+   {
+    "name": "population",
+    "title": "Population ('000)",
+    "description": "[Float] Thousands of people ('000 people)"
+   }
+  ],
+  "translations_en": {
+   "date": "Date",
+   "state": "State",
+   "district": "District",
+   "sex": "Sex",
+   "ethnicity": "Ethnic Group",
+   "age": "Age",
+   "population": "Population ('000)",
+   "overall_ethnicity": "All ethnic groups",
+   "bumi_malay": "Malay",
+   "chinese": "Chinese",
+   "indian": "Indian",
+   "bumi_other": "Other Bumiputera",
+   "other_citizen": "Other (citizen)",
+   "other_noncitizen": "Other (non-citizen)",
+   "overall_sex": "Both sexes",
+   "male": "Male",
+   "female": "Female",
+   "overall_age": "All ages",
+   "x": "Age",
+   "y1": "Male",
+   "y2": "Female"
+  }
+ },
+ "population_district": {
+  "title_en": "Population Table: Administrative Districts",
+  "title_ms": "Jadual Penduduk: Daerah Pentadbiran",
+  "description_en": "Population at district level from 2020 to 2026, by sex, age group and ethnic group. The preview table shows data for the latest year only, but you may download the data in full.",
+  "methodology_en": "Values for 2020 are based on adjusted data from the Population Censuses conducted in that year. Values for all other years are intercensal mid-year population estimates. The intercensal estimates were generated using the cohort-component method, which estimates the latest year's population by taking the previous year's value, then adding births, subtracting deaths, and adding net migration. For a deeper understanding of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/population-technotes).",
+  "caveat_en": "Values for breakdowns may be slightly different to totals when summed, due to rounding to one decimal place.",
+  "data_as_of": "2026",
+  "last_updated": "2026-10-07 13:00",
+  "next_update": "2027-10-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/population/population_district.csv",
+  "link_parquet": "https://storage.dosm.gov.my/population/population_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "DISTRICT"
+  ],
+  "dataset_begin": 2020,
+  "dataset_end": 2026,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as this is annual data"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states"
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of 160 administrative districts, including the 4 states (Perlis and the 3 Federal Territories) which do not have subdivisions"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male') or female ('female')"
+   },
+   {
+    "name": "age",
+    "title": "Age Group",
+    "description": "[Categorical] Either all age groups ('overall') or five-year age groups e.g. 0-4, 5-9, 10-14, etc. 85+ is the oldest category."
+   },
+   {
+    "name": "ethnicity",
+    "title": "Ethnic Group",
+    "description": "[Categorical] All ethnic groups ('overall'), Malay ('bumi_malay'), other Bumiputera ('bumi_other'), Chinese ('chinese'), Indian ('indian'), other citizens ('other_citizen'), or non-citizen residents ('other_noncitizen')."
+   },
+   {
+    "name": "population",
+    "title": "Population ('000)",
+    "description": "[Float] Thousands of people ('000 people)"
+   }
+  ],
+  "translations_en": {
+   "date": "Date",
+   "state": "State",
+   "district": "District",
+   "sex": "Sex",
+   "ethnicity": "Ethnic Group",
+   "age": "Age",
+   "population": "Population ('000)",
+   "overall_ethnicity": "All ethnic groups",
+   "bumi_malay": "Malay",
+   "chinese": "Chinese",
+   "indian": "Indian",
+   "bumi_other": "Other Bumiputera",
+   "other_citizen": "Other (citizen)",
+   "other_noncitizen": "Other (non-citizen)",
+   "overall_sex": "Both sexes",
+   "male": "Male",
+   "female": "Female",
+   "overall_age": "All ages",
+   "x": "Age",
+   "y1": "Male",
+   "y2": "Female"
+  }
+ },
+ "population_malaysia": {
+  "title_en": "Population Table: Malaysia",
+  "title_ms": "Jadual Penduduk: Malaysia",
+  "description_en": "Population at national level from 1970 to 2026, by sex, age group and ethnic group. The preview table shows data for the latest year only, but you may download the data in full.",
+  "methodology_en": "Values for 1970, 1980, 1991, 2000, 2010 and 2020 are based on adjusted data from the Population Censuses conducted in those years. Values for all other years are intercensal mid-year population estimates. The intercensal estimates were generated using the cohort-component method, which estimates the latest year's population by taking the previous year's value, then adding births, subtracting deaths, and adding net migration. For a deeper understanding of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/population-technotes).",
+  "caveat_en": "Values for breakdowns may be slightly different to totals when summed, due to rounding to one decimal place. Furthermore, caution should be exercised when using the dataset in full because the granularity of Malaysia's population data has been deepened over the years. Specficially, there are 3 differing ranges of granularity as follows:\n - The data from 1991 onwards is the most granular, with ethnic group breakdowns providing differentiation between Malay and Other Bumiputera, as well as Other Citizen and Other Non-Citizen. Furthermore, the oldest age category is 85+, i.e. 85 years and above.\n - The data from 1980-1990 contains a breakdown by ethnic group, but without differentiation between Malay and Other Bumiputera (i.e. there is only one Bumiputera category), or Other Citizen and Other Non-Citizen (i.e. there is only one residual category, Other). Furthermore, the 85+ age group is not present; the oldest age category is 80+. \n - For data from 1970-1979, there is no breakdown by ethnic group. Furthermore, the 75+, 80+ and 85+ age groups are not present; the oldest age category is 70+.",
+  "data_as_of": "2026",
+  "last_updated": "2026-07-31 12:00",
+  "next_update": "2027-07-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/population/population_malaysia.csv",
+  "link_parquet": "https://storage.dosm.gov.my/population/population_malaysia.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL"
+  ],
+  "dataset_begin": 1970,
+  "dataset_end": 2026,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as this is annual data"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male') or female ('female')"
+   },
+   {
+    "name": "age",
+    "title": "Age Group",
+    "description": "[Categorical] Either all age groups ('overall') or five-year age groups e.g. 0-4, 5-9, 10-14, etc. 85+ is the oldest category."
+   },
+   {
+    "name": "ethnicity",
+    "title": "Ethnic Group",
+    "description": "[Categorical] All ethnic groups ('overall'), Malay ('bumi_malay'), other Bumiputera ('bumi_other'), Chinese ('chinese'), Indian ('indian'), other citizens ('other_citizen'), or non-citizen residents ('other_noncitizen')."
+   },
+   {
+    "name": "population",
+    "title": "Population ('000)",
+    "description": "[Float] Thousands of people ('000 people)"
+   }
+  ],
+  "translations_en": {
+   "date": "Date",
+   "state": "State",
+   "district": "District",
+   "sex": "Sex",
+   "ethnicity": "Ethnic Group",
+   "age": "Age",
+   "population": "Population ('000)",
+   "overall_ethnicity": "All ethnic groups",
+   "bumi_malay": "Malay",
+   "chinese": "Chinese",
+   "indian": "Indian",
+   "bumi_other": "Other Bumiputera",
+   "other_citizen": "Other (citizen)",
+   "other_noncitizen": "Other (non-citizen)",
+   "overall_sex": "Both sexes",
+   "male": "Male",
+   "female": "Female",
+   "overall_age": "All ages",
+   "x": "Age",
+   "y1": "Male",
+   "y2": "Female"
+  }
+ },
+ "population_parlimen": {
+  "title_en": "Population Table: Parliamentary Constituencies",
+  "title_ms": "Jadual Penduduk: Kawasan Parlimen",
+  "description_en": "Population at parliamentary constituency level from 2020 to 2022, with breakdowns by sex and nationality. The preview table shows data for the latest year only, but you may download the data in full.",
+  "methodology_en": "The 222 parliamentary constituencies enumerated in this dataset are based on the most recent electoral boundaries per the redelineation exercises in 2015 (Sabah), 2017 (Sarawak) and 2018 (Peninsular Malaysia). Values for 2020 are based on adjusted data from the Population Census conducted in that year. Values for all other years are intercensal mid-year population estimates. The intercensal estimates were generated using the cohort-component method, which estimates the latest year's population by taking the previous year's value, then adding births, subtracting deaths, and adding net migration. For a deeper understanding of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/population-technotes).",
+  "caveat_en": "Values for breakdowns may be slightly different to totals when summed, due to rounding to one decimal place.",
+  "data_as_of": "2024",
+  "last_updated": "2025-10-31 13:00",
+  "next_update": "2026-10-31 13:00",
+  "link_csv": "https://storage.dosm.gov.my/population/population_parlimen.csv",
+  "link_parquet": "https://storage.dosm.gov.my/population/population_parlimen.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "PARLIMEN"
+  ],
+  "dataset_begin": 2020,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as this is annual data"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states"
+   },
+   {
+    "name": "parlimen",
+    "title": "Parliament",
+    "description": "[Categorical] One of 222 parliamentary constituencies"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male') or female ('female')"
+   },
+   {
+    "name": "age",
+    "title": "Age Group",
+    "description": "[Categorical] Only data for all age groups ('overall') is available for now; the column is included to allow for expansion in future."
+   },
+   {
+    "name": "ethnicity",
+    "title": "Ethnic Group",
+    "description": "[Categorical] All ethnic groups ('overall'), citizen ('citizen'), or non-citizen residents ('other_noncitizen')."
+   },
+   {
+    "name": "population",
+    "title": "Population ('000)",
+    "description": "[Float] Thousands of people ('000 people)"
+   }
+  ],
+  "translations_en": {
+   "date": "Date",
+   "state": "State",
+   "parlimen": "Parliament",
+   "sex": "Sex",
+   "ethnicity": "Ethnic Group",
+   "age": "Age",
+   "population": "Population ('000)",
+   "overall_ethnicity": "All ethnic groups",
+   "bumi_malay": "Malay",
+   "chinese": "Chinese",
+   "indian": "Indian",
+   "bumi_other": "Other Bumiputera",
+   "other_citizen": "Other (citizen)",
+   "other_noncitizen": "Other (non-citizen)",
+   "overall_sex": "Both sexes",
+   "male": "Male",
+   "female": "Female",
+   "overall_age": "All ages",
+   "x": "Age",
+   "y1": "Male",
+   "y2": "Female"
+  }
+ },
+ "population_dun": {
+  "title_en": "Population Table: State Legislative Assemblies (DUNs)",
+  "title_ms": "Jadual Penduduk: Dewan Undangan Negeri (DUN)",
+  "description_en": "Population at state legislative assembly (DUN) level from 2020 to 2022, with breakdowns by sex and nationality. The preview table shows data for the latest year only, but you may download the data in full.",
+  "methodology_en": "The 600 DUNs enumerated in this dataset are based on the most recent electoral boundaries per the redelineation exercises in 2015 (Sabah), 2017 (Sarawak) and 2018 (Peninsular Malaysia). Values for 2020 are based on adjusted data from the Population Census conducted in that year. Values for all other years are intercensal mid-year population estimates. The intercensal estimates were generated using the cohort-component method, which estimates the latest year's population by taking the previous year's value, then adding births, subtracting deaths, and adding net migration. For a deeper understanding of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/population-technotes).",
+  "caveat_en": "Values for breakdowns may be slightly different to totals when summed, due to rounding to one decimal place.",
+  "data_as_of": "2024",
+  "last_updated": "2025-10-31 13:00",
+  "next_update": "2026-10-31 13:00",
+  "link_csv": "https://storage.dosm.gov.my/population/population_dun.csv",
+  "link_parquet": "https://storage.dosm.gov.my/population/population_dun.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "DUN"
+  ],
+  "dataset_begin": 2020,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as this is annual data"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 13 states; the 3 federal territories are not present in this dataset because they do not have state legislative assemblies."
+   },
+   {
+    "name": "parlimen",
+    "title": "Parliament",
+    "description": "[Categorical] One of 209 parliamentary constituencies; the remaining 13 constituencies in the 3 federal territories are not present in this dataset because they do not contain state legislative assemblies."
+   },
+   {
+    "name": "dun",
+    "title": "DUN",
+    "description": "[Categorical] One of 600 DUNs; for the avoidance of doubt, every DUN is a subset of exactly 1 Parliament (in geographical terms: every DUN is enclaved within a Parliament)."
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male') or female ('female')"
+   },
+   {
+    "name": "age",
+    "title": "Age Group",
+    "description": "[Categorical] Only data for all age groups ('overall') is available for now; the column is included to allow for expansion in future."
+   },
+   {
+    "name": "ethnicity",
+    "title": "Ethnic Group",
+    "description": "[Categorical] All ethnic groups ('overall'), citizen ('citizen'), or non-citizen residents ('other_noncitizen')."
+   },
+   {
+    "name": "population",
+    "title": "Population ('000)",
+    "description": "[Float] Thousands of people ('000 people)"
+   }
+  ],
+  "translations_en": {
+   "date": "Date",
+   "state": "State",
+   "parlimen": "Parliament",
+   "dun": "DUN",
+   "sex": "Sex",
+   "ethnicity": "Ethnic Group",
+   "age": "Age",
+   "population": "Population ('000)",
+   "overall_ethnicity": "All ethnic groups",
+   "bumi_malay": "Malay",
+   "chinese": "Chinese",
+   "indian": "Indian",
+   "bumi_other": "Other Bumiputera",
+   "other_citizen": "Other (citizen)",
+   "other_noncitizen": "Other (non-citizen)",
+   "overall_sex": "Both sexes",
+   "male": "Male",
+   "female": "Female",
+   "overall_age": "All ages",
+   "x": "Age",
+   "y1": "Male",
+   "y2": "Female"
+  }
+ },
+ "gdp_state_real_supply": {
+  "title_en": "Annual Real GDP by State & Economic Sector",
+  "title_ms": "KDNK Sebenar Tahunan mengikut Negeri & Sektor Ekonomi",
+  "description_en": "Annual state-level gross domestic product (GDP) at constant 2015 prices for the 5 main economic sectors.",
+  "methodology_en": "Gross domestic product (GDP) is the total value of goods and services produced within that year, after deducting the cost of goods and services used in production, but before deducting the consumption of fixed capital. In Malaysia, GDP is estimated in compliance with the [System of National Accounts (2008)](https://storage.dosm.gov.my/technotes/sna_2008.pdf).\n\nIn general, GDP can be measured via 3 approaches, namely production, expenditure, and income. Because the measurement employs double entry accounting, the overall value must be the same across all 3 approaches. However, the different approaches allow GDP to be analysed in different ways. The GDP estimates in this dataset were produced using the production method (also known as the value added approach), which allows insight into the specific contribution of each economic sector. For that reason, the results of the production approach are often referenced in economic writing as supply-side GDP. The values were measured at constant 2015 prices, i.e. with price effects removed relative to a base year (2015 = 100). For a full description of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/gdp-technotes).",
+  "caveat_en": "There are several caveats to note:\n- Values for W.P. Putrajaya are subsumed under values for W.P. Kuala Lumpur due to difficulty in separating the attribution of economic value.\n- Values for 2022 and 2023 may be revised in future releases.\n- The sum of GDP for all sectors may not always equal to the values for overall GDP because of independent rounding to one decimal place. However, the differences are not obvious.",
+  "data_as_of": "2025",
+  "last_updated": "2026-07-01 12:30",
+  "next_update": "2027-07-01 12:30",
+  "link_csv": "https://storage.dosm.gov.my/gdp/gdp_state_real_supply.csv",
+  "link_parquet": "https://storage.dosm.gov.my/gdp/gdp_state_real_supply.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 2015,
+  "dataset_end": 2025,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "series",
+    "title": "Series Type",
+    "description": "[String] Series type, either absolute values ('abs') or annual growth ('growth_yoy')"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 15 states (W.P. Putrajaya is subsumed under W.P. Kuala Lumpur), or 'Supranational', which is a catch-all category for GDP data that cannot be attributed to a specific state, especially in the mining and quarrying sector."
+   },
+   {
+    "name": "sector",
+    "title": "Economic Sector",
+    "description": "[String] Code for the economic sector, to be mapped using the [Lookup Table](https://open.dosm.gov.my/data-catalogue/gdp_lookup). The lookup table will give you the English and Malay definitions."
+   },
+   {
+    "name": "value",
+    "title": "Value",
+    "description": "[Float] Either the value of GDP in RM millions (for rows with series type 'abs') or GDP growth as a percentage (for rows with series type 'growth_yoy')"
+   }
+  ],
+  "translations_en": {
+   "series": "Series Type",
+   "date": "Date",
+   "state": "State",
+   "sector": "Sector",
+   "value": "Value",
+   "abs": "RM million",
+   "growth-yoy": "Annual growth (%)",
+   "gdp": "GDP",
+   "x": "Date",
+   "y1": "Value",
+   "p0": "Overall GDP",
+   "p1": "Agriculture",
+   "p2": "Mining & Quarrying",
+   "p3": "Manufacturing",
+   "p4": "Construction",
+   "p5": "Services",
+   "p6": "Import Duties"
+  }
+ },
+ "gdp_district_real_supply": {
+  "title_en": "Annual Real GDP by District & Economic Sector",
+  "title_ms": "KDNK Sebenar Tahunan mengikut Daerah & Sektor Ekonomi",
+  "description_en": "Annual district-level gross domestic product (GDP) at constant 2015 prices for the 5 main economic sectors.",
+  "methodology_en": "Gross domestic product (GDP) is the total value of goods and services produced within that year, after deducting the cost of goods and services used in production, but before deducting the consumption of fixed capital. In Malaysia, GDP is estimated in compliance with the [System of National Accounts (2008)](https://storage.dosm.gov.my/technotes/sna_2008.pdf).\n\nIn general, GDP can be measured via 3 approaches, namely production, expenditure, and income. Because the measurement employs double entry accounting, the overall value must be the same across all 3 approaches. However, the different approaches allow GDP to be analysed in different ways. The GDP estimates in this dataset were produced using the production method (also known as the value added approach), which allows insight into the specific contribution of each economic sector. For that reason, the results of the production approach are often referenced in economic writing as supply-side GDP. The values were measured at constant 2015 prices, i.e. with price effects removed relative to a base year (2015 = 100). For a full description of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/gdp-technotes).",
+  "caveat_en": "There are several caveats to note:\n- Values for W.P. Putrajaya are subsumed under values for W.P. Kuala Lumpur due to difficulty in separating the attribution of economic value.\n- Sectoral values of less than RM 5 million are intentionally nulled; these are different from values which are explicitly enumerated as 0.\n- The sum of GDP for all sectors may not always equal to the values for overall GDP because of independent rounding to one decimal place. However, the differences are not obvious.",
+  "data_as_of": "2020",
+  "last_updated": "2024-11-02 12:00",
+  "next_update": "2025-11-02 12:00",
+  "link_csv": "https://storage.dosm.gov.my/gdp/gdp_district_real_supply.csv",
+  "link_parquet": "https://storage.dosm.gov.my/gdp/gdp_district_real_supply.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2015,
+  "dataset_end": 2020,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "series",
+    "title": "Series Type",
+    "description": "[String] Series type, either absolute values ('abs') or annual growth ('growth_yoy')"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 15 states (W.P. Putrajaya is subsumed under W.P. Kuala Lumpur), or 'Supranational', which is a catch-all category for GDP data that cannot be attributed to a specific state, especially in the mining and quarrying sector."
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of 160 administrative districts, including the 4 states (Perlis and the 3 Federal Territories) which do not have subdivisions. For Sabah and Sarawak, an additional district called 'Supra' is included to capture petroleum & condensate and natural gas activities that cannot be attributed to a specific district."
+   },
+   {
+    "name": "sector",
+    "title": "Economic Sector",
+    "description": "[String] Code for the economic sector, to be mapped using the [Lookup Table](https://open.dosm.gov.my/data-catalogue/gdp_lookup). The lookup table will give you the English and Malay definitions."
+   },
+   {
+    "name": "value",
+    "title": "Value",
+    "description": "[Float] Either the value of GDP in RM millions (for rows with series type 'abs') or GDP growth as a percentage (for rows with series type 'growth_yoy')"
+   }
+  ],
+  "translations_en": {
+   "series": "Series Type",
+   "date": "Date",
+   "state": "State",
+   "district": "District",
+   "sector": "Sector",
+   "value": "Value",
+   "abs": "RM million",
+   "growth-yoy": "Annual growth (%)",
+   "supra": "Supra",
+   "gdp": "GDP",
+   "x": "Date",
+   "y1": "Value",
+   "p0": "Overall GDP",
+   "p1": "Agriculture",
+   "p2": "Mining & Quarrying",
+   "p3": "Manufacturing",
+   "p4": "Construction",
+   "p5": "Services",
+   "p6": "Import Duties"
+  }
+ },
+ "gdp_gni_annual_nominal": {
+  "title_en": "Annual Nominal GDP & GNI: 1947 to Present",
+  "title_ms": "KDNK & PNK Sebenar Tahunan: 1947 sehingga Kini",
+  "description_en": "Long time series of annual nominal gross domestic product (GDP) and gross national income (GNI), including per capita values.",
+  "methodology_en": "Gross domestic product (GDP) is the total value of goods and services produced within that year, after deducting the cost of goods and services used in production, but before deducting the consumption of fixed capital. In Malaysia, GDP is estimated in compliance with the [System of National Accounts (2008)](https://storage.dosm.gov.my/technotes/sna_2008.pdf). Gross national income (GNI) is derived as GDP plus net factor incomes from abroad. For a full description of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/gdp-technotes).",
+  "caveat_en": "Values for 1954 are not available as data for that year was not collected. GDP and GNI values for 2022 and 2023 may be revised in future releases. Furthermore, per capita values will be revised in parallel with any published revisions to [Malaysia's population data](https://open.dosm.gov.my/data-catalogue/population_malaysia). Finally, it should be noted that the scope of 'national' changes across the time series, as follows:\n - Values for 1947-53 refer to the Federation of Malaya and Singapore.\n - Values for 1955-59 refer to the Federation of Malaya (which included Singapore).\n - Values for 1960-62 refer to Peninsular Malaysia only (i.e. excluding Singapore).\n - Values from 1963 onwards refer to Malaysia as currently defined, including Sabah and Sarawak, and excluding Singapore.",
+  "data_as_of": "2025",
+  "last_updated": "2026-02-13 12:00",
+  "next_update": "2027-02-12 12:00",
+  "link_csv": "https://storage.dosm.gov.my/gdp/gdp_gni_annual_nominal.csv",
+  "link_parquet": "https://storage.dosm.gov.my/gdp/gdp_gni_annual_nominal.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL"
+  ],
+  "dataset_begin": 1947,
+  "dataset_end": 2025,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "series",
+    "title": "Series Type",
+    "description": "[String] Series type, either absolute values ('abs') or annual growth ('growth_yoy')"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "gdp",
+    "title": "GDP",
+    "description": "[Float, RM mil] The total value of goods and services produced within that year, after deducting the cost of goods and services used in production, but before deducting the consumption of fixed capital. The values are at current prices."
+   },
+   {
+    "name": "gni",
+    "title": "GNI",
+    "description": "[Float, RM mil] The total value of the production of the nationals of the country, whether they are in residence in Malaysia or not. Mechnically, it is defined as GDP plus net factor incomes from abroad. The values are at current prices for that year."
+   },
+   {
+    "name": "gdp_capita",
+    "title": "GDP per Capita",
+    "description": "[Float, RM] The ratio of GDP to the total population of Malaysia in that year"
+   },
+   {
+    "name": "gni_capita",
+    "title": "GNI per Capita",
+    "description": "[Float, RM] The ratio of GNI to the total population of Malaysia in that year"
+   }
+  ],
+  "translations_en": {
+   "series": "Series Type",
+   "date": "Date",
+   "abs": "Absolute values",
+   "growth-yoy": "Year-on-year growth",
+   "growth-mom": "Month-on-month growth",
+   "gdp": "GDP",
+   "gni": "GNI",
+   "gdp_capita": "GDP per capita",
+   "gni_capita": "GNI per capita",
+   "x": "Date",
+   "y1": "Value"
+  }
+ },
+ "productivity_state": {
+  "title_en": "Annual Productivity by State",
+  "title_ms": "Produktiviti Tahunan mengikut Negeri",
+  "description_en": "Annual labour productivity by state and main economic sector, measured as value added per employed person.",
+  "methodology_en": "Labour productivity by state is measured as value added per employed person: GDP by state and main economic sector at constant 2015 prices (to strip out the effects of inflation), divided by the number of employed persons in that state and sector.\n\nEmployed persons by state and sector are estimated by combining two sources: the Labour Force Survey, which covers the informal (household) sector, and the Economic Census (2015 and 2022), which covers the formal sector. Each source's share of total employed persons is interpolated for the years between the censuses (2016-2021) and extrapolated for the years after the latest census (2023 onwards), then applied to estimate total employed persons in each main sector. Mining and quarrying is estimated separately.\n\n'Supra' covers production activities whose centre of economic interest spans several states, and so cannot be attributed to any one of them; in Malaysia, these are in the mining and quarrying sector. For further detail on the concepts used, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/productivity).",
+  "caveat_en": "Although this indicator is classified as a measure of *labour* productivity, it does not refer to any notion of intrinsic labour capacity. In technical terms, it is a Single Factor Productivity measure, which implicitly includes the contributions of all other factors of production. This matters especially when comparing states: a state whose output is capital-intensive (e.g. mining in Sabah and Sarawak, or manufacturing in Terengganu) will record high value added per worker regardless of how 'hardworking' or 'skilled' its labour force is.\n\nValue added per employed person is not available for mining and quarrying in W.P. Labuan and W.P. Putrajaya; those rows are omitted. Annual growth is computed from the levels and rounded to 1 decimal place. Data may be revised in subsequent releases, in line with revisions to GDP by state and to employment estimates.",
+  "data_as_of": "2025",
+  "last_updated": "2026-10-29 12:30",
+  "next_update": "2027-10-29 12:30",
+  "link_csv": "https://storage.dosm.gov.my/labour/productivity_state.csv",
+  "link_parquet": "https://storage.dosm.gov.my/labour/productivity_state.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE",
+   "NATIONAL"
+  ],
+  "dataset_begin": 2015,
+  "dataset_end": 2025,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "series",
+    "title": "Series Type",
+    "description": "[String] Series type, either absolute values ('abs') or year-on-year growth ('growth_yoy')"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[String] One of the 16 states, 'Supra' (production activities that cannot be attributed to any one state), or 'Malaysia' for the national total"
+   },
+   {
+    "name": "sector",
+    "title": "Economic Sector",
+    "description": "[String] Code for the economic sector, to be mapped using the [Lookup Table](https://open.dosm.gov.my/data-catalogue/productivity_lookup): 'p0' (whole economy), 'p1' (agriculture), 'p2' (mining and quarrying), 'p3' (manufacturing), 'p4' (construction) or 'p5' (services)"
+   },
+   {
+    "name": "output_employment",
+    "title": "Output per Worker",
+    "description": "[Float] Either value added per employed person in RM at constant 2015 prices (for rows with series type 'abs') or its annual growth as a percentage (for rows with series type 'growth_yoy')"
+   }
+  ],
+  "translations_en": {
+   "series": "Series Type",
+   "date": "Date",
+   "state": "State",
+   "sector": "Economic Sector",
+   "output_employment": "Output per Worker",
+   "abs": "Absolute Values",
+   "growth-yoy": "Year-on-Year Growth",
+   "x": "Date",
+   "y1": "Value",
+   "p0": "Whole Economy",
+   "p1": "Agriculture",
+   "p2": "Mining and quarrying",
+   "p3": "Manufacturing",
+   "p4": "Construction",
+   "p5": "Services"
+  }
+ },
+ "hh_income_district": {
+  "title_en": "Household Income by Administrative District",
+  "title_ms": "Pendapatan Isi Rumah Mengikut Daerah Pentadbiran",
+  "description_en": "Mean and median gross monthly household income by administrative district from 2019 to 2024.",
+  "methodology_en": "Data on individual salaries and wages [in the formal economy](https://open.dosm.gov.my/dashboard/formal-sector-wages) is easy to obtain from administrative records. However, data on household income is more difficult to tabulate, as it requires the correct definition of a statistical household, as well as the inclusion of non-salary sources of income such as property income, dividends, and interest. For this reason, it requires the use of a representative survey or census.\n\n In Malaysia, data on household income (as well as expenditure and access to basic amenities) is collected through the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. The data shown here was tabulated from household-level HIES records spanning 1970 to 2024 (the latest edition). For a full description of the methodology, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "This data presents nominal values, i.e. they have not been adjusted for inflation. Furthermore, district-level data is only published from 2019 (relative to [state-level data](https://open.dosm.gov.my/data-catalogue/hh_income_state) which is available from 1970) as prior HIES samples were not sufficient to support district-level granularity.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_income_district.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_income_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "DISTRICT"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, including the 3 Federal Territories"
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of 160 administrative districts, including the 4 states (Perlis and the 3 Federal Territories) which do not have subdivisions"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "income_mean",
+    "title": "Mean Income",
+    "description": "[Integer, RM] Average gross monthly household income"
+   },
+   {
+    "name": "income_median",
+    "title": "Median Income",
+    "description": "[Integer, RM] Median gross monthly household income; this is generally less than the mean income due to the right-skewed distribution of income"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Income",
+   "state": "State",
+   "district": "District",
+   "date": "Date",
+   "income_mean": "Mean Income",
+   "income_median": "Median Income"
+  }
+ },
+ "hh_poverty_district": {
+  "title_en": "Poverty by Administrative District",
+  "title_ms": "Kemiskinan mengikut Daerah Pentadbiran",
+  "description_en": "Poverty rates by administrative district from 2019 to 2024.",
+  "methodology_en": "In general, poverty is defined as having household income below a specific benchmark. Accordingly, statistics on poverty in Malaysia are produced and published together with statistics on household income derived from the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. This dataset presents 2 definitions of poverty:\n 1. **Absolute Poverty**: A household is considered to be in absolute poverty if their gross monthly household income is below the Poverty Line Income (PLI). This indicates that the household does not earn sufficient income to meet basic needs for a dignified life.\n 2. **Relative Poverty**: A household is considered to be in relative poverty if their gross monthly household income is below half the national median income. This measure is used to assess relative deprivation within the district, especially as absolute and hardcore poverty rates approach 0, as is the case for Malaysia.\n\n For full details on the methodology, especially the computation of the PLI and its evolution and nuances, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "Data on hardcore poverty is not available at district level. Furthermore, district-level data is only published from 2019 (relative to [state-level data](https://open.dosm.gov.my/data-catalogue/hh_poverty_state) which is available from 1970) as prior HIES samples were not sufficient to support district-level granularity.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_poverty_district.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_poverty_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "DISTRICT"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, including the 3 Federal Territories"
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of 160 administrative districts, including the 4 states (Perlis and the 3 Federal Territories) which do not have subdivisions"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "poverty_absolute",
+    "title": "Absolute Poverty Rate",
+    "description": "[Float] Proportion of households with monthly income below the Poverty Line Income (PLI)"
+   },
+   {
+    "name": "poverty_relative",
+    "title": "Relative Poverty Rate",
+    "description": "[Float] Proportion of households with monthly income below half the district median income"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Rate (%)",
+   "state": "State",
+   "district": "District",
+   "date": "Date",
+   "poverty_absolute": "Absolute Poverty (%)",
+   "poverty_hardcore": "Hardcore Poverty (%)",
+   "poverty_relative": "Relative Poverty (%)"
+  }
+ },
+ "hh_inequality_district": {
+  "title_en": "Income Inequality by District",
+  "title_ms": "Ketidaksamarataan Pendapatan mengikut Daerah",
+  "description_en": "Gini coefficient by administrative district from 2019 to 2024.",
+  "methodology_en": "The primary Gini coefficient at state-level is computed based on the distribution of households' gross monthly income, where:\n - Gini coefficient values are bounded within 0 and 1, with higher values indicating greater income inequality.\n - A value of 0 indicates perfect equality (i.e. that every household has the same income).\n - A value of 1 indicates total inequality (i.e. that 1 household earns all the income while all others earn nothing).\n\nBecause the computation of the Gini coefficient relies on household income data, Malaysia's Gini coefficient statistics are produced and published together with statistics on household income derived from the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. For full details on the methodology, especially the computation of the PLI and its evolution and nuances, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "District-level data is only published from 2019 (relative to [state-level data](https://open.dosm.gov.my/data-catalogue/hh_poverty_state) which is available from 1970) as prior HIES samples were not sufficient to support district-level granularity.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_inequality_district.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_inequality_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "DISTRICT"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, including the 3 Federal Territories"
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of 160 administrative districts, including the 4 states (Perlis and the 3 Federal Territories) which do not have subdivisions"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "gini",
+    "title": "Gini Coefficient",
+    "description": "[Float] The Gini coefficient based on the distribution of households' gross monthly income"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Gini Coefficient",
+   "state": "State",
+   "district": "District",
+   "date": "Date",
+   "gini": "Gini Coefficient"
+  }
+ },
+ "hies_district": {
+  "title_en": "Household Income and Expenditure: Administrative Districts",
+  "title_ms": "Pendapatan dan Perbelanjaan Isi Rumah: Daerah Pentadbiran",
+  "description_en": "This dataset tabulates household-level income, expenditure, poverty, and income inequality at administrative district level. It is based on the Household Income & Expenditure Surveys (HIES) carried in 2022.",
+  "methodology_en": "This data is is based on Household Income Surveys (HIS) and Household Income & Expenditure Surveys (HIES) carried out from 1970 to 2024, the latest of which is HIES 2022. The survey is carried out at least twice in a rolling five-year period to produce representative data regarding income, poverty and access to basic amenities for Malaysian households.",
+  "caveat_en": "For a full account of the relative standard errors for the survey as well as the detailed survey methodology, please refer to the [HIES Technical Notes](https://storage.googleapis.com/dosm-public-publications/technote_hies_income_en.pdf).",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.dosm.gov.my/hies/hies_district.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hies_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "DISTRICT"
+  ],
+  "dataset_begin": 2022,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as this is annual data"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states"
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of 160 administrative districts, including the 4 states (Perlis and the 3 Federal Territories) which do not have subdivisions"
+   },
+   {
+    "name": "income_mean",
+    "title": "Mean Income",
+    "description": "[Integer] Average (across households) gross monthly household income, in RM"
+   },
+   {
+    "name": "income_median",
+    "title": "Median Income",
+    "description": "[Integer] Median (across households) gross monthly household income, in RM"
+   },
+   {
+    "name": "expenditure_mean",
+    "title": "Mean Expenditure",
+    "description": "[Integer] Average (across households) gross monthly household expenditure, in RM"
+   },
+   {
+    "name": "gini",
+    "title": "Gini Coefficient",
+    "description": "[Float] Gini coefficient, with higher values indicating greater inequality of income between households"
+   },
+   {
+    "name": "poverty",
+    "title": "Poverty Rate",
+    "description": "[Float] Proportion of households with monthly income below the Poverty Line Income (PLI)"
+   }
+  ],
+  "translations_en": {
+   "date": "Date",
+   "state": "State",
+   "district": "District"
+  }
+ },
+ "hh_income_state": {
+  "title_en": "Household Income by State",
+  "title_ms": "Pendapatan Isi Rumah Mengikut Negeri",
+  "description_en": "Mean and median gross monthly household income by state from 1970 to 2024.",
+  "methodology_en": "Data on individual salaries and wages [in the formal economy](https://open.dosm.gov.my/dashboard/formal-sector-wages) is easy to obtain from administrative records. However, data on household income is more difficult to tabulate, as it requires the correct definition of a statistical household, as well as the inclusion of non-salary sources of income such as property income, dividends, and interest. For this reason, it requires the use of a representative survey or census.\n\n In Malaysia, data on household income (as well as expenditure and access to basic amenities) is collected through the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. The data shown here was tabulated from household-level HIES records spanning 1970 to 2024 (the latest edition). For a full description of the methodology, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "This data presents nominal values, i.e. they have not been adjusted for inflation. Furthermore, given that the data is produced from surveys spanning over half a century, the following methodological changes should be noted:\n - Data for 1970 and 1974 refers to Peninsular Malaysia only. 1976 was the first year in which Sabah and Sarawak were included in the survey.\n - Data from 1989 onwards refers to Malaysian citizens only. Although non-citizens are also included in the surveys, the official statistics (which form the basis for national welfare policy) are based on citizens only\n - Kuala Lumpur was gazzeted as a Federal Territory on 1 February 1974. Accordingly, data for W.P. Kuala Lumpur is only available from 1976. Prior to that, data for residents of W.P. Kuala Lumpur was included under Selangor.\n - Labuan was gazetted as a Federal Territory on 16 April 1984. However, due to limitations in sampling, data for W.P. Labuan is only available from 2007. Prior to that, data for residents of W.P. Labuan was included under Sabah.\n - Putrajaya was gazzeted as a Federal Territory on 1 February 2001. However, due to limitations in sampling, data for W.P. Putrajaya is only available from 2007. Prior to that, data for residents of W.P. Putrajaya was included under Selangor.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_income_state.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_income_state.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 1970,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, including the 3 Federal Territories"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "income_mean",
+    "title": "Mean Income",
+    "description": "[Integer, RM] Average gross monthly household income"
+   },
+   {
+    "name": "income_median",
+    "title": "Median Income",
+    "description": "[Integer, RM] Median gross monthly household income; this is generally less than the mean income due to the right-skewed distribution of income"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Income",
+   "state": "State",
+   "date": "Date",
+   "income_mean": "Mean Income",
+   "income_median": "Median Income"
+  }
+ },
+ "hh_poverty_state": {
+  "title_en": "Poverty by State",
+  "title_ms": "Kemiskinan Mengikut Negeri",
+  "description_en": "Poverty rates by state from 1970 to 2024.",
+  "methodology_en": "In general, poverty is defined as having household income below a specific benchmark. Accordingly, statistics on poverty in Malaysia are produced and published together with statistics on household income derived from the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. This dataset presents 3 definitions of poverty:\n 1. **Absolute Poverty**: A household is considered to be in absolute poverty if their gross monthly household income is below the Poverty Line Income (PLI). This indicates that the household does not earn sufficient income to meet basic needs for a dignified life. \n 2. **Hardcore Poverty**: A household is considered to be in hardcore poverty if their gross monthly household income is below the Food Poverty Line Income (Food PLI). This indicates that the household does not earn sufficient income to meet basic calorie requirements. It should be noted that hardcore poverty is a subset of absolute poverty. \n 3. **Relative Poverty**: A household is considered to be in relative poverty if their gross monthly household income is below half the state median income. This measure is used to assess relative deprivation within the country, especially as absolute and hardcore poverty rates approach 0, as is the case for Malaysia.\n\n For full details on the methodology, especially the computation of the PLI and its evolution and nuances, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "Given that the data is produced from surveys spanning over half a century, the following methodological changes should be noted:\n - Data for 1970 and 1974 refers to Peninsular Malaysia only. 1976 was the first year in which Sabah and Sarawak were included in the survey.\n - Data from 1989 onwards refers to Malaysian citizens only. Although non-citizens are also included in the surveys, the official statistics (which form the basis for national welfare policy) are based on citizens only\n - Kuala Lumpur was gazzeted as a Federal Territory on 1 February 1974. Accordingly, data for W.P. Kuala Lumpur is only available from 1976. Prior to that, data for residents of W.P. Kuala Lumpur was included under Selangor.\n - Labuan was gazetted as a Federal Territory on 16 April 1984. However, due to limitations in sampling, data for W.P. Labuan is only available from 2004. Prior to that, data for residents of W.P. Labuan was included under Sabah.\n - Putrajaya was gazzeted as a Federal Territory on 1 February 2001. However, due to limitations in sampling, data for W.P. Putrajaya is only available from 2007. Prior to that, data for residents of W.P. Putrajaya was included under Selangor.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_poverty_state.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_poverty_state.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 1970,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, including the 3 Federal Territories"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "poverty_absolute",
+    "title": "Absolute Poverty Rate",
+    "description": "[Float] Proportion of households with monthly income below the Poverty Line Income (PLI)"
+   },
+   {
+    "name": "poverty_hardcore",
+    "title": "Hardcore Poverty Rate",
+    "description": "[Float] Proportion of households with monthly income below the Food Poverty Line Income (Food PLI)"
+   },
+   {
+    "name": "poverty_relative",
+    "title": "Relative Poverty Rate",
+    "description": "[Float] Proportion of households with monthly income below half the state median income"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Rate (%)",
+   "state": "State",
+   "date": "Date",
+   "poverty_absolute": "Absolute Poverty (%)",
+   "poverty_hardcore": "Hardcore Poverty (%)",
+   "poverty_relative": "Relative Poverty (%)"
+  }
+ },
+ "hh_income_parlimen": {
+  "title_en": "Household Income by Parliament",
+  "title_ms": "Pendapatan Isi Rumah mengikut Parlimen",
+  "description_en": "Mean and median gross monthly household income by parliamentary constituency from 2019 to 2024.",
+  "methodology_en": "Data on individual salaries and wages [in the formal economy](https://open.dosm.gov.my/dashboard/formal-sector-wages) is easy to obtain from administrative records. However, data on household income is more difficult to tabulate, as it requires the correct definition of a statistical household, as well as the inclusion of non-salary sources of income such as property income, dividends, and interest. For this reason, it requires the use of a representative survey or census.\n\n In Malaysia, data on household income (as well as expenditure and access to basic amenities) is collected through the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. The data shown here was tabulated from household-level HIES records spanning 2022 to 2024 (the latest edition). For a full description of the methodology, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "This data presents nominal values, i.e. they have not been adjusted for inflation. Furthermore, Parliment-level data is only published from 2019 (relative to [state-level data](https://open.dosm.gov.my/data-catalogue/hh_income_state) which is available from 1970) as prior HIES samples were not sufficient to support Parliament-level granularity.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_income_parlimen.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_income_parlimen.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "PARLIMEN"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, including the 3 Federal Territories"
+   },
+   {
+    "name": "parlimen",
+    "title": "Parliamentary Constituency",
+    "description": "[Categorical] One of 222 parliamentary constituencies"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "income_mean",
+    "title": "Mean Income",
+    "description": "[Integer, RM] Average gross monthly household income"
+   },
+   {
+    "name": "income_median",
+    "title": "Median Income",
+    "description": "[Integer, RM] Median gross monthly household income; this is generally less than the mean income due to the right-skewed distribution of income"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Income",
+   "state": "State",
+   "parlimen": "Parliament",
+   "date": "Date",
+   "income_mean": "Mean Income",
+   "income_median": "Median Income"
+  }
+ },
+ "hh_poverty_parlimen": {
+  "title_en": "Poverty by Parliament",
+  "title_ms": "Kemiskinan mengikut Parlimen",
+  "description_en": "Poverty rates by parliamentary constituency from 2019 to 2024.",
+  "methodology_en": "In general, poverty is defined as having household income below a specific benchmark. Accordingly, statistics on poverty in Malaysia are produced and published together with statistics on household income derived from the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. This dataset presents 2 definitions of poverty:\n 1. **Absolute Poverty**: A household is considered to be in absolute poverty if their gross monthly household income is below the Poverty Line Income (PLI). This indicates that the household does not earn sufficient income to meet basic needs for a dignified life.\n 2. **Relative Poverty**: A household is considered to be in relative poverty if their gross monthly household income is below half the national median income. This measure is used to assess relative deprivation within the district, especially as absolute and hardcore poverty rates approach 0, as is the case for Malaysia.\n\n For full details on the methodology, especially the computation of the PLI and its evolution and nuances, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "Data on hardcore poverty is not available at parliamentary constituency level. Furthermore, Parliament-level data is only published from 2019 (relative to [state-level data](https://open.dosm.gov.my/data-catalogue/hh_poverty_state) which is available from 1970) as prior HIES samples were not sufficient to support Parliament-level granularity.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_poverty_parlimen.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_poverty_parlimen.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "PARLIMEN"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, including the 3 Federal Territories"
+   },
+   {
+    "name": "parlimen",
+    "title": "Parliamentary Constituency",
+    "description": "[Categorical] One of 222 parliamentary constituencies"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "poverty_absolute",
+    "title": "Absolute Poverty Rate",
+    "description": "[Float] Proportion of households with monthly income below the Poverty Line Income (PLI)"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Rate (%)",
+   "state": "State",
+   "parlimen": "Parliament",
+   "date": "Date",
+   "poverty_absolute": "Absolute Poverty (%)"
+  }
+ },
+ "lfs_district": {
+  "title_en": "Annual Principal Labour Force Statistics by District",
+  "title_ms": "Statistik Tenaga Buruh Tahunan Utama mengikut Daerah",
+  "description_en": "Annual principal labour force statistics at district level, including unemployment and participation rates.",
+  "methodology_en": "This data is produced based on the Labour Force Survey (LFS), which is designed to collect representative data on the labour force at national and state level. Consistency in methodology has been maintained to ensure that the data is comparable over time. Survey findings are a monthly, quarterly and annual basis. For a full description of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/lfs-technotes).",
+  "caveat_en": "Data for 1991 and 1994 are not available at all due to limitations in the sample data from those years; data for W.P. Labuan and W.P. Putrajaya begin in 1992 and 2011 respectively. Furthermore, the sum of each category may not always equal to the totals shown in related tables because of independent rounding to one decimal place. However, the differences are not obvious.",
+  "data_as_of": "2024",
+  "last_updated": "2025-06-30 12:00",
+  "next_update": "2026-12-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/labour/lfs_district.csv",
+  "link_parquet": "https://storage.dosm.gov.my/labour/lfs_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2018,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states"
+   },
+   {
+    "name": "district",
+    "title": "Administrative District",
+    "description": "[Categorical] One of 160 administrative districts; however, it should be noted that only 140 administrative districts are represented in this dataset due to constraints on data availability at district level for more remote areas."
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 since the data is at annual frequency"
+   },
+   {
+    "name": "lf",
+    "title": "Labour Force Size",
+    "description": "[Float, '000] The number (in thousands) of employed and unemployed individuals. This figure also represents the number of people participating in the labour force."
+   },
+   {
+    "name": "lf_employed",
+    "title": "Employed Persons",
+    "description": "[Float, '000] The number (in thousands) of people who worked at least one hour for pay, profit or family gain, in thousands of people"
+   },
+   {
+    "name": "lf_unemployed",
+    "title": "Unemployed Persons",
+    "description": "[Float, '000] The number (in thousands) of people who did not work but were looking for work or available to work"
+   },
+   {
+    "name": "lf_outside",
+    "title": "Persons outside Labour Force",
+    "description": "[Float, '000] The number (in thousands) of people not classified as employed or unemployed, including housewives, students, early retired, disabled persons and those not interested in looking for a job"
+   },
+   {
+    "name": "u_rate",
+    "title": "Unemployment Rate",
+    "description": "[Float] Ratio of unemployed to labour force size"
+   },
+   {
+    "name": "p_rate",
+    "title": "Participation Rate",
+    "description": "[Float] Ratio of the labour force size to the working-age (15-64) population"
+   },
+   {
+    "name": "ep_ratio",
+    "title": "Employment-Population Ratio",
+    "description": "[Float] Ratio of the number of employed people to the working-age (15-64) population"
+   }
+  ],
+  "translations_en": {
+   "y1": "Value",
+   "date": "Date",
+   "state": "State",
+   "district": "District",
+   "sex": "Sex",
+   "lf": "Labour Force Size",
+   "lf_employed": "Employed Persons",
+   "lf_unemployed": "Unemployed Persons",
+   "lf_outside": "Outside Labour Force",
+   "u_rate": "Unemployment Rate",
+   "p_rate": "Participation Rate",
+   "ep_ratio": "Employment-Population Ratio",
+   "male": "Male",
+   "female": "Female",
+   "both": "Both Sexes"
+  }
+ },
+ "lfs_state_sex": {
+  "title_en": "Annual Principal Labour Force Statistics by State & Sex",
+  "title_ms": "Statistik Tenaga Buruh Tahunan Utama mengikut Negeri & Jantina",
+  "description_en": "Annual principal labour force statistics at state level by sex, including unemployment and participation rates.",
+  "methodology_en": "This data is produced based on the Labour Force Survey (LFS), which is designed to collect representative data on the labour force at national and state level. Consistency in methodology has been maintained to ensure that the data is comparable over time. Survey findings are a monthly, quarterly and annual basis. For a full description of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/lfs-technotes).",
+  "caveat_en": "Data for 1991 and 1994 are not available at all due to limitations in the sample data from those years; data for W.P. Labuan and W.P. Putrajaya begin in 1992 and 2011 respectively. Furthermore, the sum of each category may not always equal to the totals shown in related tables because of independent rounding to one decimal place. However, the differences are not obvious.",
+  "data_as_of": "2025",
+  "last_updated": "2026-10-11 12:00",
+  "next_update": "2027-06-30 18:00",
+  "link_csv": "https://storage.dosm.gov.my/labour/lfs_state_sex.csv",
+  "link_parquet": "https://storage.dosm.gov.my/labour/lfs_state_sex.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 1982,
+  "dataset_end": 2025,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male') or female ('female')"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 since the data is at annual frequency"
+   },
+   {
+    "name": "lf",
+    "title": "Labour Force Size",
+    "description": "[Float, '000] The number (in thousands) of employed and unemployed individuals. This figure also represents the number of people participating in the labour force."
+   },
+   {
+    "name": "lf_employed",
+    "title": "Employed Persons",
+    "description": "[Float, '000] The number (in thousands) of people who worked at least one hour for pay, profit or family gain, in thousands of people"
+   },
+   {
+    "name": "lf_unemployed",
+    "title": "Unemployed Persons",
+    "description": "[Float, '000] The number (in thousands) of people who did not work but were looking for work or available to work"
+   },
+   {
+    "name": "lf_outside",
+    "title": "Persons outside Labour Force",
+    "description": "[Float, '000] The number (in thousands) of people not classified as employed or unemployed, including housewives, students, early retired, disabled persons and those not interested in looking for a job"
+   },
+   {
+    "name": "u_rate",
+    "title": "Unemployment Rate",
+    "description": "[Float] Ratio of unemployed to labour force size"
+   },
+   {
+    "name": "p_rate",
+    "title": "Participation Rate",
+    "description": "[Float] Ratio of the labour force size to the working-age (15-64) population"
+   },
+   {
+    "name": "ep_ratio",
+    "title": "Employment-Population Ratio",
+    "description": "[Float] Ratio of the number of employed people to the working-age (15-64) population"
+   }
+  ],
+  "translations_en": {
+   "y1": "Value",
+   "date": "Date",
+   "state": "State",
+   "sex": "Sex",
+   "lf": "Labour Force Size",
+   "lf_employed": "Employed Persons",
+   "lf_unemployed": "Unemployed Persons",
+   "lf_outside": "Outside Labour Force",
+   "u_rate": "Unemployment Rate",
+   "p_rate": "Participation Rate",
+   "ep_ratio": "Employment-Population Ratio",
+   "male": "Male",
+   "female": "Female",
+   "both": "Both Sexes"
+  }
+ },
+ "lfs_parlimen": {
+  "title_en": "Annual Principal Labour Force Statistics by Parliament",
+  "title_ms": "Statistik Tenaga Buruh Tahunan Utama mengikut Parlimen",
+  "description_en": "Annual principal labour force statistics at Parliament constituency level, including unemployment and participation rates.",
+  "methodology_en": "This data is produced based on the Labour Force Survey (LFS), which is designed to collect representative data on the labour force at national, state, and administrative district level. The raw survey data was subsequently aggregated at the parliamentary constituency level. Consistency in methodology has been maintained to ensure that the data is comparable over time. Survey findings are a monthly, quarterly and annual basis. For a full description of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/lfs-technotes).",
+  "caveat_en": "The sum of each category may not always equal to the totals shown in related tables because of independent rounding to one decimal place. However, the differences are not obvious.",
+  "data_as_of": "2023",
+  "last_updated": "2025-12-31 12:00",
+  "next_update": "2026-12-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/labour/lfs_parlimen.csv",
+  "link_parquet": "https://storage.dosm.gov.my/labour/lfs_parlimen.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "PARLIMEN"
+  ],
+  "dataset_begin": 2021,
+  "dataset_end": 2023,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states"
+   },
+   {
+    "name": "parlimen",
+    "title": "Parliamentary Constituency",
+    "description": "[Categorical] One of 222 parliamentary constituencies"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 since the data is at annual frequency"
+   },
+   {
+    "name": "lf",
+    "title": "Labour Force Size",
+    "description": "[Float, '000] The number (in thousands) of employed and unemployed individuals. This figure also represents the number of people participating in the labour force."
+   },
+   {
+    "name": "lf_employed",
+    "title": "Employed Persons",
+    "description": "[Float, '000] The number (in thousands) of people who worked at least one hour for pay, profit or family gain, in thousands of people"
+   },
+   {
+    "name": "lf_unemployed",
+    "title": "Unemployed Persons",
+    "description": "[Float, '000] The number (in thousands) of people who did not work but were looking for work or available to work"
+   },
+   {
+    "name": "lf_outside",
+    "title": "Persons outside Labour Force",
+    "description": "[Float, '000] The number (in thousands) of people not classified as employed or unemployed, including housewives, students, early retired, disabled persons and those not interested in looking for a job"
+   },
+   {
+    "name": "u_rate",
+    "title": "Unemployment Rate",
+    "description": "[Float] Ratio of unemployed to labour force size"
+   },
+   {
+    "name": "p_rate",
+    "title": "Participation Rate",
+    "description": "[Float] Ratio of the labour force size to the working-age (15-64) population"
+   },
+   {
+    "name": "ep_ratio",
+    "title": "Employment-Population Ratio",
+    "description": "[Float] Ratio of the number of employed people to the working-age (15-64) population"
+   }
+  ],
+  "translations_en": {
+   "y1": "Value",
+   "date": "Date",
+   "state": "State",
+   "parlimen": "Parliament",
+   "lf": "Labour Force Size",
+   "lf_employed": "Employed Persons",
+   "lf_unemployed": "Unemployed Persons",
+   "lf_outside": "Outside Labour Force",
+   "u_rate": "Unemployment Rate",
+   "p_rate": "Participation Rate",
+   "ep_ratio": "Employment-Population Ratio"
+  }
+ },
+ "wages_state": {
+  "title_en": "Annual Salaries & Wages by State & Sex",
+  "title_ms": "Gaji & Upah Tahunan mengikut Negeri & Jantina",
+  "description_en": "Number of recipients, median and mean monthly salaries & wages of employees who are Malaysian citizens by state and sex.",
+  "methodology_en": "This data is produced from the Salaries & Wages Survey (SWS), which DOSM conducts alongside the Labour Force Survey (LFS) through personal interviews with households in private living quarters, covering urban and rural areas in all states.\n\n**Salaries & wages** refer to the monthly wage rate received by employees in the public and private sectors from their principal job in the reference month, comprising:\n- basic wages\n- cost-of-living allowances\n- other guaranteed and regularly paid allowances in cash or in kind\n- overtime payments\n\nThey exclude bonuses, gratuities, family allowances and social security payments made by employers. The statistics cover employees aged 15-64; employers, own-account workers, unpaid family workers, domestic workers employed by households and casual workers are not covered.",
+  "caveat_en": "",
+  "data_as_of": "2025",
+  "last_updated": "2026-09-21 12:00",
+  "next_update": "2027-09-30 12:00",
+  "link_csv": "https://storage.dosm.gov.my/labour/wages_state.csv",
+  "link_parquet": "https://storage.dosm.gov.my/labour/wages_state.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 2010,
+  "dataset_end": 2025,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or 'Malaysia' for the national figure"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 since the data is at annual frequency"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male') or female ('female')"
+   },
+   {
+    "name": "recipients",
+    "title": "Recipients",
+    "description": "[Float] Number of salaries & wages recipients, in thousands"
+   },
+   {
+    "name": "wages_median",
+    "title": "Median Salaries & Wages",
+    "description": "[Integer, RM] Median monthly salaries & wages; half of employees earn less than this amount"
+   },
+   {
+    "name": "wages_mean",
+    "title": "Mean Salaries & Wages",
+    "description": "[Integer, RM] Mean monthly salaries & wages, i.e. total salaries & wages divided by the number of recipients"
+   }
+  ],
+  "translations_en": {
+   "y1": "Value",
+   "date": "Year",
+   "sex": "Sex",
+   "state": "State",
+   "both": "Both Sexes",
+   "male": "Male",
+   "female": "Female",
+   "recipients": "Recipients",
+   "wages_median": "Median Salaries & Wages",
+   "wages_mean": "Mean Salaries & Wages"
+  }
+ },
+ "hh_access_amenities": {
+  "title_en": "Access to Basic Amenities by State & District",
+  "title_ms": "Akses kepada Kemudahan Asas mengikut Negeri & Daerah",
+  "description_en": "Proportion of households with access to basic amenities such as electricity, piped water, and sanitary latrines by state and district.",
+  "methodology_en": "This data represents estimates of households' access to various basic amenities, and is tabulated from household-level survey data collected via the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. For full details on the methodology, especially on the nuances involved in sampling, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "Six districts gazetted after 2022 (Membakut in Sabah; Gedong, Lingga, Pantu, Sebuyau and Siburan in Sarawak) appear from 2024 onwards. District-level data on sanitation for these 6 districts is not available for 2024.",
+  "data_as_of": "2024",
+  "last_updated": "2026-09-30 12:00",
+  "next_update": "tbc",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_access_amenities.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_access_amenities.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2016,
+  "dataset_end": 2024,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, including the 3 Federal Territories"
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of 166 administrative districts, including the 4 states (Perlis and the 3 Federal Territories) which do not have subdivisions, or 'All Districts' for the state totals"
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "piped_water",
+    "title": "Piped Water",
+    "description": "[Float] Percentage of households with access to piped water at home"
+   },
+   {
+    "name": "sanitation",
+    "title": "Sanitation",
+    "description": "[Float] Percentage of households covered by sanitary latrines"
+   },
+   {
+    "name": "electricity",
+    "title": "Electricity",
+    "description": "[Float] Percentage of households with access to electricity at home"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Rate (%)",
+   "state": "State",
+   "district": "District",
+   "date": "Date",
+   "piped_water": "Piped Water (%)",
+   "sanitation": "Sanitary Latrines (%)",
+   "electricity": "Electricity (%)",
+   "all-districts": "All Districts"
+  }
+ },
+ "hh_access_internet": {
+  "title_en": "Household Access to Internet by State & Strata",
+  "title_ms": "Akses Isi Rumah kepada Internet mengikut Negeri & Strata",
+  "description_en": "Percentage of households with access to the Internet by state and strata.",
+  "methodology_en": "This data is tabulated from survey data collected via the ICT Use and Access by Individuals and Households Survey (ICTHS), which has been conducted annually by DOSM since 2018. The survey covers households living in private living quarters, and statistics on ICT use refer to individuals aged 15 years and above. The reference period for ICT use by individuals is the 3 months prior to the interview. For full details on the methodology, please refer to the technical notes in the [ICTHS report](https://storage.dosm.gov.my/icths/icths_2025.pdf).",
+  "caveat_en": "W.P. Kuala Lumpur and W.P. Putrajaya are fully urban, and therefore have no data for the rural strata.",
+  "data_as_of": "2025",
+  "last_updated": "2026-09-30 12:00",
+  "next_update": "tbc",
+  "link_csv": "https://storage.dosm.gov.my/icths/hh_access_internet.csv",
+  "link_parquet": "https://storage.dosm.gov.my/icths/hh_access_internet.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2025,
+  "data_source": [
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia, which has been included for ease of analysis"
+   },
+   {
+    "name": "strata",
+    "title": "Strata",
+    "description": "[Categorical] Either both strata ('overall'), urban ('urban') or rural ('rural')"
+   },
+   {
+    "name": "proportion",
+    "title": "Internet Access",
+    "description": "[Float] Percentage of households with access to the Internet"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Households (%)",
+   "date": "Date",
+   "state": "State",
+   "strata": "Strata",
+   "proportion": "Households (%)",
+   "overall": "Overall",
+   "urban": "Urban",
+   "rural": "Rural"
+  }
+ },
+ "life_expectancy_district": {
+  "title_en": "Life Expectancy by District & Sex",
+  "title_ms": "Jangkaan Hayat mengikut Daerah & Jantina",
+  "description_en": "Life expectancy at birth by administrative district and sex.",
+  "methodology_en": "Life tables are compiled from deaths registered with the National Registration Department (JPN) and mid-year population estimates, using the Coale-Demeny (West) model life tables. To smooth out random fluctuations, the final life table for a year uses the average number of deaths in that year and the years immediately before and after it; preliminary figures use an estimate of deaths for the following year, while estimates for the latest year use deaths in that year only. Life expectancy is the average number of years a person is expected to live from a given age, if the age-specific mortality rates of that year were to remain the same throughout their lifetime. Life expectancy at birth is not affected by the age structure of the population.",
+  "caveat_en": "The number of administrative districts increased from 160 to 166 from 2024, due to the creation of new districts in Sabah (Membakut) and Sarawak (Gedong, Sebuyau, Siburan, Pantu and Lingga). Perlis and the 3 Federal Territories, which have no districts, are each shown as a single district.\n\nEach annual release revises the two preceding years: figures for the latest year are estimates and those for the year before are preliminary, and both will be revised in the next release. Every year in this dataset is taken from the most recent release that covers it. Figures from 2020 onwards are based on population estimates from the Population and Housing Census of Malaysia 2020, while figures for 2010-2019 are based on the 2010 Census and will be revised in future.",
+  "data_as_of": "2026",
+  "last_updated": "2026-09-30 18:00",
+  "next_update": "2027-10-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/demography/life_expectancy_district.csv",
+  "link_parquet": "https://storage.dosm.gov.my/demography/life_expectancy_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2021,
+  "dataset_end": 2026,
+  "data_source": [
+   "JPN",
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 since the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states"
+   },
+   {
+    "name": "district",
+    "title": "Administrative District",
+    "description": "[Categorical] One of 166 administrative districts, including the 4 states (Perlis and the 3 Federal Territories) which do not have subdivisions"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male') or female ('female')"
+   },
+   {
+    "name": "life_expectancy",
+    "title": "Life Expectancy at Birth",
+    "description": "[Float] Average number of years a newborn is expected to live"
+   }
+  ],
+  "translations_en": {
+   "y1": "Value",
+   "date": "Year",
+   "state": "State",
+   "district": "District",
+   "sex": "Sex",
+   "life_expectancy": "Life Expectancy",
+   "both": "Both Sexes",
+   "male": "Male",
+   "female": "Female"
+  }
+ },
+ "hospital_beds": {
+  "title_en": "Hospital Beds by State and Hospital Type",
+  "title_ms": "Katil Hospital mengikut Negeri dan Jenis Hospital",
+  "description_en": "Number of public sector hospital beds at national, state, and district level, with a breakdown by hospital type.",
+  "methodology_en": "This dataset is tabulated from the operational hospital-level records maintained by the Health Informatics Centre (PIK) of the Ministry of Health. The data reflects the number of active hospital beds as at 31 December each year.",
+  "caveat_en": "—",
+  "data_as_of": "2024",
+  "last_updated": "2026-10-11 12:00",
+  "next_update": "2026-12-31 16:00",
+  "link_csv": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+  "link_parquet": "https://storage.data.gov.my/healthcare/hospital_beds.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2015,
+  "dataset_end": 2024,
+  "data_source": [
+   "MOH"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] Date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia for national-level data"
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of 160 administrative districts, or 'All Districts' for state-level data"
+   },
+   {
+    "name": "type",
+    "title": "Hospital Type",
+    "description": "[Categorical] Either an MoH-administered hospital ('hospital_moh'), MoH-administered special medical institution ('special_medical_institution'), or non-MoH hospital ('hospital_non_moh'). Special medical institutions refer to institutions with a specific focus, such as on cancer, heart disease, etc. Non-MoH hospitals refer to government hospitals under the purview of other agencies, such as army hospitals."
+   },
+   {
+    "name": "beds",
+    "title": "Number of Beds",
+    "description": "[Integer] Number of hospital beds"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y": "Beds",
+   "date": "Date",
+   "state": "State",
+   "district": "District",
+   "type": "Hospital Type",
+   "beds": "Number of Beds",
+   "all-districts": "All Districts",
+   "all": "All Hospitals",
+   "hospital-moh": "MOH Hospitals",
+   "hospital-non-moh": "Non-MOH Hospitals",
+   "special-medical-institution": "Special Medical Institutions (MOH)"
+  }
+ },
+ "births_district_sex": {
+  "title_en": "Annual Live Births by District & Sex",
+  "title_ms": "Kelahiran Hidup Tahunan mengikut Daerah & Jantina",
+  "description_en": "Annual number of births with signs of life upon delivery, by district and sex.",
+  "methodology_en": "A live birth is a birth with signs of life upon delivery, even if only for a short while. The data on live births by state is tabulated based on information reported during the births registration process, specifically in the in Register of Birth Form (JPN.LM01). In particular, the 'district' reported in this dataset is based on the place of usual residence of the mother, not the geographical location in which the baby was born. For example, a baby born in a hospital in Petaling to a family who resides in Sepang will be counted as a live birth for Sepang. For a deeper understanding of the methodology and associated definition, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/vitalstats-technotes).",
+  "caveat_en": "This data is derived based on births registered with JPN. Accordingly, if a birth is not registered with JPN (for instance, if a foreigner chooses to register their child in their home country, or if a resident in a remote area does not register the birth of their child), it will not count in this dataset.\n\nFurthermore, it should be noted that the number of administrative districts increased from 147 to 160 in 2021, due to the creation of new districts in Kelantan (1), Perak (1), Sabah (2), and Sarawak (9).",
+  "data_as_of": "2025",
+  "last_updated": "2026-10-15 13:00",
+  "next_update": "2027-10-31 18:00",
+  "link_csv": "https://storage.dosm.gov.my/demography/birth_district_sex.csv",
+  "link_parquet": "https://storage.dosm.gov.my/demography/birth_district_sex.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2020,
+  "dataset_end": 2025,
+  "data_source": [
+   "JPN",
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 since the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states"
+   },
+   {
+    "name": "district",
+    "title": "Administrative District",
+    "description": "[Categorical] One of 160 administrative districts"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male') or female ('female')"
+   },
+   {
+    "name": "abs",
+    "title": "Live Births",
+    "description": "[Integer] Number of live births in that year"
+   },
+   {
+    "name": "rate",
+    "title": "Birth Rate",
+    "description": "[Float] Number of live births per 1000 population"
+   }
+  ],
+  "translations_en": {
+   "y1": "Value",
+   "date": "Year",
+   "state": "State",
+   "district": "District",
+   "sex": "Sex",
+   "ethnicity": "Ethnic Group",
+   "abs": "Live Births",
+   "rate": "Birth Rate",
+   "both": "Both Sexes",
+   "male": "Male",
+   "female": "Female"
+  }
+ },
+ "deaths_district_sex": {
+  "title_en": "Annual Deaths by District & Sex",
+  "title_ms": "Kematian Tahunan mengikut Daerah & Jantina",
+  "description_en": "Annual number and rate of deaths by administrative district and sex.",
+  "methodology_en": "The data on deaths in Malaysia is tabulated based on information reported during the deaths registration process, specifically in the in Register of Death Form (JPN.LM02). The 'district' reported in this dataset is based on the place of usual residence of the deceased, not the geographical location in which the deceased passed away. For example, a person who passes away at a hospital in Petaling but resided in Sepang will be recorded as a death for Sepang. For a deeper understanding of the methodology and associated definition, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/vitalstats-technotes).",
+  "caveat_en": "This data is derived based on deaths registered with JPN. Therefore, if a death is not registered with JPN (for instance, if the death of a foreigner is registered in their home country, or the death of resident in a remote area is not registered), it will generally not count in this dataset. However, adjustment has been made to the number of deaths in Sabah to account for the under-reporting of deaths detected based on the 'Study of Under Reporting of Deaths in Sabah', which was conducted by DOSM and approved by the Steering Committee on Implementation of Civil Registration and Vital Statistics in 2016.\n\nFurthermore, it should be noted that the number of administrative districts increased from 147 to 160 in 2021, due to the creation of new districts in Kelantan (1), Perak (1), Sabah (2), and Sarawak (9).",
+  "data_as_of": "2025",
+  "last_updated": "2026-10-15 13:00",
+  "next_update": "2027-10-31 18:00",
+  "link_csv": "https://storage.dosm.gov.my/demography/death_district_sex.csv",
+  "link_parquet": "https://storage.dosm.gov.my/demography/death_district_sex.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2020,
+  "dataset_end": 2025,
+  "data_source": [
+   "JPN",
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 since the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states"
+   },
+   {
+    "name": "district",
+    "title": "Administrative District",
+    "description": "[Categorical] One of 160 administrative districts"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male') or female ('female')"
+   },
+   {
+    "name": "abs",
+    "title": "Deaths",
+    "description": "[Integer] Number of deaths in that year"
+   },
+   {
+    "name": "rate",
+    "title": "Crude Death Rate",
+    "description": "[Float] Number of deaths per 1000 population"
+   }
+  ],
+  "translations_en": {
+   "y1": "Value",
+   "date": "Year",
+   "state": "State",
+   "district": "District",
+   "sex": "Sex",
+   "ethnicity": "Ethnic Group",
+   "abs": "Deaths",
+   "rate": "Crude Death Rate",
+   "both": "Both Sexes",
+   "male": "Male",
+   "female": "Female",
+   "overall": "All Ethnic Groups",
+   "bumi-malay": "Malay",
+   "bumi-other": "Other Bumiputera",
+   "chinese": "Chinese",
+   "indian": "Indian",
+   "other-citizen": "Other Citizen",
+   "other-noncitizen": "Non-Citizen"
+  }
+ },
+ "schools_district": {
+  "title_en": "Public Education Institutions by District",
+  "title_ms": "Institusi Pendidikan Awam mengikut Daerah",
+  "description_en": "Number of primary, secondary, and tertiary public education institutions at national, state, and district level.",
+  "methodology_en": "This dataset is tabulated from school-level administrative records maintained by the Ministry of Education Malaysia via the Education Management Information System (EMIS). Counts of higher education institutions are tabulated from administrative records maintained by the Ministry of Education Malaysia.",
+  "caveat_en": "For tertiary education, teacher education institutes, polytechnics, and community colleges are available at national level only.",
+  "data_as_of": "2025",
+  "last_updated": "2026-12-16 12:00",
+  "next_update": "2027-12-31 18:00",
+  "link_csv": "https://storage.data.gov.my/education/schools_district.csv",
+  "link_parquet": "https://storage.data.gov.my/education/schools_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2017,
+  "dataset_end": 2025,
+  "data_source": [
+   "MOE"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] Date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency; counts are as at 30 June of the reference year (e.g. 2025-01-01 is the number of institutions as at 30 June 2025)"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia for national-level data"
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of 160 administrative districts, or 'All Districts' for state-level data"
+   },
+   {
+    "name": "stage",
+    "title": "Education Stage",
+    "description": "[Categorical] Either primary, secondary, or tertiary education"
+   },
+   {
+    "name": "type",
+    "title": "School Type",
+    "description": "[Categorical] Type of public school or institution"
+   },
+   {
+    "name": "schools",
+    "title": "Number of Schools",
+    "description": "[Integer] Number of schools or institutions"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Schools",
+   "date": "Date",
+   "state": "State",
+   "district": "District",
+   "stage": "Education Stage",
+   "type": "School Type",
+   "schools": "Number of Schools",
+   "all-districts": "All Districts",
+   "primary": "Primary",
+   "secondary": "Secondary",
+   "tertiary": "Tertiary",
+   "sekolah-rendah-kerajaan": "Government Primary School",
+   "sekolah-menengah-kerajaan": "Government Secondary School",
+   "ipta": "Public Higher Education Institution",
+   "institut-pendidikan-guru": "Teacher Education Institute",
+   "politeknik": "Polytechnic",
+   "kolej-komuniti": "Community College"
+  }
+ },
+ "teachers_district": {
+  "title_en": "Teachers in Government Schools by District",
+  "title_ms": "Guru di Sekolah Kerajaan mengikut Daerah",
+  "description_en": "Number of teachers in primary and secondary government schools at national, state, and district level.",
+  "methodology_en": "This dataset is tabulated from individual-level administrative records maintained by the Ministry of Education Malaysia via the Education Management Information System (EMIS).",
+  "caveat_en": "—",
+  "data_as_of": "2025",
+  "last_updated": "2026-08-03 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.data.gov.my/education/teachers_district.csv",
+  "link_parquet": "https://storage.data.gov.my/education/teachers_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2017,
+  "dataset_end": 2025,
+  "data_source": [
+   "MOE"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] Date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia for national-level data"
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of the administrative districts, or 'All Districts' for state-level data"
+   },
+   {
+    "name": "stage",
+    "title": "School Stage",
+    "description": "[Categorical] Either primary or secondary education"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male'), or female ('female')"
+   },
+   {
+    "name": "teachers",
+    "title": "Number of Teachers",
+    "description": "[Integer] Number of teachers"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Teachers",
+   "date": "Date",
+   "state": "State",
+   "district": "District",
+   "stage": "Education Stage",
+   "sex": "Sex",
+   "teachers": "Number of Teachers",
+   "all-districts": "All Districts",
+   "primary": "Primary",
+   "secondary": "Secondary",
+   "both": "Both Sexes",
+   "male": "Male",
+   "female": "Female"
+  }
+ },
+ "enrolment_school_district": {
+  "title_en": "Enrolment in Government Schools by District",
+  "title_ms": "Enrolmen di Sekolah Kerajaan mengikut Daerah",
+  "description_en": "Number of students enrolled in primary, secondary, and post-secondary government schools at national, state, and district level.",
+  "methodology_en": "This dataset is tabulated from individual-level administrative records maintained by the Ministry of Education Malaysia via the Education Management Information System (EMIS).",
+  "caveat_en": "—",
+  "data_as_of": "2025",
+  "last_updated": "2026-08-03 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.data.gov.my/education/enrolment_school_district.csv",
+  "link_parquet": "https://storage.data.gov.my/education/enrolment_school_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2017,
+  "dataset_end": 2025,
+  "data_source": [
+   "MOE"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] Date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia for national-level data"
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of the administrative districts, or 'All Districts' for state-level data"
+   },
+   {
+    "name": "stage",
+    "title": "School Stage",
+    "description": "[Categorical] Either primary (Standards 1 to 6), secondary (Form 1 to 5), or post-secondary education (Form 6)"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes, male, or female"
+   },
+   {
+    "name": "students",
+    "title": "Number of Students",
+    "description": "[Integer] Number of students enrolled"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Students",
+   "date": "Date",
+   "state": "State",
+   "district": "District",
+   "stage": "Education Stage",
+   "sex": "Sex",
+   "students": "Number of Students",
+   "all-districts": "All Districts",
+   "primary": "Primary",
+   "secondary": "Secondary",
+   "post-secondary": "Post-Secondary",
+   "both": "Both Sexes",
+   "male": "Male",
+   "female": "Female"
+  }
+ },
+ "completion_school_district": {
+  "title_en": "School Completion Rates by District",
+  "title_ms": "Kadar Tamat Pengajian Sekolah mengikut Daerah",
+  "description_en": "Proportion of students who complete primary, lower secondary, and upper secondary education at state and district level.",
+  "methodology_en": "This dataset is derived from administrative records maintained by the Ministry of Education Malaysia via the Education Management Information System (EMIS). Completion rates are calculated by comparing the number of students who complete a given education level with the total cohort that started that level. Districts are those of the District Education Offices (Pejabat Pendidikan Daerah).",
+  "caveat_en": "Because Malaysia's dropout rates are extremely low, completion rates may exceed 100% due to a small number of students repeating grades or transferring between districts; in small districts, such movements can push the rate well above 100%. The data refers to government schools only. State-level figures in this dataset are compiled on the same basis as the district figures, and may differ from those in the dataset of completion rates by state. Rates are blank where unavailable, such as for districts before they had their own District Education Office.",
+  "data_as_of": "2025",
+  "last_updated": "2026-10-11 12:00",
+  "next_update": "2027-12-31 18:00",
+  "link_csv": "https://storage.data.gov.my/education/completion_school_district.csv",
+  "link_parquet": "https://storage.data.gov.my/education/completion_school_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2021,
+  "dataset_end": 2025,
+  "data_source": [
+   "MOE"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] Date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states"
+   },
+   {
+    "name": "district",
+    "title": "District",
+    "description": "[Categorical] One of the District Education Offices, or 'All Districts' for state-level data"
+   },
+   {
+    "name": "stage",
+    "title": "School Stage",
+    "description": "[Categorical] Either primary (Standards 1 to 6), lower secondary (Form 1 to 3), or upper secondary (Form 4 to 5)"
+   },
+   {
+    "name": "completion",
+    "title": "Completion Rate",
+    "description": "[Float] Proportion of students who complete that stage of education, relative to the total cohort that started that stage"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Completion Rate",
+   "date": "Date",
+   "state": "State",
+   "district": "District",
+   "stage": "Education Stage",
+   "completion": "Completion Rate",
+   "primary": "Primary",
+   "secondary-lower": "Lower Secondary",
+   "secondary-upper": "Upper Secondary"
+  }
+ },
+ "lecturers_uni": {
+  "title_en": "Lecturers in Public Universities by Citizenship & Sex",
+  "title_ms": "Pensyarah di Universiti Awam mengikut Kewarganegaraan & Jantina",
+  "description_en": "Number of lecturers in public universities at national and state level, broken down by citizenship and sex.",
+  "methodology_en": "This dataset is tabulated from administrative records maintained by the Ministry of Higher Education.",
+  "caveat_en": "—",
+  "data_as_of": "2025",
+  "last_updated": "2026-10-11 12:00",
+  "next_update": "2027-12-31 18:00",
+  "link_csv": "https://storage.data.gov.my/education/lecturers_uni.csv",
+  "link_parquet": "https://storage.data.gov.my/education/lecturers_uni.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE"
+  ],
+  "dataset_begin": 2014,
+  "dataset_end": 2025,
+  "data_source": [
+   "MOHE"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] Date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia for national-level data"
+   },
+   {
+    "name": "university",
+    "title": "University",
+    "description": "[Categorical] Name of the university, or 'All Universities' for state-level data (for states with more than 1 public university)"
+   },
+   {
+    "name": "citizenship",
+    "title": "Citizenship",
+    "description": "[Categorical] Either all nationalities ('all'), citizens ('citizen'), or non-citizens ('non_citizen')"
+   },
+   {
+    "name": "sex",
+    "title": "Sex",
+    "description": "[Categorical] Either both sexes ('both'), male ('male'), or female ('female')"
+   },
+   {
+    "name": "staff",
+    "title": "Academic Staff",
+    "description": "[Integer] Number of academic staff, comprising professors, associate professors, lecturers, language teachers, and other academic positions such as research fellows and tutors"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Academic Staff",
+   "date": "Date",
+   "state": "State",
+   "university": "University",
+   "citizenship": "Citizenship",
+   "sex": "Sex",
+   "staff": "Academic Staff",
+   "all-universities": "All Universities",
+   "all": "All Nationalities",
+   "both": "Both Sexes",
+   "citizen": "Citizen",
+   "non-citizen": "Non-Citizen",
+   "male": "Male",
+   "female": "Female",
+   "universiti-teknologi-malaysia-utm": "Universiti Teknologi Malaysia (UTM)",
+   "universiti-tun-hussein-onn-malaysia-uthm": "Universiti Tun Hussein Onn Malaysia (UTHM)",
+   "universiti-utara-malaysia-uum": "Universiti Utara Malaysia (UUM)",
+   "universiti-malaysia-kelantan-umk": "Universiti Malaysia Kelantan (UMK)",
+   "universiti-teknikal-malaysia-melaka-utem": "Universiti Teknikal Malaysia Melaka (UTeM)",
+   "universiti-sains-islam-malaysia-usim": "Universiti Sains Islam Malaysia (USIM)",
+   "universiti-malaysia-pahang-umpsa": "Universiti Malaysia Pahang (UMPSA)",
+   "universiti-pendidikan-sultan-idris-upsi": "Universiti Pendidikan Sultan Idris (UPSI)",
+   "universiti-malaysia-perlis-unimap": "Universiti Malaysia Perlis (UNIMAP)",
+   "universiti-sains-malaysia-usm": "Universiti Sains Malaysia (USM)",
+   "universiti-malaysia-sabah-ums": "Universiti Malaysia Sabah (UMS)",
+   "universiti-malaysia-sarawak-unimas": "Universiti Malaysia Sarawak (UNIMAS)",
+   "universiti-islam-antarabangsa-malaysia-uiam": "Universiti Islam Antarabangsa Malaysia (UIAM)",
+   "universiti-kebangsaan-malaysia-ukm": "Universiti Kebangsaan Malaysia (UKM)",
+   "universiti-putra-malaysia-upm": "Universiti Putra Malaysia (UPM)",
+   "universiti-teknologi-mara-uitm": "Universiti Teknologi MARA (UiTM)",
+   "universiti-malaysia-terengganu-umt": "Universiti Malaysia Terengganu (UMT)",
+   "universiti-sultan-zainal-abidin-unisza": "Universiti Sultan Zainal Abidin (UniSZA)",
+   "universiti-malaya-um": "Universiti Malaya (UM)",
+   "universiti-pertahanan-nasional-malaysia-upnm": "Universiti Pertahanan Nasional Malaysia (UPNM)"
+  }
+ },
+ "crime_district": {
+  "title_en": "Crimes by District & Crime Type",
+  "title_ms": "Jenayah mengikut Daerah & Jenis Jenayah",
+  "description_en": "Number of crimes in Malaysia by district, crime category, and type of crime.",
+  "methodology_en": "This dataset is tabulated from transactional report-level data collected by the Police Reporting System administered by the Royal Malaysian Police. Most importantly, it shows the number of **actual crimes** (i.e. where a conviction has already occurred) rather than the number of **reported crimes**, which may include false reports. This dataset can also be used in analyses of sexual crime towards women, because all victims of rape as defined by the laws of Malaysia are female (i.e. there is no need to provide a separate dataset with disaggregation by sex).\n\nFor a deeper understanding of the methodology and associated concepts, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/crime-technotes). Finally, it should be noted that Malaysia's national statistics on crime are compiled in accordance with the International Classification of Crime for Statistical Purpose Version 1.0, which was published by the United Nations Office on Drugs and Crime (UNODC), to ensure international comparability.",
+  "caveat_en": "Unreported crimes are not included in this dataset. In general, it is acknowledged that the true crime rate may exceed the reported crime rate, especially for crimes where there are significant disincentives or barriers to reporting.",
+  "data_as_of": "2023-12-31 23:59",
+  "last_updated": "2024-10-16 12:00",
+  "next_update": "2027-12-31 18:00",
+  "link_csv": "https://storage.data.gov.my/publicsafety/crime_district.csv",
+  "link_parquet": "https://storage.data.gov.my/publicsafety/crime_district.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2016,
+  "dataset_end": 2023,
+  "data_source": [
+   "PDRM",
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia; however, data for W.P. Putrajaya and W.P. Labuan are subsumed under W.P. Kuala Lumpur and Sabah respectively."
+   },
+   {
+    "name": "district",
+    "title": "Police District",
+    "description": "[Categorical] Name of the police district; note that this is different from the administrative district."
+   },
+   {
+    "name": "category",
+    "title": "Crime Category",
+    "description": "[Categorical] Either violent crime ('assault') or property crime ('property')"
+   },
+   {
+    "name": "type",
+    "title": "Crime Type",
+    "description": "[Categorical] The specific type of crime in snake case"
+   },
+   {
+    "name": "crimes",
+    "title": "Number of Crimes",
+    "description": "[Integer] The number of actual crimes where a conviction was secured"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Crimes",
+   "date": "Date",
+   "state": "State",
+   "district": "District",
+   "category": "Category",
+   "type": "Type",
+   "value": "Crimes",
+   "all": "All",
+   "assault": "Violent Crime",
+   "property": "Property Crime",
+   "rape": "Rape",
+   "murder": "Murder",
+   "causing-injury": "Causing Injury",
+   "robbery-gang-armed": "Gang Robbery (Armed)",
+   "robbery-gang-unarmed": "Gang Robbery (Unarmed)",
+   "robbery-solo-armed": "Solo Robbery (Armed)",
+   "robbery-solo-unarmed": "Solo Robbery (Unarmed)",
+   "theft-other": "Other Thefts",
+   "break-in": "Break-in",
+   "theft-vehicle-lorry": "Vehicle Theft (Lorry)",
+   "theft-vehicle-motorcycle": "Vehicle Theft (Motorcycle)",
+   "theft-vehicle-motorcar": "Vehicle Theft (Motorcar)",
+   "burglary": "Burglary",
+   "batu-pahat": "Batu Pahat",
+   "iskandar-puteri": "Iskandar Puteri",
+   "johor-bahru-selatan": "Johor Bahru Selatan",
+   "johor-bahru-utara": "Johor Bahru Utara",
+   "kluang": "Kluang",
+   "kota-tinggi": "Kota Tinggi",
+   "kulaijaya": "Kulaijaya",
+   "ledang": "Ledang",
+   "mersing": "Mersing",
+   "muar": "Muar",
+   "nusajaya": "Nusajaya",
+   "pontian": "Pontian",
+   "segamat": "Segamat",
+   "seri-alam": "Seri Alam",
+   "baling": "Baling",
+   "bandar-baharu": "Bandar Baharu",
+   "bandar-bharu": "Bandar Bharu",
+   "kota-setar": "Kota Setar",
+   "kuala-muda": "Kuala Muda",
+   "kubang-pasu": "Kubang Pasu",
+   "kulim": "Kulim",
+   "langkawi": "Langkawi",
+   "padang-terap": "Padang Terap",
+   "pendang": "Pendang",
+   "sik": "Sik",
+   "yan": "Yan",
+   "bachok": "Bachok",
+   "gua-musang": "Gua Musang",
+   "jeli": "Jeli",
+   "kota-bharu": "Kota Bharu",
+   "kuala-krai": "Kuala Krai",
+   "machang": "Machang",
+   "pasir-mas": "Pasir Mas",
+   "pasir-puteh": "Pasir Puteh",
+   "tanah-merah": "Tanah Merah",
+   "tumpat": "Tumpat",
+   "alor-gajah": "Alor Gajah",
+   "jasin": "Jasin",
+   "melaka-tengah": "Melaka Tengah",
+   "jelebu": "Jelebu",
+   "jempol": "Jempol",
+   "kuala-pilah": "Kuala Pilah",
+   "nilai": "Nilai",
+   "port-dickson": "Port Dickson",
+   "rembau": "Rembau",
+   "seremban": "Seremban",
+   "tampin": "Tampin",
+   "bentong": "Bentong",
+   "bera": "Bera",
+   "cameron-highland": "Cameron Highland",
+   "cameron-highlands": "Cameron Highlands",
+   "jerantut": "Jerantut",
+   "kuala-lipis": "Kuala Lipis",
+   "kuantan": "Kuantan",
+   "maran": "Maran",
+   "pekan": "Pekan",
+   "raub": "Raub",
+   "rompin": "Rompin",
+   "temerloh": "Temerloh",
+   "batu-gajah": "Batu Gajah",
+   "gerik": "Gerik",
+   "hilir-perak": "Hilir Perak",
+   "ipoh": "Ipoh",
+   "kampar": "Kampar",
+   "kerian": "Kerian",
+   "kuala-kangsar": "Kuala Kangsar",
+   "manjung": "Manjung",
+   "pengkalan-hulu": "Pengkalan Hulu",
+   "perak-tengah": "Perak Tengah",
+   "selama": "Selama",
+   "sungai-siput": "Sungai Siput",
+   "taiping": "Taiping",
+   "tanjong-malim": "Tanjong Malim",
+   "tapah": "Tapah",
+   "arau": "Arau",
+   "kangar": "Kangar",
+   "padang-besar": "Padang Besar",
+   "barat-daya": "Barat Daya",
+   "seberang-perai-selatan": "Seberang Perai Selatan",
+   "seberang-perai-tengah": "Seberang Perai Tengah",
+   "seberang-perai-utara": "Seberang Perai Utara",
+   "timur-laut": "Timur Laut",
+   "beaufort": "Beaufort",
+   "beluran": "Beluran",
+   "keningau": "Keningau",
+   "kota-belud": "Kota Belud",
+   "kota-kinabalu": "Kota Kinabalu",
+   "kota-kinabatangan": "Kota Kinabatangan",
+   "kota-marudu": "Kota Marudu",
+   "kudat": "Kudat",
+   "kunak": "Kunak",
+   "lahad-datu": "Lahad Datu",
+   "papar": "Papar",
+   "penampang": "Penampang",
+   "ranau": "Ranau",
+   "sandakan": "Sandakan",
+   "semporna": "Semporna",
+   "sipitang": "Sipitang",
+   "tawau": "Tawau",
+   "tenom": "Tenom",
+   "tuaran": "Tuaran",
+   "wp-labuan": "W.P. Labuan",
+   "bau": "Bau",
+   "belaga": "Belaga",
+   "betong": "Betong",
+   "bintulu": "Bintulu",
+   "dalat": "Dalat",
+   "julau": "Julau",
+   "kanowit": "Kanowit",
+   "kapit": "Kapit",
+   "kota-samarahan": "Kota Samarahan",
+   "kuching": "Kuching",
+   "lawas": "Lawas",
+   "limbang": "Limbang",
+   "lubok-antu": "Lubok Antu",
+   "lundu": "Lundu",
+   "marudi": "Marudi",
+   "matu-daro": "Matu Daro",
+   "meradong": "Meradong",
+   "miri": "Miri",
+   "mukah": "Mukah",
+   "padawan": "Padawan",
+   "saratok": "Saratok",
+   "sarikei": "Sarikei",
+   "serian": "Serian",
+   "sibu": "Sibu",
+   "simunjan": "Simunjan",
+   "song": "Song",
+   "sri-aman": "Sri Aman",
+   "tatau": "Tatau",
+   "ampang-jaya": "Ampang Jaya",
+   "gombak": "Gombak",
+   "hulu-selangor": "Hulu Selangor",
+   "kajang": "Kajang",
+   "klang-selatan": "Klang Selatan",
+   "klang-utara": "Klang Utara",
+   "kuala-langat": "Kuala Langat",
+   "kuala-selangor": "Kuala Selangor",
+   "petaling-jaya": "Petaling Jaya",
+   "sabak-bernam": "Sabak Bernam",
+   "sepang": "Sepang",
+   "serdang": "Serdang",
+   "sg-buloh": "Sg. Buloh",
+   "shah-alam": "Shah Alam",
+   "subang-jaya": "Subang Jaya",
+   "besut": "Besut",
+   "dungun": "Dungun",
+   "hulu-terengganu": "Hulu Terengganu",
+   "kemaman": "Kemaman",
+   "kuala-terengganu": "Kuala Terengganu",
+   "marang": "Marang",
+   "setiu": "Setiu",
+   "brickfields": "Brickfields",
+   "cheras": "Cheras",
+   "dang-wangi": "Dang Wangi",
+   "sentul": "Sentul",
+   "wp-putrajaya": "W.P. Putrajaya",
+   "wangsa-maju": "Wangsa Maju"
+  }
+ },
+ "crops_district_area": {
+  "title_en": "Crop Area by District",
+  "title_ms": "Keluasan Tanaman mengikut Daerah",
+  "description_en": "Planted area of crops by district, broken down by crop type and species. The table shows a preview of the dataset using the first 100 rows only, as the full dataset is over 100,000 rows in size.",
+  "methodology_en": "Data on crops in Malaysia is collected via establishment-level surveys and censuses conducted by the Department of Statistics Malaysia (DOSM) in collaboration with the Department of Agriculture (DOA). This data is then used both for the production of agricultural statistics, as well as in the compilation of Malaysia's Gross Domestic Product (GDP) data.\n\nFor this dataset specifically, the following classifications are helpful to understand (note: paddy, coconut, and flowers are considered self-explanatory):\n- **Cash crops** are crops that can provide quick return (within 1 year) to farmers. They include sweet corn, groundnuts, cassava, yam, sweet potato and sugarcane (juice).\n- **Industrial crops** are crops grown to manufacture raw industrial materials. They are divided into several groups such as fats (coconut), and groups that produce fresheners (coffee and tea). Industrial crops are grown in large quantities with a relatively long period of planting, ranging from one year to many years.\n- **Herbs** refer to shrubs that usually have soft stems and contain plenty of water. This generally means all plants which have value to medicine, food (health and supplements), perfumes, fragrance and cosmetics. \n- **Spices** are aromatic crops used as coloring and flavoring for culinary purposes such as nutmeg and ginger.\n- **Fruits and Vegetables** refer specifically to the tropical species grown in Malaysia, which has an equatorial climate. Examples of tropical fruits are banana, mango, papaya, pineapple, durian, rambutan and jackfruit, while examples of tropical vegetables are spinach, okra, eggplant, water spinach, long beans, loofah and bitter gourd.",
+  "caveat_en": "There is no district data for fruits in Melaka in 2018 and W.P. Labuan in 2022, or for herbs and spices in Perak and Selangor in 2022. Values for breakdowns may be slightly different to totals when summed, due to rounding.",
+  "data_as_of": "2024",
+  "last_updated": "2026-11-26 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.data.gov.my/agriculture/crops_district_area.csv",
+  "link_parquet": "https://storage.data.gov.my/agriculture/crops_district_area.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "DISTRICT"
+  ],
+  "dataset_begin": 2017,
+  "dataset_end": 2024,
+  "data_source": [
+   "MAFS",
+   "DOA",
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia. Note that there is no data for W.P. Putrajaya, due to the lack of commercial agriculture in the state."
+   },
+   {
+    "name": "district",
+    "title": "Administrative District",
+    "description": "[Categorical] One of 160 administrative districts; however, districts with zero agricultural activity are removed from the dataset"
+   },
+   {
+    "name": "crop_type",
+    "title": "Crop Type",
+    "description": "[Categorical] The type of crop in snake case: cash crops, fruits, herbs, industrial crops, spices or vegetables"
+   },
+   {
+    "name": "crop_species",
+    "title": "Crop Species",
+    "description": "[Categorical] The specific species for the crop type in snake case"
+   },
+   {
+    "name": "planted_area",
+    "title": "Planted Area",
+    "description": "[Float] The total planted area of the crop in hectares"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Value",
+   "date": "Date",
+   "state": "State",
+   "district": "Administrative District",
+   "crop_type": "Crop Type",
+   "crop_species": "Crop Species",
+   "planted_area": "Planted Area",
+   "production": "Production",
+   "cash-crops": "Cash Crops",
+   "coconut": "Coconut",
+   "flower": "Flower",
+   "fruits": "Fruits",
+   "herbs": "Herbs",
+   "industrial-crops": "Industrial Crops",
+   "paddy": "Paddy",
+   "spices": "Spices",
+   "vegetables": "Vegetables"
+  }
+ },
+ "crops_district_production": {
+  "title_en": "Crop Production by District",
+  "title_ms": "Pengeluaran Tanaman mengikut Daerah",
+  "description_en": "Production of crops by district, broken down by crop type and species. The table shows a preview of the dataset using the first 100 rows only, as the full dataset is over 100,000 rows in size.",
+  "methodology_en": "Data on crops in Malaysia is collected via establishment-level surveys and censuses conducted by the Department of Statistics Malaysia (DOSM) in collaboration with the Department of Agriculture (DOA). This data is then used both for the production of agricultural statistics, as well as in the compilation of Malaysia's Gross Domestic Product (GDP) data.\n\nFor this dataset specifically, the following classifications are helpful to understand (note: paddy, coconut, and flowers are considered self-explanatory):\n- **Cash crops** are crops that can provide quick return (within 1 year) to farmers. They include sweet corn, groundnuts, cassava, yam, sweet potato and sugarcane (juice).\n- **Industrial crops** are crops grown to manufacture raw industrial materials. They are divided into several groups such as fats (coconut), and groups that produce fresheners (coffee and tea). Industrial crops are grown in large quantities with a relatively long period of planting, ranging from one year to many years.\n- **Herbs** refer to shrubs that usually have soft stems and contain plenty of water. This generally means all plants which have value to medicine, food (health and supplements), perfumes, fragrance and cosmetics. \n- **Spices** are aromatic crops used as coloring and flavoring for culinary purposes such as nutmeg and ginger.\n- **Fruits and Vegetables** refer specifically to the tropical species grown in Malaysia, which has an equatorial climate. Examples of tropical fruits are banana, mango, papaya, pineapple, durian, rambutan and jackfruit, while examples of tropical vegetables are spinach, okra, eggplant, water spinach, long beans, loofah and bitter gourd.",
+  "caveat_en": "There is no district data for fruits in Melaka in 2018 and W.P. Labuan in 2022, or for herbs and spices in Perak and Selangor in 2022. Values for breakdowns may be slightly different to totals when summed, due to rounding.",
+  "data_as_of": "2024",
+  "last_updated": "2026-11-26 12:00",
+  "next_update": "—",
+  "link_csv": "https://storage.data.gov.my/agriculture/crops_district_production.csv",
+  "link_parquet": "https://storage.data.gov.my/agriculture/crops_district_production.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "DISTRICT"
+  ],
+  "dataset_begin": 2017,
+  "dataset_end": 2024,
+  "data_source": [
+   "MAFS",
+   "DOA",
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia. Note that there is no data for W.P. Putrajaya, due to the lack of commercial agriculture in the state."
+   },
+   {
+    "name": "district",
+    "title": "Administrative District",
+    "description": "[Categorical] One of 160 administrative districts; however, districts with zero agricultural activity are removed from the dataset"
+   },
+   {
+    "name": "crop_type",
+    "title": "Crop Type",
+    "description": "[Categorical] The type of crop in snake case: cash crops, fruits, herbs, industrial crops, spices or vegetables"
+   },
+   {
+    "name": "crop_species",
+    "title": "Crop Species",
+    "description": "[Categorical] The specific species for the crop type in snake case"
+   },
+   {
+    "name": "production",
+    "title": "Production",
+    "description": "[Float] The total production of the crop in metric tonnes"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Value",
+   "date": "Date",
+   "state": "State",
+   "district": "Administrative District",
+   "crop_type": "Crop Type",
+   "crop_species": "Crop Species",
+   "planted_area": "Planted Area",
+   "production": "Production",
+   "cash-crops": "Cash Crops",
+   "coconut": "Coconut",
+   "flower": "Flower",
+   "fruits": "Fruits",
+   "herbs": "Herbs",
+   "industrial-crops": "Industrial Crops",
+   "paddy": "Paddy",
+   "spices": "Spices",
+   "vegetables": "Vegetables"
+  }
+ },
+ "crops_state": {
+  "title_en": "Crop Area and Production by State",
+  "title_ms": "Keluasan dan Pengeluaran Tanaman mengikut Negeri",
+  "description_en": "Production and planted area of crops by state from 2014 to 2024, broken down by crop type.",
+  "methodology_en": "Data on crops in Malaysia is collected via establishment-level surveys and censuses conducted by the Department of Statistics Malaysia (DOSM) in collaboration with the Department of Agriculture (DOA). This data is then used both for the production of agricultural statistics, as well as in the compilation of Malaysia's Gross Domestic Product (GDP) data.\n\nFor this dataset specifically, the following classifications are helpful to understand (note: paddy, coconut, and flowers are considered self-explanatory):\n- **Cash crops** are crops that can provide quick return (within 1 year) to farmers. They include sweet corn, groundnuts, cassava, yam, sweet potato and sugarcane (juice).\n- **Industrial crops** are crops grown to manufacture raw industrial materials. They are divided into several groups such as fats (coconut), and groups that produce fresheners (coffee and tea). Industrial crops are grown in large quantities with a relatively long period of planting, ranging from one year to many years.\n- **Herbs** refer to shrubs that usually have soft stems and contain plenty of water. This generally means all plants which have value to medicine, food (health and supplements), perfumes, fragrance and cosmetics. \n- **Spices** are aromatic crops used as coloring and flavoring for culinary purposes such as nutmeg and ginger.\n- **Fruits and Vegetables** refer specifically to the tropical species grown in Malaysia, which has an equatorial climate. Examples of tropical fruits are banana, mango, papaya, pineapple, durian, rambutan and jackfruit, while examples of tropical vegetables are spinach, okra, eggplant, water spinach, long beans, loofah and bitter gourd.",
+  "caveat_en": "Values for breakdowns may be slightly different to totals when summed, due to rounding. Figures for 2014 to 2016 are published to the nearest whole number.",
+  "data_as_of": "2024",
+  "last_updated": "2026-10-11 12:00",
+  "next_update": "2026-12-31 18:00",
+  "link_csv": "https://storage.data.gov.my/agriculture/crops_state.csv",
+  "link_parquet": "https://storage.data.gov.my/agriculture/crops_state.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE"
+  ],
+  "dataset_begin": 2014,
+  "dataset_end": 2024,
+  "data_source": [
+   "MAFS",
+   "DOA",
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia. Note that there is no data for W.P. Putrajaya, due to the lack of commercial agriculture in the state."
+   },
+   {
+    "name": "crop_type",
+    "title": "Crop Type",
+    "description": "[Categorical] The type of crop in snake case, covering cash crops, industrial crops, coconut, paddy, flowers, herbs, spices, fruits and vegetables"
+   },
+   {
+    "name": "planted_area",
+    "title": "Planted Area",
+    "description": "[Float] The total planted area of the crop in hectares"
+   },
+   {
+    "name": "production",
+    "title": "Production",
+    "description": "[Float] The total production of the crop in metric tonnes"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Value",
+   "date": "Date",
+   "state": "State",
+   "crop_type": "Crop Type",
+   "planted_area": "Planted Area",
+   "production": "Production",
+   "cash-crops": "Cash Crops",
+   "coconut": "Coconut",
+   "flower": "Flower",
+   "fruits": "Fruits",
+   "herbs": "Herbs",
+   "industrial-crops": "Industrial Crops",
+   "paddy": "Paddy",
+   "spices": "Spices",
+   "vegetables": "Vegetables"
+  }
+ },
+ "mineral_extraction": {
+  "title_en": "Extraction of Minerals by State and Commodity",
+  "title_ms": "Pengeluaran Mineral mengikut Negeri dan Komoditi",
+  "description_en": "Annual extraction of mineral commodities by state from 2016 to 2021.",
+  "methodology_en": "Data on mineral extraction in Malaysia is produced by the Mineral Intelligence Unit based on data collected via establishment-level surveys and censuses conducted by the Department of Mineral and Geoscience (JMG), in collaboration with the Department of Statistics Malaysia (DOSM). Accordingly, this data reflects the extractive activities of establishments registered with the DMG only. The data shown here is also used for the production of Malaysia's official GDP statistics.\n\nFrom a definitional perspective, it should be noted that:\n- The production of non-metallic aggregates in Sabah and Sarawak includes gravel.\n- Silica production includes silica sand, as well as sand as a by-product of tin mining and crushed quartz rock.",
+  "caveat_en": "National totals may be slightly different to the sum of state values due to rounding.",
+  "data_as_of": "2021",
+  "last_updated": "2024-09-01 12:00",
+  "next_update": "tbc",
+  "link_csv": "https://storage.data.gov.my/mining/mineral_extraction.csv",
+  "link_parquet": "https://storage.data.gov.my/mining/mineral_extraction.parquet",
+  "frequency": "MONTHLY",
+  "geography": [
+   "NATIONAL",
+   "STATE"
+  ],
+  "dataset_begin": 2016,
+  "dataset_end": 2021,
+  "data_source": [
+   "JMG",
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia; note that W.P. Labuan is not present in the dataset due to an absence of mineral extraction activitiy in the state."
+   },
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 since the data is at annual frequency"
+   },
+   {
+    "name": "type",
+    "title": "Commodity Type",
+    "description": "[Categorical] The type of commodity in snake case; either energy ('energy'), metallic ('metallic') or non-metallic ('non_metallic')."
+   },
+   {
+    "name": "commodity",
+    "title": "Commodity",
+    "description": "[Categorical] The mineral commodity extracted in snake case, such as coal, bauxite, gold, feldspare, limestone, etc."
+   },
+   {
+    "name": "production",
+    "title": "Extraction",
+    "description": "[Float] The quantity of the commodity extracted; all values are in metric tonnes except for gold and silver, which are denominated in grammes"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Extraction",
+   "date": "Date",
+   "state": "State",
+   "type": "Commodity Type",
+   "commodity": "Commodity",
+   "production": "Production",
+   "energy": "Energy",
+   "metallic": "Metallic",
+   "non-metallic": "Non-metallic",
+   "coal": "Coal",
+   "bauxite": "Bauxite",
+   "gold": "Gold",
+   "ilmenite": "Ilmenite",
+   "iron-ore": "Iron Ore",
+   "manganese": "Manganese",
+   "monazite": "Monazite (Rare Earth)",
+   "rutile": "Rutile",
+   "silver": "Silver",
+   "struverite": "Struverite",
+   "tin-ore": "Tin Ore",
+   "xenotime": "Xenotime (Rare Earth)",
+   "zircon": "Zircon",
+   "aggregates": "Aggregates",
+   "clay": "Clay",
+   "earth-materials": "Earth Materials",
+   "feldspar": "Feldspar",
+   "kaolin": "Kaolin",
+   "limestone": "Limestone",
+   "mica": "Mica",
+   "sand-and-gravel": "Sand and Gravel",
+   "silica": "Silica"
+  }
+ },
+ "forest_reserve_state": {
+  "title_en": "Area of Permanent Forest Reserves by State",
+  "title_ms": "Keluasan Hutan Simpan Kekal mengikut Negeri",
+  "description_en": "The area of permanent forest reserves as of year-end, by state.",
+  "methodology_en": "Permanent Reserved Forests (PRFs) are government lands that have been gazetted under the National Forestry Act 1984. Under the National Forestry Policy 1978 (Amendment 1992), PRFs must be managed and classified under four main functions: protection, production, recreation, and research. This dataset records the area of land gazetted as PRFs in Malaysia, with the area is calculated directly from the gazetted PRF maps. For a richer understanding of the definition and purposes of PRFs, please refer to [this policy document](https://storage.data.gov.my/environment/hsk_2021-04-29.pdf).",
+  "caveat_en": "Data prior to 2017 for states in Peninsular Malaysia  includes the area of included proposed PRFs which had not yet been gazetted. Data from 2017 is based only on the area of gazetted PRFs. Furthermore, data on PRFs in Sarawak for 2010 and 2011 is not available at present and will be updated at a later date.",
+  "data_as_of": "2024",
+  "last_updated": "2026-10-11 12:00",
+  "next_update": "2026-12-31 16:00",
+  "link_csv": "https://storage.data.gov.my/environment/forest_reserve_state.csv",
+  "link_parquet": "https://storage.data.gov.my/environment/forest_reserve_state.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 2003,
+  "dataset_end": 2024,
+  "data_source": [
+   "Perhutanan",
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Peninsular Malaysia, which has been included for ease of analysis"
+   },
+   {
+    "name": "area",
+    "title": "Forest Reserve Area",
+    "description": "[Float, Hectares] The area of permanent forest reserves in that state, as of 31st December in the year recorded."
+   }
+  ],
+  "translations_en": {
+   "y1": "Value",
+   "date": "Date",
+   "state": "State",
+   "area": "Area",
+   "semenanjung-malaysia": "Semenanjung Malaysia"
+  }
+ },
+ "fish_landings": {
+  "title_en": "Monthly Landings of Marine Fish by State",
+  "title_ms": "Pendaratan Ikan Laut Bulanan mengikut Negeri",
+  "description_en": "Monthly landings of marine fish by state and coast from 2005 to 2025.",
+  "methodology_en": "Data on landings of marine fish in Malaysia is collected via establishment-level surveys and censuses conducted by the Department of Fisheries (DOF). Accordingly, this data reflects the production of establishments registered with the DOF only. In layperson terms, this means that the fish caught by individuals fishing for personal consumption are not included in this data.\n\nIt should be noted that W.P. Kuala Lumpur and W.P. Putrajaya are excluded from the data as they do not have coastlines. Classification by coast and state is conducted based on the location of where the fish was landed, not where it was caught or the registered address of the establishment. In general, fisheries data for Malaysia is published based on landings, not catches.",
+  "caveat_en": "National totals may be slightly different to the sum of state values due to rounding.",
+  "data_as_of": "2025-12",
+  "last_updated": "2026-10-10 12:02",
+  "next_update": "2027-12-31 16:00",
+  "link_csv": "https://storage.data.gov.my/agriculture/fish_landings.csv",
+  "link_parquet": "https://storage.data.gov.my/agriculture/fish_landings.parquet",
+  "frequency": "MONTHLY",
+  "geography": [
+   "NATIONAL",
+   "STATE"
+  ],
+  "dataset_begin": 2005,
+  "dataset_end": 2025,
+  "data_source": [
+   "Perikanan"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with DD set to 01 as the data is at monthly frequency"
+   },
+   {
+    "name": "coast",
+    "title": "Coast",
+    "description": "[Categorical] The coast where the fish was landed; either all coasts ('all'), the east coast of Peninsular Malaysia ('east'), west coast of Peninsular Malaysia ('west') or Borneo ('borneo')"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] The state where the fish was landed; one of 14 states (excluding W.P. Kuala Lumpur and W.P. Putrajaya, which do not have coastlines) or Malaysia (included for ease of analysis). It should be noted that Johor is a part of both the east and west coast data."
+   },
+   {
+    "name": "landings",
+    "title": "Landings",
+    "description": "[Integer] The total landings of marine fish in metric tonnes"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Landings (mt)",
+   "date": "Date",
+   "coast": "Coast",
+   "state": "State",
+   "landings": "Landings",
+   "east": "East Coast",
+   "west": "West Coast",
+   "borneo": "Borneo",
+   "all": "All Coasts",
+   "all-states": "All States"
+  }
+ },
+ "timber_production": {
+  "title_en": "Production of Major Timber Products by State",
+  "title_ms": "Pengeluaran Produk Utama Kayu mengikut Negeri",
+  "description_en": "Production of major timber products by state from 2000 to 2023, broken down by product type.",
+  "methodology_en": "Data on timber production in Malaysia is collected via establishment-level surveys and censuses conducted by the Forestry Department. Accordingly, this data reflects the production of establishments registered with Forestry Department of Peninsular Malaysia, Forestry Department of Sabah, Forestry Department of Sarawak, and Sarawak Timber Industry Development Corporation only. From a definitional perspective, it should be noted that:\n- The data on timber logs excludes the production of hevea logs, poles, coconut trunks and oil palm trunks.\n- Data for W.P. Kuala Lumpur is subsumed under Selangor. Logging activity is not conducted in W.P. Putrajaya.\n- Blockboard data was discontinued in 2013.",
+  "caveat_en": "National totals may be slightly different to the sum of state values due to rounding.",
+  "data_as_of": "2023",
+  "last_updated": "2026-09-30 12:00",
+  "next_update": "tbc",
+  "link_csv": "https://storage.data.gov.my/agriculture/timber_products.csv",
+  "link_parquet": "https://storage.data.gov.my/agriculture/timber_products.parquet",
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE"
+  ],
+  "dataset_begin": 2000,
+  "dataset_end": 2023,
+  "data_source": [
+   "Perhutanan",
+   "DOSM"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia (included for ease of analysis). Note that there is no data for W.P. Putrajaya, due to the lack of commercial logging in the state."
+   },
+   {
+    "name": "product",
+    "title": "Product Type",
+    "description": "[Categorical] The type of timber product in snake case; the 6 major products covered are logs, sawn timber, plywood, veneer, blockboard (discontinued since 2013), and moulding."
+   },
+   {
+    "name": "production",
+    "title": "Production",
+    "description": "[Float] The total production of the timber product in cubic meters (m³)"
+   }
+  ],
+  "translations_en": {
+   "x": "Date",
+   "y1": "Production (m³)",
+   "date": "Date",
+   "state": "State",
+   "product": "Product Type",
+   "production": "Production",
+   "logs": "Logs",
+   "sawn-timber": "Sawn Timber",
+   "plywood": "Plywood",
+   "veneer": "Veneer",
+   "blockboard": "Blockboard",
+   "moulding": "Moulding"
+  }
+ },
+ "local_authority_sex": {
+  "title_en": "Female Representation in Local Authorities",
+  "title_ms": "Perwakilan Wanita dalam Pihak Berkuasa Tempatan",
+  "description_en": "Proportion of women and men in Malaysian local authorities, by state and local authority.",
+  "methodology_en": "This dataset is compiled from official records of Malaysian local authorities as of January 1st each year. The proportions of women and men are computed using the total number of filled positions as the denominator, meaning that vacancies are not included.",
+  "caveat_en": "The data reflects the composition of local authorities at the start of the year. Therefore, it does not capture any changes in composition that occur during the year. However, the proportions usually do not fluctuate significantly. From 2022 onwards, state and national totals ('All') are compiled by KPKT at state level, and may therefore differ from the composition of the individual local authorities, which are available up to 2022. W.P. Kuala Lumpur, W.P. Labuan and W.P. Putrajaya are not covered by these totals.",
+  "data_as_of": "2024",
+  "last_updated": "2026-10-11 12:00",
+  "next_update": "-",
+  "link_csv": "https://storage.data.gov.my/publicadmin/local_authority_sex.csv",
+  "link_parquet": "https://storage.data.gov.my/publicadmin/local_authority_sex.parquet",
+  "frequency": "ANNUAL",
+  "geography": [
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "data_source": [
+   "KPKT"
+  ],
+  "fields": [
+   {
+    "name": "date",
+    "title": "Date",
+    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency."
+   },
+   {
+    "name": "state",
+    "title": "State",
+    "description": "[Categorical] One of 16 states, or Malaysia"
+   },
+   {
+    "name": "local_authority",
+    "title": "Local Authority",
+    "description": "[Categorical] Name of the local authority, or 'All' for the total of the state"
+   },
+   {
+    "name": "female",
+    "title": "Women",
+    "description": "[Float, %] Women as a percentage of total filled positions"
+   },
+   {
+    "name": "male",
+    "title": "Men",
+    "description": "[Float, %] Men as a percentage of total filled positions"
+   }
+  ],
+  "translations_en": {
+   "date": "Date",
+   "state": "State",
+   "local_authority": "Local Authority",
+   "female": "Women (%)",
+   "male": "Men (%)",
+   "all": "All",
+   "majlis-bandaraya-iskandar-puteri": "Majlis Bandaraya Iskandar Puteri",
+   "majlis-bandaraya-johor-bahru": "Majlis Bandaraya Johor Bahru",
+   "majlis-bandaraya-pasir-gudang": "Majlis Bandaraya Pasir Gudang",
+   "majlis-daerah-kota-tinggi": "Majlis Daerah Kota Tinggi",
+   "majlis-daerah-labis": "Majlis Daerah Labis",
+   "majlis-daerah-mersing": "Majlis Daerah Mersing",
+   "majlis-daerah-simpang-renggam": "Majlis Daerah Simpang Renggam",
+   "majlis-daerah-tangkak": "Majlis Daerah Tangkak",
+   "majlis-daerah-yong-peng": "Majlis Daerah Yong Peng",
+   "majlis-perbandaran-batu-pahat": "Majlis Perbandaran Batu Pahat",
+   "majlis-perbandaran-kluang": "Majlis Perbandaran Kluang",
+   "majlis-perbandaran-kulai": "Majlis Perbandaran Kulai",
+   "majlis-perbandaran-muar": "Majlis Perbandaran Muar",
+   "majlis-perbandaran-pengerang": "Majlis Perbandaran Pengerang",
+   "majlis-perbandaran-pontian": "Majlis Perbandaran Pontian",
+   "majlis-perbandaran-segamat": "Majlis Perbandaran Segamat",
+   "majlis-bandaraya-alor-setar": "Majlis Bandaraya Alor Setar",
+   "majlis-daerah-baling": "Majlis Daerah Baling",
+   "majlis-daerah-bandar-baharu": "Majlis Daerah Bandar Baharu",
+   "majlis-daerah-padang-terap": "Majlis Daerah Padang Terap",
+   "majlis-daerah-pendang": "Majlis Daerah Pendang",
+   "majlis-daerah-sik": "Majlis Daerah Sik",
+   "majlis-daerah-yan": "Majlis Daerah Yan",
+   "majlis-perbandaran-kubang-pasu": "Majlis Perbandaran Kubang Pasu",
+   "majlis-perbandaran-kulim": "Majlis Perbandaran Kulim",
+   "majlis-perbandaran-langkawi": "Majlis Perbandaran Langkawi",
+   "majlis-perbandaran-sungai-petani": "Majlis Perbandaran Sungai Petani",
+   "majlis-daerah-bachok": "Majlis Daerah Bachok",
+   "majlis-daerah-dabong": "Majlis Daerah Dabong",
+   "majlis-daerah-gua-musang": "Majlis Daerah Gua Musang",
+   "majlis-daerah-jeli": "Majlis Daerah Jeli",
+   "majlis-daerah-ketereh": "Majlis Daerah Ketereh",
+   "majlis-daerah-kuala-krai": "Majlis Daerah Kuala Krai",
+   "majlis-daerah-machang": "Majlis Daerah Machang",
+   "majlis-daerah-pasir-mas": "Majlis Daerah Pasir Mas",
+   "majlis-daerah-pasir-puteh": "Majlis Daerah Pasir Puteh",
+   "majlis-daerah-tanah-merah": "Majlis Daerah Tanah Merah",
+   "majlis-daerah-tumpat": "Majlis Daerah Tumpat",
+   "majlis-perbandaran-kota-bharu": "Majlis Perbandaran Kota Bharu",
+   "majlis-bandaraya-melaka-bersejarah": "Majlis Bandaraya Melaka Bersejarah",
+   "majlis-perbandaran-alor-gajah": "Majlis Perbandaran Alor Gajah",
+   "majlis-perbandaran-hang-tuah-jaya": "Majlis Perbandaran Hang Tuah Jaya",
+   "majlis-perbandaran-jasin": "Majlis Perbandaran Jasin",
+   "majlis-bandaraya-seremban": "Majlis Bandaraya Seremban",
+   "majlis-daerah-jelebu": "Majlis Daerah Jelebu",
+   "majlis-daerah-kuala-pilah": "Majlis Daerah Kuala Pilah",
+   "majlis-daerah-rembau": "Majlis Daerah Rembau",
+   "majlis-daerah-tampin": "Majlis Daerah Tampin",
+   "majlis-perbandaran-jempol": "Majlis Perbandaran Jempol",
+   "majlis-perbandaran-port-dickson": "Majlis Perbandaran Port Dickson",
+   "majlis-bandaraya-kuantan": "Majlis Bandaraya Kuantan",
+   "majlis-daerah-bera": "Majlis Daerah Bera",
+   "majlis-daerah-cameron-highlands": "Majlis Daerah Cameron Highlands",
+   "majlis-daerah-jerantut": "Majlis Daerah Jerantut",
+   "majlis-daerah-lipis": "Majlis Daerah Lipis",
+   "majlis-daerah-maran": "Majlis Daerah Maran",
+   "majlis-daerah-pekan": "Majlis Daerah Pekan",
+   "majlis-daerah-raub": "Majlis Daerah Raub",
+   "majlis-daerah-rompin": "Majlis Daerah Rompin",
+   "majlis-perbandaran-bentong": "Majlis Perbandaran Bentong",
+   "majlis-perbandaran-temerloh": "Majlis Perbandaran Temerloh",
+   "majlis-bandaraya-ipoh": "Majlis Bandaraya Ipoh",
+   "majlis-daerah-batu-gajah": "Majlis Daerah Batu Gajah",
+   "majlis-daerah-gerik": "Majlis Daerah Gerik",
+   "majlis-daerah-kampar": "Majlis Daerah Kampar",
+   "majlis-daerah-kerian": "Majlis Daerah Kerian",
+   "majlis-daerah-lenggong": "Majlis Daerah Lenggong",
+   "majlis-daerah-pengkalan-hulu": "Majlis Daerah Pengkalan Hulu",
+   "majlis-daerah-perak-tengah": "Majlis Daerah Perak Tengah",
+   "majlis-daerah-selama": "Majlis Daerah Selama",
+   "majlis-daerah-tanjong-malim": "Majlis Daerah Tanjong Malim",
+   "majlis-daerah-tapah": "Majlis Daerah Tapah",
+   "majlis-perbandaran-kuala-kangsar": "Majlis Perbandaran Kuala Kangsar",
+   "majlis-perbandaran-manjung": "Majlis Perbandaran Manjung",
+   "majlis-perbandaran-taiping": "Majlis Perbandaran Taiping",
+   "majlis-perbandaran-teluk-intan": "Majlis Perbandaran Teluk Intan",
+   "majlis-perbandaran-kangar": "Majlis Perbandaran Kangar",
+   "majlis-bandaraya-pulau-pinang": "Majlis Bandaraya Pulau Pinang",
+   "majlis-bandaraya-seberang-perai": "Majlis Bandaraya Seberang Perai",
+   "dewan-bandaraya-kota-kinabalu": "Dewan Bandaraya Kota Kinabalu",
+   "lembaga-bandaran-kudat": "Lembaga Bandaran Kudat",
+   "majlis-daerah-beaufort": "Majlis Daerah Beaufort",
+   "majlis-daerah-beluran": "Majlis Daerah Beluran",
+   "majlis-daerah-keningau": "Majlis Daerah Keningau",
+   "majlis-daerah-kinabatangan": "Majlis Daerah Kinabatangan",
+   "majlis-daerah-kota-belud": "Majlis Daerah Kota Belud",
+   "majlis-daerah-kota-marudu": "Majlis Daerah Kota Marudu",
+   "majlis-daerah-kuala-penyu": "Majlis Daerah Kuala Penyu",
+   "majlis-daerah-kunak": "Majlis Daerah Kunak",
+   "majlis-daerah-lahad-datu": "Majlis Daerah Lahad Datu",
+   "majlis-daerah-nabawan": "Majlis Daerah Nabawan",
+   "majlis-daerah-papar": "Majlis Daerah Papar",
+   "majlis-daerah-penampang": "Majlis Daerah Penampang",
+   "majlis-daerah-pitas": "Majlis Daerah Pitas",
+   "majlis-daerah-putatan": "Majlis Daerah Putatan",
+   "majlis-daerah-ranau": "Majlis Daerah Ranau",
+   "majlis-daerah-semporna": "Majlis Daerah Semporna",
+   "majlis-daerah-sipitang": "Majlis Daerah Sipitang",
+   "majlis-daerah-tambunan": "Majlis Daerah Tambunan",
+   "majlis-daerah-telupid": "Majlis Daerah Telupid",
+   "majlis-daerah-tenom": "Majlis Daerah Tenom",
+   "majlis-daerah-tongod": "Majlis Daerah Tongod",
+   "majlis-daerah-tuaran": "Majlis Daerah Tuaran",
+   "majlis-perbandaran-sandakan": "Majlis Perbandaran Sandakan",
+   "majlis-perbandaran-tawau": "Majlis Perbandaran Tawau",
+   "dewan-bandaraya-kuching-utara": "Dewan Bandaraya Kuching Utara",
+   "majlis-bandaraya-kuching-selatan": "Majlis Bandaraya Kuching Selatan",
+   "majlis-bandaraya-miri": "Majlis Bandaraya Miri",
+   "majlis-daerah-bau": "Majlis Daerah Bau",
+   "majlis-daerah-betong": "Majlis Daerah Betong",
+   "majlis-daerah-dalat-mukah": "Majlis Daerah Dalat & Mukah",
+   "majlis-daerah-kanowit": "Majlis Daerah Kanowit",
+   "majlis-daerah-kapit": "Majlis Daerah Kapit",
+   "majlis-daerah-lawas": "Majlis Daerah Lawas",
+   "majlis-daerah-limbang": "Majlis Daerah Limbang",
+   "majlis-daerah-luar-bandar-sibu": "Majlis Daerah Luar Bandar Sibu",
+   "majlis-daerah-lubok-antu": "Majlis Daerah Lubok Antu",
+   "majlis-daerah-lundu": "Majlis Daerah Lundu",
+   "majlis-daerah-maradong-julau": "Majlis Daerah Maradong & Julau",
+   "majlis-daerah-marudi": "Majlis Daerah Marudi",
+   "majlis-daerah-matu-daro": "Majlis Daerah Matu & Daro",
+   "majlis-daerah-saratok": "Majlis Daerah Saratok",
+   "majlis-daerah-sarikei": "Majlis Daerah Sarikei",
+   "majlis-daerah-serian": "Majlis Daerah Serian",
+   "majlis-daerah-simunjan": "Majlis Daerah Simunjan",
+   "majlis-daerah-sri-aman": "Majlis Daerah Sri Aman",
+   "majlis-daerah-subis": "Majlis Daerah Subis",
+   "majlis-perbandaran-kota-samarahan": "Majlis Perbandaran Kota Samarahan",
+   "majlis-perbandaran-padawan": "Majlis Perbandaran Padawan",
+   "majlis-perbandaran-sibu": "Majlis Perbandaran Sibu",
+   "majlis-bandaraya-petaling-jaya": "Majlis Bandaraya Petaling Jaya",
+   "majlis-bandaraya-shah-alam": "Majlis Bandaraya Shah Alam",
+   "majlis-bandaraya-subang-jaya": "Majlis Bandaraya Subang Jaya",
+   "majlis-daerah-sabak-bernam": "Majlis Daerah Sabak Bernam",
+   "majlis-perbandaran-ampang-jaya": "Majlis Perbandaran Ampang Jaya",
+   "majlis-perbandaran-hulu-selangor": "Majlis Perbandaran Hulu Selangor",
+   "majlis-perbandaran-kajang": "Majlis Perbandaran Kajang",
+   "majlis-perbandaran-klang": "Majlis Perbandaran Klang",
+   "majlis-perbandaran-kuala-langat": "Majlis Perbandaran Kuala Langat",
+   "majlis-perbandaran-kuala-selangor": "Majlis Perbandaran Kuala Selangor",
+   "majlis-perbandaran-selayang": "Majlis Perbandaran Selayang",
+   "majlis-perbandaran-sepang": "Majlis Perbandaran Sepang",
+   "majlis-bandaraya-kuala-terengganu": "Majlis Bandaraya Kuala Terengganu",
+   "majlis-daerah-besut": "Majlis Daerah Besut",
+   "majlis-daerah-hulu-terengganu": "Majlis Daerah Hulu Terengganu",
+   "majlis-daerah-marang": "Majlis Daerah Marang",
+   "majlis-daerah-setiu": "Majlis Daerah Setiu",
+   "majlis-perbandaran-dungun": "Majlis Perbandaran Dungun",
+   "majlis-perbandaran-kemaman": "Majlis Perbandaran Kemaman",
+   "dewan-bandaraya-kuala-lumpur": "Dewan Bandaraya Kuala Lumpur",
+   "perbadanan-labuan": "Perbadanan Labuan",
+   "perbadanan-putrajaya": "Perbadanan Putrajaya"
+  }
+ }
+}
