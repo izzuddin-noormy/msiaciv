@@ -266,6 +266,7 @@ const RULES = [
 // --- phrases (whole words; longest first) -------------------------------------------------------------------------
 const PHRASES = {
   // more labels
+  "Timeline": "Garis masa",
   "Age": "Umur", "DOSM population estimates": "anggaran penduduk DOSM", "Labour Force Survey": "Survei Tenaga Buruh",
   "Commerce": "Perdagangan", "Gov. plaza": "Pusat pentadbiran", "Factories": "Kilang", "Farms": "Ladang",
   "Most specialised cities": "Bandar paling terkhusus", "Most specialised industry": "Industri paling terkhusus", "Most over-represented citizen": "Warga paling ketara",

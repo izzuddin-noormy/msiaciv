@@ -105,3 +105,11 @@ key `msiaciv.lang`). `web/js/i18n.js` translates what reaches the screen (DOM te
 English→Malay dictionary plus pattern rules, so the ~40 UI modules stay untouched; the Almanac's main pages have native
 Malay text in `web/js/ui/pedia_ms.js`. Proper names (places, companies, datasets) are not translated, and a long
 technical note with no full translation stays in English rather than being half-translated.
+
+## Timeline, scenarios and organisation data
+
+A timeline under the top bar plays the map from 2015 to 2030: published DOSM years, then each series' recent
+trend (hatched). **Trends** shows every yearly series for the place in focus. `pipeline/build/timeline.py` writes
+`web/data/timeline.json`; `web/js/timeline/engine.js` makes the projections and scenarios, and the same file is
+used by the self-hosted data server in [`mcp/`](mcp/README.md), an MCP server that lets an organisation load its
+own data, build what-if scenarios and drive the map from an AI agent. The organisation's data stays on its server.

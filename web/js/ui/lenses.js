@@ -181,7 +181,7 @@ export function initLensDock(opts) {
 
   // ---- legend ---------------------------------------------------------------------------------------------------
   function histogram(lens) {
-    if (histCache.has(lens.id)) return histCache.get(lens.id);
+    if (histCache.has(lens.id + (lens._ver || ''))) return histCache.get(lens.id + (lens._ver || ''));
     const counts = new Array(BINS).fill(0);
     const t = lensScale(lens);
     const owner = w.raw.owner;
@@ -195,11 +195,12 @@ export function initLensDock(opts) {
       n++;
     }
     const h = { counts, n, max: Math.max(1, ...counts) };
-    histCache.set(lens.id, h);
+    histCache.set(lens.id + (lens._ver || ''), h);
     return h;
   }
 
   function sourceLine(lens) {
+    if (lens.sourceLine) return esc(lens.sourceLine);
     const src = sources.find((s) => s.id === lens.source);
     const name = src ? src.publisher && src.title.length > 44 ? src.publisher : src.title : lens.source;
     const vintage = src?.vintage || lensFile?.vintage || "";

@@ -8,6 +8,7 @@ import { bmPages, BM_TEXT } from "./pedia_ms.js";
 
 const BM = LANG === "ms";
 const L = (key, en) => (BM && BM_TEXT[key] ? BM_TEXT[key] : en);
+BM_TEXT.timeline_h = "Garis masa dan senario";
 
 const COVER_ICON = { forest_deciduous: "l-forest", forest_evergreen: "l-forest", forest_mixed: "l-forest", cropland: "l-farmland", pasture: "l-farmland", urban: "l-developed" };
 // Glyph colour that reads on a resource medallion (dark on light faces such as nuclear yellow or silver).
@@ -122,6 +123,41 @@ export function initPedia(data) {
           <td>${esc(t.description || "")}<br><span class="muted">Source: ${esc(srcName(t.source))}</span></td>
           <td class="num">${count.get(t.id) || 0}</td></tr>`).join("")}</table>`).join("")}`;
     },
+    Timeline: () => `
+      ${h2("terrain", "📈", L("timeline_h", "Timeline and what-ifs"))}
+      ${BM ? `<p>Garis masa di bawah bar atas memainkan peta dari 2015 hingga 2030. Tahun yang diterbitkan ialah data DOSM
+      sebenar; jurang antara tahun yang diterbitkan diisi dengan garis lurus; dan selepas tahun terakhir yang diterbitkan,
+      setiap siri diteruskan mengikut trend terkininya (bahagian berjalur pada garis masa). Kanta Penduduk, Pendapatan,
+      Kemiskinan, Ketaksamaan, Perbelanjaan, Pengangguran, Kadar kelahiran dan Jangka hayat berubah mengikut tahun;
+      kanta lain mempunyai satu tahun sahaja. Butang <b>Trend</b> menunjukkan setiap siri tahunan bagi tempat yang
+      difokuskan (negara, negeri atau bandar yang dipilih).</p>
+      <h4>Cara unjuran dibuat</h4>
+      <p>Bilangan dan nilai wang (penduduk, KDNK, pendapatan) berkembang pada kadar kompaun yang dipadankan dengan lima titik
+      terbitan terakhir, dihadkan kepada ±6% setahun. Peratusan (kemiskinan, pengangguran) berubah pada kadar kompaun yang
+      dihadkan kepada ±15% setahun dan semakin mendatar (×0.8 setahun). Indeks (Gini, kelahiran, jangka hayat) mengikut garis
+      lurus yang semakin mendatar. Ini ialah anggaran bagaimana-jika yang telus, bukan ramalan.</p>
+      <h4>Data organisasi dan senario</h4>
+      <p>Organisasi boleh menjalankan pelayan data msiaciv mereka sendiri (folder <code>mcp/</code> dalam repositori). Data
+      mereka kekal di pelayan itu. Peta menyambung kepadanya melalui butang <b>Data</b>; set data menjadi kanta atau penanda,
+      dan senario (contohnya 3,500 pekerjaan baharu di Kulai dari 2027) menjadi masa depan alternatif yang ditunjukkan dengan
+      garis jingga. Ejen AI menggunakan pelayan yang sama melalui MCP untuk memuatkan data, membina senario dan
+      menggerakkan peta. Andaian kesan limpahan (penduduk bagi setiap pekerjaan, pengambilan pekerja tempatan, kesan kepada
+      pendapatan dan kemiskinan) dinyatakan dan boleh diubah bagi setiap senario.</p>` : `<p>The timeline under the top bar plays the map from 2015 to 2030. Published years are DOSM's own figures;
+      gaps between published years are filled with a straight line; and after the last published year each series continues
+      its recent trend (the hatched part of the timeline). The Population, Income, Poverty, Inequality, Spending,
+      Unemployment, Birth rate and Life expectancy lenses change with the year; the other lenses have one year only. The
+      <b>Trends</b> button shows every yearly series for the place in focus (the nation, or the selected state or city).</p>
+      <h4>How projections are made</h4>
+      <p>Counts and money (population, GDP, income) grow at the compound rate fitted to their last five published points,
+      capped at ±6% a year. Shares (poverty, unemployment) change at a fitted compound rate capped at ±15% a year that
+      flattens out (×0.8 a year). Indices (Gini, births, life expectancy) follow a straight line that flattens the same
+      way. These are transparent what-if estimates, not forecasts.</p>
+      <h4>Organisation data and scenarios</h4>
+      <p>An organisation can run its own msiaciv data server (the <code>mcp/</code> folder in the repository). Its data stays
+      on that server. The map connects to it with the <b>Data</b> button; datasets become lenses or markers, and scenarios
+      (say, 3,500 new jobs in Kulai from 2027) become an alternate future drawn in orange. AI agents use the same server
+      through MCP to load data, build scenarios and move the map. The spill-over assumptions (residents per job, local
+      hiring, the effect on income and poverty) are stated and can be changed per scenario.</p>`}`,
     Sources: () => `
       ${h2("pedia", "📖", "Sources")}
       ${data.sources.map((s) => `
