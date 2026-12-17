@@ -341,7 +341,10 @@ export async function install(app) {
     set: (v) => setYear(v ? +v : T.last_actual),
   });
 
-  setYear(st.year);
+  // The map rewrites the address before extensions load, so a shared link's year is read from the address the page
+  // opened with.
+  const y0 = new URLSearchParams((window.__initialHash || "").replace(/^#/, "")).get("year");
+  setYear(y0 && !new URLSearchParams(location.hash.slice(1)).get("year") ? +y0 : st.year);
   app.emit?.("timeline", { engine: E });
 }
 
