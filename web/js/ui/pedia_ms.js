@@ -38,7 +38,7 @@ export function bmPages(data, { h2, esc }) {
   return {
     "About this map": () => `
       ${h2("pedia", "📖", "Tentang peta ini")}
-      <p>Inilah Malaysia yang sebenar, dilukis seperti permainan strategi. Tiada yang direka: setiap jubin, bandar dan angka
+      <p>Inilah Malaysia yang sebenar dalam sebuah visualisasi data terbuka. Tiada yang direka: setiap jubin, bandar dan angka
       datang daripada data terbuka kerajaan Malaysia (data.gov.my dan OpenDOSM) serta data peta asas global, yang
       disenaraikan di bawah <i>Sumber data</i>. Ia diadaptasi daripada
       <a href="https://karpathy.ai/usaciv" target="_blank" rel="noopener">usaciv</a> karya Andrej Karpathy.</p>

@@ -4,7 +4,7 @@
 // To re-render with the site's name, edit CONFIG and press Render again.
 export const CONFIG = {
   title: "The Malaysia",
-  subtitle: "as a strategy game — built from real public data",
+  subtitle: "an open data visualiser — built from real public data",
   url: "msiaciv.vercel.app", // shown big on the end card ("" shows the cta line instead)
   cta: "Open source · link below", // shown on the end card instead while url is empty ("" hides the line)
 };

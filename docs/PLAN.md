@@ -1,4 +1,4 @@
-# msiaciv — Malaysia as a strategy-game map
+# msiaciv — Malaysia open data visualiser
 
 A port of Karpathy's [usaciv](https://karpathy.ai/usaciv) to Malaysia, built from data.gov.my / OpenDOSM.
 Status: plan (16 Dec 2026). Source analysed: `usaciv-source.zip` (≈30k lines of JS, ≈11k lines of Python, 31 US sources).

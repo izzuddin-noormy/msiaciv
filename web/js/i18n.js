@@ -30,7 +30,7 @@ const SENTENCES = {
   "Living standards": "Taraf hidup",
   "Nothing is invented: every tile, city and number comes from Malaysian government open data (data.gov.my and OpenDOSM) plus global base-map data, listed under Sources.":
     "Tiada yang direka: setiap jubin, bandar dan angka datang daripada data terbuka kerajaan Malaysia (data.gov.my dan OpenDOSM) serta data peta asas global, yang disenaraikan di bawah Sumber.",
-  "This is the real Malaysia, drawn like a strategy game.": "Inilah Malaysia yang sebenar, dilukis seperti permainan strategi.",
+  "This is the real Malaysia in an open data visualiser.": "Inilah Malaysia yang sebenar dalam sebuah visualisasi data terbuka.",
   "It is a port of Andrej Karpathy's usaciv.": "Ia diadaptasi daripada usaciv karya Andrej Karpathy.",
   "Terrain comes from elevation samples inside each hex.": "Rupa bumi datang daripada sampel ketinggian di dalam setiap heks.",
   "Their numbers cover the whole district or conurbation, not just the town.": "Angkanya meliputi seluruh daerah atau konurbasi, bukan pekan itu sahaja.",
@@ -521,7 +521,7 @@ if (LANG === "ms") {
         else for (const n of m.addedNodes) walk(n);
       }
     }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
-    document.title = "msiaciv — Malaysia sebagai permainan strategi";
+    document.title = "msiaciv — Visualisasi data terbuka Malaysia";
   };
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 }

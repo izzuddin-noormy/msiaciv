@@ -1,9 +1,9 @@
-# msiaciv: Malaysia as a strategy game, built from government open data
+# msiaciv: Malaysia open data visualiser, built from government open data
 
 **Live: [msiaciv.vercel.app](https://msiaciv.vercel.app)**
 
-A port of Andrej Karpathy's [usaciv](https://karpathy.ai/usaciv) to Malaysia. It is a visualizer, not a game: the
-real Malaysia drawn like a turn-based 4X strategy map. Every statistic comes from Malaysian government open data
+A port of Andrej Karpathy's [usaciv](https://karpathy.ai/usaciv) to Malaysia. It is an open data visualiser of the
+real Malaysia. Every statistic comes from Malaysian government open data
 ([data.gov.my](https://data.gov.my) and [OpenDOSM](https://open.dosm.gov.my)); the base map (relief, land cover,
 coastlines) comes from global public datasets. Every number traces back to its file in the in-app **Almanac**.
 

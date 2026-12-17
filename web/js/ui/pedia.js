@@ -30,7 +30,7 @@ export function initPedia(data) {
   const pages = {
     "About this map": () => `
       ${h2("pedia", "📖", "About this map")}
-      <p>This is the real Malaysia, drawn like a strategy game. Nothing is invented: every tile, city and number comes
+      <p>This is the real Malaysia in an open data visualiser. Nothing is invented: every tile, city and number comes
       from Malaysian government open data (data.gov.my and OpenDOSM) plus global base-map data, listed under <i>Sources</i>.
       It is a port of Andrej Karpathy's <a href="https://karpathy.ai/usaciv" target="_blank" rel="noopener">usaciv</a>.</p>
       <h4>How it's built</h4>
