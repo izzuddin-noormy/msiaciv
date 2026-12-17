@@ -267,6 +267,7 @@ const RULES = [
 const PHRASES = {
   // more labels
   "Timeline": "Garis masa",
+  "Malaysia State of Civilisation Observability": "Pemerhatian Ketamadunan Malaysia",
   "Age": "Umur", "DOSM population estimates": "anggaran penduduk DOSM", "Labour Force Survey": "Survei Tenaga Buruh",
   "Commerce": "Perdagangan", "Gov. plaza": "Pusat pentadbiran", "Factories": "Kilang", "Farms": "Ladang",
   "Most specialised cities": "Bandar paling terkhusus", "Most specialised industry": "Industri paling terkhusus", "Most over-represented citizen": "Warga paling ketara",
@@ -521,7 +522,7 @@ if (LANG === "ms") {
         else for (const n of m.addedNodes) walk(n);
       }
     }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
-    document.title = "msiaciv — Visualisasi data terbuka Malaysia";
+    document.title = "Pemerhatian Ketamadunan Malaysia";
   };
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 }

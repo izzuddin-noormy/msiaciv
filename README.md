@@ -1,4 +1,4 @@
-# msiaciv: Malaysia open data visualiser, built from government open data
+# Malaysia State of Civilisation Observability (msiaciv)
 
 **Live: [msiaciv.vercel.app](https://msiaciv.vercel.app)**
 
