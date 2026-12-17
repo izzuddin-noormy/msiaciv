@@ -1,10 +1,12 @@
 // Small multiples: every yearly series the public data has for the place in focus, 2015 → 2030, with the
 // published years, the estimates, the projection and (when one is on) the scenario's alternate path.
-const SHOW = ["population", "gdp", "gdp_pc", "income", "poverty", "unemployment", "employed", "spending", "gini", "life", "births"];
+const SHOW = ["population", "gdp", "gdp_pc", "income", "wages", "basket", "poverty", "unemployment", "employed", "spending", "gini",
+  "life", "births", "deaths", "doctors", "treated_water", "cars"];
 const NAME_MS = {
   population: "Penduduk", gdp: "KDNK", gdp_pc: "KDNK per kapita", income: "Pendapatan isi rumah median",
   poverty: "Kemiskinan", unemployment: "Pengangguran", employed: "Penduduk bekerja", spending: "Perbelanjaan isi rumah",
-  gini: "Ketaksamaan (Gini)", life: "Jangka hayat", births: "Kadar kelahiran",
+  gini: "Ketaksamaan (Gini)", life: "Jangka hayat", births: "Kadar kelahiran", wages: "Gaji median",
+  deaths: "Kadar kematian", doctors: "Doktor per 10,000", treated_water: "Air terawat", cars: "Kereta baharu per 1,000", basket: "Kos sara hidup (bakul)",
 };
 
 const W = 210, H = 86, PAD = { l: 4, r: 4, t: 6, b: 14 };

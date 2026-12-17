@@ -163,7 +163,7 @@ export function createEngine(timeline, baseAssumptions = {}) {
     if (!lastYearCache.has(mid)) {
       let m = -Infinity;
       const src = mid === "gdp_pc" ? "gdp" : mid;
-      for (const d of districts) for (const y of Object.keys(d[src]?.v || {})) m = Math.max(m, +y);
+      for (const d of [...districts, ...Object.values(T.states)]) for (const y of Object.keys(d[src]?.v || {})) m = Math.max(m, +y);
       lastYearCache.set(mid, m);
     }
     return lastYearCache.get(mid);
@@ -172,7 +172,12 @@ export function createEngine(timeline, baseAssumptions = {}) {
   const baseCache = new Map();
   function baseline(i, mid, A) {
     const key = `${i}|${mid}|${JSON.stringify(A)}`;
-    if (!baseCache.has(key)) baseCache.set(key, baseSeries(districts[i], mid, A));
+    if (!baseCache.has(key)) {
+      // A measure published by state only (wages, doctors …), or a district with no figure: the state's series.
+      let rec = districts[i];
+      if (!rec?.[mid] && (measures.get(mid)?.level === "state" || measures.get(mid)?.level === "nation") && T.states[rec?.state]?.[mid]) rec = T.states[rec.state];
+      baseCache.set(key, baseSeries(rec, mid, A));
+    }
     return baseCache.get(key);
   }
 
@@ -275,7 +280,8 @@ export function createEngine(timeline, baseAssumptions = {}) {
 
   // ---- aggregation for states and the nation -----------------------------------------------------------------
   const WEIGHT = { income: "population", spending: "population", poverty: "population", gini: "population",
-    births: "population", life: "population", unemployment: "employed", gdp_pc: null };
+    births: "population", life: "population", unemployment: "employed", gdp_pc: null, basket: "population",
+    wages: "employed", deaths: "population", doctors: "population", treated_water: "population", cars: "population" };
 
   function aggregate(idx, mid, run, y) {
     const m = measures.get(mid);

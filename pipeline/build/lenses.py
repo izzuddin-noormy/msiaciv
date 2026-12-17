@@ -17,7 +17,7 @@ from ..core.hexgrid import HexGrid
 from ..core.store import load_interim, write_web
 from .mapkit import DOMAIN_NOTE, percentile_domain
 
-REQUIRES = ["_world", "_economy", "_plantations"]
+REQUIRES = ["_world", "_economy", "_plantations", "_electoral", "_timeline"]
 PRODUCES = ["lenses.json"]
 
 GROUPS = [
@@ -26,7 +26,18 @@ GROUPS = [
     {"id": "knowledge", "name": "Knowledge"},
     {"id": "life", "name": "Daily life"},
     {"id": "land", "name": "Land"},
+    {"id": "parlimen", "name": "Parliament seats"},
+    {"id": "dun", "name": "State seats (DUN)"},
 ]
+
+# Seat lenses (electoral.py): measure → (name, icon, emoji, ramp)
+SEAT_LENSES = {
+    "income": ("Income", "l-income", "💵", "R_WEALTH"),
+    "poverty": ("Poverty", "l-poverty", "🥣", "R_BAD"),
+    "gini": ("Inequality", "l-income", "⚖️", "R_BAD"),
+    "spending": ("Spending", "l-home", "🛒", "R_GREEN"),
+    "unemployment": ("Unemployment", "l-poverty", "📉", "R_BAD"),
+}
 
 R_WEALTH = ["#3a1c0b", "#7a4413", "#b8781f", "#e3b23c", "#f6e27f", "#fffbe0"]
 R_BAD = ["#03051a", "#4c1d4b", "#a11a5b", "#e83f3f", "#f69c73", "#faebdd"]
@@ -225,6 +236,46 @@ def build() -> None:
                    "description": "Share of each hex planted with rubber (Wang et al. 2023, 10 m satellite map of 2021).",
                    "note": "Rubber looks much like forest from space: treat this as a good estimate.",
                    "domain": [0, 0.6], "values": pl["rubber"]})
+
+    tl = load_interim("_timeline")["state_lenses"]
+    STATE_LENS = {
+        "wages": ("prosperity", "Wages", "l-income", "💼", "median monthly wage of employees, RM (constant prices)", "usd", "good", R_WEALTH,
+                  "Median monthly salaries & wages of employees in each state, in constant prices (DOSM Salaries & Wages Survey)."),
+        "doctors": ("life", "Doctors", "l-life", "🩺", "doctors per 10,000 people", "float", "good", R_TEAL,
+                    "Doctors per 10,000 residents in each state (Ministry of Health staff ÷ DOSM population)."),
+        "deaths": ("people", "Death rate", "l-life", "🕯️", "deaths per 1,000 people", "float", "neutral", R_AGE,
+                   "Deaths per 1,000 people in each state (DOSM vital statistics). Older populations have higher rates."),
+        "treated_water": ("life", "Treated water", "l-water", "🚰", "share of living quarters with treated water", "pct", "good", R_BLUE,
+                          "Share of living quarters supplied with treated water in each state (SPAN / DOSM)."),
+    }
+    STATE_LENS["basket"] = ("prosperity", "Cost of living", "l-home", "🧺", "RM for a basket of 20 everyday items", "usd", "bad", R_BAD,
+                            "What a fixed basket of 20 everyday foods and groceries costs in each district (PriceCatcher, KPDN; "
+                            "district median prices in June).")
+    for mid, (grp, name, icon, emoji, unit, fmt, higher, ramp, desc) in STATE_LENS.items():
+        t = tl.get(mid)
+        if not t:
+            continue
+        lenses.append({"id": mid, "group": grp, "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt,
+                       "scale": "linear", "higher_is": higher, "ramp": ramp,
+                       "source": "dgm_pricecatcher" if mid == "basket" else "dgm_state",
+                       "description": f"{desc} " + (f"June {t['year']}" if mid == "basket" else f"One figure per state, {t['year']}") +
+                                      "; the timeline plays every year.",
+                       "domain": t["domain"], "values": t["values"]})
+
+    el = load_interim("_electoral")
+    for level, prefix, label, src in (("parlimen", "p", "Parliament", "dgm_income"), ("dun", "n", "DUN", "dgm_electoral")):
+        for m, (name, icon, emoji, ramp) in SEAT_LENSES.items():
+            unit, fmt, higher, _ = el["measures"][m]
+            seats = "parliament seat (P.001–P.222)" if level == "parlimen" else "state-assembly seat (DUN)"
+            lenses.append({
+                "id": f"{prefix}_{m}", "group": level, "name": f"{name} ({label})", "icon": icon, "emoji": emoji,
+                "unit": unit, "format": fmt, "scale": "linear", "higher_is": higher, "ramp": globals()[ramp],
+                "source": "dgm_electoral" if level == "dun" or m in ("spending", "gini") else
+                          "dgm_labour" if m == "unemployment" else "dgm_income",
+                "description": f"{name} by {seats}, DOSM {el['years'][level]}. Each hex shows the seats it covers, weighted by "
+                               "population. The seat boundaries appear with this lens: point at a seat for its own figures.",
+                "values": el["hex"][level][m],
+            })
 
     for lens in lenses:
         if "domain" in lens:

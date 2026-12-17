@@ -12,7 +12,8 @@ import { renderCharts } from "./charts.js";
 const BM = LANG === "ms";
 const L = (en, ms) => (BM ? ms : en);
 const LENS_MEASURE = { density: "density", income: "income", poverty: "poverty", gini: "gini", spending: "spending",
-  unemployment: "unemployment", births: "births", life: "life" };
+  unemployment: "unemployment", births: "births", life: "life", wages: "wages", doctors: "doctors", deaths: "deaths",
+  treated_water: "treated_water", basket: "basket" };
 const RAMP = ["#0b2a2e", "#165a5c", "#2f8f83", "#7cc29a", "#d4ecb0", "#ffffe0"];
 
 export async function install(app) {

@@ -6,9 +6,9 @@ years are estimates, so the UI can mark them.
 
 Measures (district level, with the years DOSM publishes):
 
-* population    persons, 2020–2026 (DOSM district estimates). 2015–2019 are estimates: 2020 back-cast with the
-                state's published yearly growth (the 2019→2020 step, where DOSM rebased on Census 2020, uses the
-                state's mean 2015–2019 growth instead).
+* population    persons, 2020–2026 (DOSM district estimates). 2000–2019 are estimates: 2020 back-cast with the
+                state's published yearly growth; a year whose growth is a rebasing step (Census 2010, Census 2020:
+                more than 1.5 points from the state's median growth) uses that median instead.
 * gdp           RM/yr at constant 2015 prices. 2015–2020 published by district; 2021–latest are estimates: the
                 state's published GDP in each of the five sectors × the district's 2020 share of that sector.
 * gdp_pc        gdp ÷ population (RM per person).
@@ -20,6 +20,24 @@ Measures (district level, with the years DOSM publishes):
 * employed      employed persons (LFS 2018–latest).
 * births        live births per 1,000 people (2020–latest).
 * life          life expectancy at birth, both sexes (2021–latest).
+* basket        cost of a fixed basket of 20 everyday items (BASKET: onions, garlic, ginger, potatoes, cucumber,
+                carrots, tomatoes, chicken, fish, eggs, sugar, cooking oil, flour, sardines, instant noodles, coconut
+                milk, Milo, chilli sauce) in each district, June of each year from 2022 (PriceCatcher, KPDN). For each
+                item, the district's median price ÷ the median across districts; the district's price level is the
+                geometric mean of those ratios over the items it has (at least 14); its basket cost = that level ×
+                the basket at median prices. KPDN districts that fall in one administrative district are averaged,
+                weighted by price records.
+
+State-level measures (one figure per state, shared by its districts on the map; "level": "state"):
+
+* wages         median monthly salary & wages of employees, RM at constant prices (2010–latest)
+* deaths        deaths per 1,000 people (2000–latest)
+* doctors       doctors per 10,000 people (MOH, 2014–2022)
+* treated_water share of living quarters with treated water (2000–latest)
+and, for states and the nation, births and life expectancy from 2000/2001 and unemployment from the quarterly LFS
+(annual mean of the four quarters) where the annual series has no figure yet.
+National only: cars, new car registrations per 1,000 people (JPJ, 2000–latest). JPJ files most registrations since
+2016 under dealer e-registration ("Rakan Niaga") rather than a state, so registrations are not mapped by state.
 
 Federal territories and Perlis take their state's LFS series (DOSM publishes them as states).
 Hex shares (which districts cover which hex, and how much of each district) are exported too, so the browser can
@@ -35,13 +53,13 @@ import math
 from ..core import names
 from ..core.geo import MAP_SCALE
 from ..core.hexgrid import HexGrid
-from ..core.store import load_interim, write_web
+from ..core.store import load_interim, save_interim, write_web
 from ..sources.datagovmy import table
 
-REQUIRES = ["_world", "_economy", "dgm_population", "dgm_gdp", "dgm_income", "dgm_labour", "dgm_health"]
-PRODUCES = ["timeline.json"]
+REQUIRES = ["_world", "_economy", "dgm_population", "dgm_gdp", "dgm_income", "dgm_labour", "dgm_health", "dgm_state", "dgm_vehicles", "dgm_pricecatcher"]
+PRODUCES = ["timeline.json", "_timeline"]
 
-FIRST_YEAR = 2015
+FIRST_YEAR = 2000
 HORIZON = 2030
 
 MEASURES = [
@@ -66,7 +84,19 @@ MEASURES = [
     {"id": "births", "name": "Birth rate", "unit": "live births per 1,000 people", "format": "float", "kind": "index",
      "higher_is": "neutral", "source": "dgm_health", "note": "JPN and DOSM vital statistics."},
     {"id": "life", "name": "Life expectancy", "unit": "years at birth", "format": "years", "kind": "index",
-     "higher_is": "good", "source": "dgm_health", "note": "DOSM abridged life tables by district."},
+     "higher_is": "good", "source": "dgm_health", "note": "DOSM abridged life tables by district; states from 2001."},
+    {"id": "basket", "name": "Cost of living", "unit": "RM for a basket of 20 everyday items", "format": "usd", "kind": "money",
+     "higher_is": "bad", "source": "dgm_pricecatcher", "note": "PriceCatcher (KPDN) prices, June of each year."},
+    {"id": "wages", "name": "Wages", "unit": "median monthly wage, RM (constant prices)", "format": "usd", "kind": "money",
+     "higher_is": "good", "source": "dgm_state", "level": "state", "note": "Salaries & Wages Survey, real terms, by state."},
+    {"id": "deaths", "name": "Death rate", "unit": "deaths per 1,000 people", "format": "float", "kind": "index",
+     "higher_is": "neutral", "source": "dgm_state", "level": "state", "note": "Vital statistics by state."},
+    {"id": "doctors", "name": "Doctors", "unit": "doctors per 10,000 people", "format": "float", "kind": "index",
+     "higher_is": "good", "source": "dgm_state", "level": "state", "note": "MOH healthcare staff by state ÷ population."},
+    {"id": "treated_water", "name": "Treated water", "unit": "share of living quarters with treated water", "format": "pct",
+     "kind": "rate", "higher_is": "good", "source": "dgm_state", "level": "state", "note": "SPAN / DOSM, by state."},
+    {"id": "cars", "name": "New cars", "unit": "new car registrations per 1,000 people", "format": "float", "kind": "index",
+     "higher_is": "neutral", "source": "dgm_vehicles", "level": "nation", "note": "JPJ registrations, Malaysia."},
 ]
 
 
@@ -96,7 +126,8 @@ def rnd(v, digits):
 
 
 DIGITS = {"population": 0, "gdp": 0, "gdp_pc": 0, "income": 0, "spending": 0, "poverty": 4, "gini": 3,
-          "unemployment": 4, "employed": 0, "births": 1, "life": 1}
+          "unemployment": 4, "employed": 0, "births": 1, "life": 1, "wages": 0, "deaths": 2, "doctors": 2,
+          "treated_water": 4, "cars": 2, "basket": 2}
 
 
 def pack(series: dict, est: set, mid: str) -> dict:
@@ -187,6 +218,76 @@ def build() -> None:
                         key=lambda r: names.state(r["state"]))
     emp_s = series_by(lfs_st_rows, lambda r: r["lf_employed"] * 1000 if r["lf_employed"] is not None else None,
                       key=lambda r: names.state(r["state"]), agg="sum")
+    # quarterly LFS: the annual mean of a state's quarters, for years the annual table has no figure yet
+    st_i, veh_i = load_interim("dgm_state"), load_interim("dgm_vehicles")
+    qacc = defaultdict(lambda: defaultdict(list))
+    for r in table(st_i, "lfs_qtr_state"):
+        st = names.state(r["state"])
+        if st and r["u_rate"] is not None:
+            qacc[st][year_of(r["date"])].append((r["u_rate"] / 100, (r["lf_employed"] or 0) * 1000))
+    q_est = defaultdict(set)
+    for st, ys in qacc.items():
+        if st == "Malaysia":
+            continue
+        for y, qs in ys.items():
+            if len(qs) == 4 and y not in urate_s.get(st, {}) and st in urate_s:
+                urate_s[st][y] = sum(u for u, _ in qs) / 4
+                emp_s.setdefault(st, {})[y] = sum(e for _, e in qs) / 4
+                q_est[st].add(y)
+
+    def state_series(ds, value, where=lambda r: True):
+        out = defaultdict(dict)
+        for r in table(st_i, ds):
+            st = names.state(r["state"])
+            v = value(r) if where(r) else None
+            if st and v is not None:
+                out[st][year_of(r["date"])] = v
+        return out
+    wages_s = state_series("wages_real_state", lambda r: r["wages_median_real"])
+    births_s = state_series("births_annual_state", lambda r: r["rate"])
+    deaths_s = state_series("deaths_state", lambda r: r["rate"])
+    life_s = state_series("life_expectancy_state", lambda r: r["life_expectancy"], lambda r: r["sex"] == "both")
+    water_s = state_series("water_access", lambda r: r["proportion"] / 100 if r["proportion"] is not None else None,
+                           lambda r: r["strata"] == "overall")
+    doctors_raw = state_series("healthcare_staff", lambda r: r["staff"], lambda r: r["type"] == "doctor")
+    doctors_s = {st: {y: v / pop_s[st][y] * 1e4 for y, v in ys.items() if pop_s.get(st, {}).get(y)}
+                 for st, ys in doctors_raw.items() if st in pop_s}
+    if "Malaysia" in doctors_raw and pop_n:
+        doctors_s["Malaysia"] = {y: v / pop_n[y] * 1e4 for y, v in doctors_raw["Malaysia"].items() if pop_n.get(y)}
+    # --- PriceCatcher basket -----------------------------------------------------------------------------------
+    pcat = load_interim("dgm_pricecatcher")["data"]
+    BASKET = ["129", "1564", "95", "1131", "113", "109", "114", "1804", "1553", "2047", "1476", "1110", "1589", "266",
+              "917", "191", "1976", "1611", "2114", "1070"]
+    by_year = defaultdict(list)
+    for mo in pcat["months"]:
+        by_year[int(mo[:4])].append(mo)
+    basket = defaultdict(dict)  # key → year → RM
+    for y, mos in by_year.items():
+        mo = next((m for m in mos if m.endswith("-06")), max(mos))
+        dists_pc = pcat["months"][mo]
+        nat = {}
+        for ic in BASKET:
+            ps = sorted(its[ic][0] for its in dists_pc.values() if ic in its)
+            if ps:
+                nat[ic] = ps[len(ps) // 2]
+        full = sum(nat.values())
+        acc = defaultdict(lambda: [0.0, 0.0])
+        for kd, its in dists_pc.items():
+            st, di = kd.split("|", 1)
+            k = names.key(st, di)
+            have = [ic for ic in BASKET if ic in its and ic in nat]
+            if not k or len(have) < 14:
+                continue
+            lvl = math.exp(sum(math.log(its[ic][0] / nat[ic]) for ic in have) / len(have))
+            w = sum(its[ic][1] for ic in have)
+            acc[k][0] += lvl * w
+            acc[k][1] += w
+        for k, (sv, w) in acc.items():
+            basket[k][y] = full * sv / w
+
+    STATE_SERIES = {"wages": wages_s, "deaths": deaths_s, "doctors": doctors_s, "treated_water": water_s,
+                    "births": births_s, "life": life_s}
+
     for st in names.SINGLE_DISTRICT:
         k = (st, st)
         if k not in urate and st in urate_s:
@@ -210,11 +311,14 @@ def build() -> None:
         p = dict(pop_d.get(k, {}))
         est = set()
         ss = pop_s.get(s, {})
-        if p and 2020 in p and all(ss.get(y) for y in range(FIRST_YEAR, 2021)):
+        if p and 2020 in p and all(ss.get(y) for y in range(FIRST_YEAR - 1, 2021)):
             # Back-cast with the state's yearly growth. The state series jumps 2019→2020 (rebased on Census 2020),
             # so that one step uses the state's mean growth of 2015–2019 instead.
-            rates = {y: ss[y] / ss[y - 1] for y in range(FIRST_YEAR + 1, 2020)}
-            rates[2020] = sum(rates.values()) / len(rates)
+            rates = {y: ss[y] / ss[y - 1] for y in range(FIRST_YEAR + 1, 2021)}
+            med = sorted(rates.values())[len(rates) // 2]
+            for y, r in rates.items():
+                if abs(r - med) > 0.015:  # a census rebasing step, not growth
+                    rates[y] = med
             for y in range(2019, FIRST_YEAR - 1, -1):
                 if y not in p:
                     p[y] = p[y + 1] / rates[y + 1]
@@ -229,13 +333,23 @@ def build() -> None:
             if p:
                 pc = {y: gs[y] / p[y] for y in gs if p.get(y)}
                 rec["gdp_pc"] = pack(pc, gest | (est & set(pc)), "gdp_pc")
-        for mid, src in (("income", inc), ("spending", spend), ("poverty", pov), ("gini", gini),
+        for mid, src in (("basket", basket), ("income", inc), ("spending", spend), ("poverty", pov), ("gini", gini),
                          ("unemployment", urate), ("employed", emp), ("births", births), ("life", life)):
             ser = src.get(k)
             if ser:
                 rec[mid] = pack(ser, set(), mid)
             else:
                 missing[mid] += 1
+        # births and life expectancy before the district series starts: the state's figure (an estimate for the district)
+        for mid in ("births", "life"):
+            st_ser = STATE_SERIES[mid].get(s, {})
+            if not st_ser:
+                continue
+            have = {int(y): v for y, v in (rec.get(mid, {}).get("v") or {}).items()}
+            first_d = min(have) if have else 9999
+            add = {y: v for y, v in st_ser.items() if y < first_d and y >= FIRST_YEAR}
+            if add:
+                rec[mid] = pack({**add, **have}, set(add) | set(rec.get(mid, {}).get("est", [])), mid)
         out_d[g] = {"name": dists[g]["name"], "state": state_of[g], **rec}
 
     # --- states and nation ----------------------------------------------------------------------------------------
@@ -262,6 +376,11 @@ def build() -> None:
                   if names.state(r["state"]) == s and r["poverty_absolute"] is not None}
         if st_pov:
             rec["poverty"] = pack(st_pov, set(), "poverty")
+        if s in q_est and "unemployment" in rec:
+            rec["unemployment"]["est"] = sorted(set(rec["unemployment"].get("est", [])) | q_est[s])
+        for mid, ser in STATE_SERIES.items():
+            if ser.get(s):
+                rec[mid] = pack(ser[s], set(), mid)
         out_s[ab] = {"name": s, **rec}
 
     nat = {"name": "Malaysia", "population": pack(pop_n, set(), "population")}
@@ -286,6 +405,16 @@ def build() -> None:
     if "Malaysia" in urate_s:
         nat["unemployment"] = pack(urate_s["Malaysia"], set(), "unemployment")
         nat["employed"] = pack(emp_s["Malaysia"], set(), "employed")
+    for mid, ser in STATE_SERIES.items():
+        if ser.get("Malaysia"):
+            nat[mid] = pack(ser["Malaysia"], set(), mid)
+    cars = defaultdict(int)  # every registration, whatever office or dealer channel filed it
+    for st, ys in veh_i["data"]["cars"].items():
+        for y, n in ys.items():
+            cars[int(y)] += n
+    last_car = str(veh_i["data"]["cars_last_date"])[:10]
+    cars_full = {y: n for y, n in cars.items() if str(y) < last_car[:4] or last_car[5:10] == "12-31"}
+    nat["cars"] = pack({y: n / pop_n[y] * 1000 for y, n in cars_full.items() if pop_n.get(y)}, set(), "cars")
     n_inc = {year_of(r["date"]): r["income_median"] for r in table(inc_i, "hh_income_state")
              if names.state(r["state"]) == "Malaysia" and r["income_median"] is not None}
     if n_inc:
@@ -314,6 +443,56 @@ def build() -> None:
         land.extend([i, sum(1 for x in s if x >= 0), len(s)])
         for k, sh in parts:
             hexes.extend([i, k, round(sh * 1e4)])
+
+    # state-measure lenses (lenses.py): each hex takes the population-weighted mean of its districts' state figures
+    dpop = [out_d.get(g, {}).get("population", {}).get("v", {}) for g in geoids]
+    dstate = [out_d.get(g, {}).get("state") for g in geoids]
+    by_cell = defaultdict(list)
+    for k in range(0, len(hexes), 3):
+        by_cell[hexes[k]].append((hexes[k + 1], hexes[k + 2] / 1e4))
+    state_lenses = {}
+    for mid in ("wages", "deaths", "doctors", "treated_water"):
+        recs = {ab: out_s[ab].get(mid, {}).get("v", {}) for ab in out_s}
+        ys = sorted({int(y) for v in recs.values() for y in v})
+        if not ys:
+            continue
+        yl = ys[-1]
+        vals = [None] * len(samples)
+        for cell, parts in by_cell.items():
+            s_ = w_ = 0.0
+            for di, sh in parts:
+                rv = recs.get(dstate[di], {})
+                yk = max((y for y in rv if int(y) <= yl and rv[y] is not None), key=int, default=None)
+                v = rv.get(yk) if yk else None  # the state's latest figure (states publish to different years)
+                w = (dpop[di].get(str(min(yl, 2026))) or dpop[di].get("2026") or 0) * sh
+                if v is None or not w:
+                    continue
+                s_ += v * w
+                w_ += w
+            if w_:
+                vals[cell] = round(s_ / w_, DIGITS[mid])
+        allv = sorted(v for r in recs.values() for v in r.values() if v is not None)
+        state_lenses[mid] = {"year": yl, "values": vals, "domain": [allv[0], allv[-1]] if allv else None}
+    for mid in ("basket",):
+        ys = sorted({int(y) for r in out_d.values() for y in (r.get(mid, {}).get("v") or {})})
+        if not ys:
+            continue
+        yl = ys[-1]
+        vals = [None] * len(samples)
+        for cell, parts in by_cell.items():
+            s_ = w_ = 0.0
+            for di, sh in parts:
+                v = out_d.get(geoids[di], {}).get(mid, {}).get("v", {}).get(str(yl))
+                w = (dpop[di].get("2026") or 0) * sh
+                if v is None or not w:
+                    continue
+                s_ += v * w
+                w_ += w
+            if w_:
+                vals[cell] = round(s_ / w_, 2)
+        allv = sorted(v for r in out_d.values() for v in (r.get(mid, {}).get("v") or {}).values() if v is not None)
+        state_lenses[mid] = {"year": yl, "values": vals, "domain": [allv[len(allv) // 50], allv[-1 - len(allv) // 50]]}
+    save_interim("_timeline", {"state_lenses": state_lenses})
 
     years_all = sorted({int(y) for rec in out_d.values() for m in rec.values() if isinstance(m, dict)
                         for y in m.get("v", {})})

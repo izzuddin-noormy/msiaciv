@@ -45,7 +45,7 @@ const shockSchema = z.object({
 export function buildMcpServer(store, { importDir, version }) {
   const { E } = store;
   const server = new McpServer({ name: "msiaciv", version }, {
-    instructions: "msiaciv data server: Malaysian public data (DOSM / data.gov.my) by district, state and nation 2015–2030, " +
+    instructions: "msiaciv data server: Malaysian public data (DOSM / data.gov.my) by district, state and nation 2000–2030, " +
       "plus this organisation's own datasets. Load data with load_dataset, build what-ifs with create_scenario, compare with " +
       "run_scenario, and show results on the person's msiaciv map with set_map_view (see get_map_view for what they are looking at). " +
       "Call explain_method before presenting projections, and say they are trend-based what-if estimates.",
@@ -60,7 +60,8 @@ export function buildMcpServer(store, { importDir, version }) {
     years: { first: E.first, last_published: E.lastActual, horizon: E.horizon },
     measures: E.measures.map((m) => ({ id: m.id, name: m.name, unit: m.unit, kind: m.kind, higher_is: m.higher_is, note: m.note })),
     states: E.states, districts: E.districts.length, assumptions: E.assumptions,
-    map_lenses_with_timeline: ["density", "income", "poverty", "gini", "spending", "unemployment", "births", "life"],
+    map_lenses_with_timeline: ["density", "income", "poverty", "gini", "spending", "unemployment", "births", "life", "wages", "doctors", "deaths", "treated_water", "basket"],
+    other_map_lenses: "seat lenses p_income, p_poverty, p_gini, p_spending, p_unemployment (parliament) and n_* (DUN); land and plantation lenses",
   }));
 
   server.registerTool("find_place", {
@@ -77,7 +78,7 @@ export function buildMcpServer(store, { importDir, version }) {
 
   server.registerTool("get_timeline", {
     title: "Get a place's timeline",
-    description: "Yearly values 2015–2030 for one place and one or more measures: published, estimated, interpolated and projected points (each labelled), optionally under a saved scenario.",
+    description: "Yearly values 2000–2030 for one place and one or more measures: published, estimated, interpolated and projected points (each labelled), optionally under a saved scenario.",
     inputSchema: {
       place: z.string().describe('District code/name, state code/name, or "nation".'),
       measures: z.array(z.string()).min(1).describe("Measure ids from list_measures."),
@@ -246,7 +247,7 @@ export function buildMcpServer(store, { importDir, version }) {
 
   server.registerTool("set_map_view", {
     title: "Show something on the map",
-    description: "Drive every msiaciv map connected to this server: set the year (2015–2030), a lens (density, income, poverty, gini, spending, unemployment, births, life, or any other map lens id) " +
+    description: "Drive every msiaciv map connected to this server: set the year (2000–2030), a lens (density, income, poverty, gini, spending, unemployment, births, life, wages, doctors, deaths, treated_water, basket, p_income … n_unemployment for seats, or any other map lens id) " +
       "or an organisation dataset, the place in focus, the scenario, the trend charts, and play/pause.",
     inputSchema: {
       year: z.number().int().optional(), lens: z.string().nullable().optional(), dataset: z.string().optional(),

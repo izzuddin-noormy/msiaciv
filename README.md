@@ -113,3 +113,18 @@ trend (hatched). **Trends** shows every yearly series for the place in focus. `p
 `web/data/timeline.json`; `web/js/timeline/engine.js` makes the projections and scenarios, and the same file is
 used by the self-hosted data server in [`mcp/`](mcp/README.md), an MCP server that lets an organisation load its
 own data, build what-if scenarios and drive the map from an AI agent. The organisation's data stays on its server.
+
+## More public data (December 2026)
+
+* **Electoral seats**: household income, spending, poverty, inequality, unemployment and population for the 222
+  parliament and 600 state-assembly (DUN) seats (`pipeline/build/electoral.py`), as ten seat lenses, seat boundaries
+  in the Map menu, and each seat's own figures under the pointer.
+* **Timeline from 2000**: real wages, deaths, doctors per 10,000, treated water (by state), births and life expectancy
+  from 2000/2001, unemployment from the quarterly LFS, and national new-car registrations. JPJ files most
+  registrations since 2016 under dealer e-registration rather than a state, so cars are national only.
+* **Cost of living**: a fixed basket of 20 everyday items priced in each district from KPDN's PriceCatcher records
+  (June of each year since 2022).
+* **Rail flows**: average daily trips between Klang Valley rail stations (Rapid Rail LRT/MRT/monorail and KTM Komuter,
+  2025), placed with the operators' GTFS Static feeds.
+
+The many-file datasets (vehicle registrations, PriceCatcher, rail ridership) are Parquet: `pip install pyarrow`.

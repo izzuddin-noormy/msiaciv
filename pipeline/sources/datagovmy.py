@@ -6,7 +6,8 @@ storage.data.gov.my. One request per dataset, cached with sha256 like every othe
 
 Each Source below groups a few related datasets. Their titles, agencies, caveats and links come from the official
 catalogue metadata (github.com/data-gov-my/datagovmy-meta, vendored in meta/catalogue.json at commit META_COMMIT),
-so the Almanac quotes the publisher's own description.
+so the Almanac quotes the publisher's own description. Entries added in December 2026 (electoral seats, state
+series, vehicles, PriceCatcher, rail ridership) come from that repository at commit a7c37c0 (noted per entry).
 
 process() keeps every row of each dataset as tidy records: {dataset_id: {"columns": [...], "rows": [[...], ...]}}
 with numbers parsed (empty → None). Builders do all the joining.
@@ -37,6 +38,13 @@ AGENCIES = {
     "Perhutanan": "Forestry Department (JPSM)",
     "Perikanan": "Department of Fisheries (DOF)",
     "KPKT": "Ministry of Local Government Development (KPKT)",
+    "JPJ": "Road Transport Department (JPJ)",
+    "KPDN": "Ministry of Domestic Trade and Cost of Living (KPDN)",
+    "SPAN": "National Water Services Commission (SPAN)",
+    "Prasarana": "Prasarana Malaysia",
+    "KTMB": "Keretapi Tanah Melayu (KTMB)",
+    "MOT": "Ministry of Transport (MOT)",
+    "NRES": "Ministry of Natural Resources and Environmental Sustainability (NRES)",
 }
 
 
@@ -226,3 +234,32 @@ class LocalGov(DataGovMy):
 
 
 LocalGov.info = LocalGov.make_info("dgm_localgov", "Local authority councillors by sex", ["Local authorities list"])
+
+
+class Electoral(DataGovMy):
+    DATASETS = ["population_dun", "hh_income_dun", "hh_expenditure_dun", "hh_poverty_dun", "hh_inequality_dun",
+                "hh_expenditure_parlimen", "hh_inequality_parlimen", "lfs_dun"]
+    info = None
+
+    def keep(self, ds, row):
+        if ds == "population_dun":
+            return row.get("sex") == "both" and row.get("age") == "overall" and row.get("ethnicity") == "overall"
+        return True
+
+
+Electoral.info = Electoral.make_info(
+    "dgm_electoral", "Population, household income, spending, poverty, inequality and labour force by parliament and state seat",
+    ["Parliament and state-seat (DUN) lenses", "Seat boundaries layer"],
+)
+
+
+class StateSeries(DataGovMy):
+    DATASETS = ["lfs_qtr_state", "wages_real_state", "births_annual_state", "deaths_state", "life_expectancy_state",
+                "water_access", "healthcare_staff"]
+    info = None
+
+
+StateSeries.info = StateSeries.make_info(
+    "dgm_state", "Yearly state series: quarterly labour force, real wages, births, deaths, life expectancy, treated water, healthcare staff",
+    ["Timeline from 2000", "Wages, water access, doctors and nurses lenses"],
+)

@@ -631,3 +631,7 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
   .tl-year { min-width: 50px; } .tl-kind { display: none; }
   .tl-conn-pop { right: 8px; left: 8px; width: auto; }
 }
+
+.seat-tip { border-collapse: collapse; margin: 4px 0 2px; font-size: 12px; }
+.seat-tip td { padding: 1px 4px 1px 0; }
+.seat-tip tr.hl td { color: var(--gold-bright); }

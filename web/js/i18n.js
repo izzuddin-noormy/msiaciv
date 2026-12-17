@@ -204,6 +204,16 @@ const SENTENCES = {
   "Click to sort.": "Klik untuk mengisih.",
   "Open the report": "Buka laporan",
   "Explore the data": "Teroka data",
+  // Seats, state series, cost of living, rail
+  "Median monthly salaries & wages of employees in each state, in constant prices (DOSM Salaries & Wages Survey).": "Gaji & upah bulanan median pekerja di setiap negeri, pada harga malar (Survei Gaji & Upah DOSM).",
+  "Doctors per 10,000 residents in each state (Ministry of Health staff ÷ DOSM population).": "Doktor bagi setiap 10,000 penduduk di setiap negeri (kakitangan Kementerian Kesihatan ÷ penduduk DOSM).",
+  "Deaths per 1,000 people in each state (DOSM vital statistics).": "Kematian bagi setiap 1,000 penduduk di setiap negeri (perangkaan penting DOSM).",
+  "Older populations have higher rates.": "Penduduk yang lebih tua mempunyai kadar yang lebih tinggi.",
+  "Share of living quarters supplied with treated water in each state (SPAN / DOSM).": "Peratusan tempat kediaman yang dibekalkan air terawat di setiap negeri (SPAN / DOSM).",
+  "What a fixed basket of 20 everyday foods and groceries costs in each district (PriceCatcher, KPDN; district median prices in June).": "Kos sebakul tetap 20 barangan makanan dan runcit harian di setiap daerah (PriceCatcher, KPDN; harga median daerah pada bulan Jun).",
+  "Each hex shows the seats it covers, weighted by population.": "Setiap heks menunjukkan kerusi yang diliputinya, diwajarkan mengikut penduduk.",
+  "The seat boundaries appear with this lens: point at a seat for its own figures.": "Sempadan kerusi dipaparkan bersama kanta ini: tuding kerusi untuk melihat angkanya sendiri.",
+  "Average daily trips between Klang Valley rail stations (Rapid Rail and KTM Komuter)": "Purata perjalanan sehari antara stesen rel Lembah Klang (Rapid Rail dan KTM Komuter)",
 };
 
 // --- pattern rules (run before phrases) -------------------------------------------------------------------------
@@ -254,6 +264,10 @@ const RULES = [
   [/^Built-up \((\d+)\) is ≥ (\d+%) of the hex's land, whatever else is there\.$/, "Kawasan terbina ($1) ialah ≥ $2 daripada tanah heks, walau apa pun yang lain."],
   [/^(\w+): (\d+) of (\d+) (\w+)(.*)$/, (m, a, x, y, b, rest) => /^(Workforce|Generations|Community)$/.test(a) ? `${tr1(a)}: ${x} daripada ${y} ${tr1(b)}${rest.replace(/(\d+) of (\d+) ([\w-]+(?: \w+)?)/g, (q, i, j, w) => `${i} daripada ${j} ${tr1(w)}`)}` : m],
   [/^Each figure ≈ (.+?) (workers|residents) · (.+) in all(.*)$/, (m, a, w, b, rest) => `Setiap simbol ≈ ${a} ${w === "workers" ? "pekerja" : "penduduk"} · ${b} kesemuanya${rest.replace(" · median age ", " · umur median ")}`],
+  [/^One figure per state, (\d{4}); the timeline plays every year\.$/, "Satu angka bagi setiap negeri, $1; garis masa memainkan setiap tahun."],
+  [/^June (\d{4}); the timeline plays every year\.$/, "Jun $1; garis masa memainkan setiap tahun."],
+  [/^(Income|Poverty|Inequality|Spending|Unemployment) by parliament seat \(P\.001–P\.222\), DOSM (\d{4})\.$/, (m, a, y) => `${tr1(a)} mengikut kerusi Parlimen (P.001–P.222), DOSM ${y}.`],
+  [/^(Income|Poverty|Inequality|Spending|Unemployment) by state-assembly seat \(DUN\), DOSM (\d{4})\.$/, (m, a, y) => `${tr1(a)} mengikut kerusi Dewan Undangan Negeri (DUN), DOSM ${y}.`],
   [/(\d) counties\b/g, "$1 daerah"],
   [/#(\d+) of (\d+)/g, "#$1 daripada $2"],
   [/\b(\d[\d.,]*[KMB]?) in all\b/g, "$1 kesemuanya"],
@@ -266,6 +280,21 @@ const RULES = [
 // --- phrases (whole words; longest first) -------------------------------------------------------------------------
 const PHRASES = {
   // more labels
+  "Parliament seats": "Kerusi Parlimen", "State seats (DUN)": "Kerusi DUN",
+  "Income (Parliament)": "Pendapatan (Parlimen)", "Poverty (Parliament)": "Kemiskinan (Parlimen)", "Inequality (Parliament)": "Ketaksamaan (Parlimen)",
+  "Spending (Parliament)": "Perbelanjaan (Parlimen)", "Unemployment (Parliament)": "Pengangguran (Parlimen)",
+  "Income (DUN)": "Pendapatan (DUN)", "Poverty (DUN)": "Kemiskinan (DUN)", "Inequality (DUN)": "Ketaksamaan (DUN)",
+  "Spending (DUN)": "Perbelanjaan (DUN)", "Unemployment (DUN)": "Pengangguran (DUN)",
+  "Higher is worse": "Lebih tinggi lebih buruk", "Wages": "Gaji", "Doctors": "Doktor", "Death rate": "Kadar kematian", "Treated water": "Air terawat", "Cost of living": "Kos sara hidup",
+  "New cars": "Kereta baharu", "Rail flows": "Aliran rel",
+  "median monthly wage of employees, RM (constant prices)": "gaji bulanan median pekerja, RM (harga malar)",
+  "doctors per 10,000 people": "doktor bagi setiap 10,000 penduduk", "deaths per 1,000 people": "kematian bagi setiap 1,000 penduduk",
+  "share of living quarters with treated water": "peratusan tempat kediaman dengan air terawat",
+  "RM for a basket of 20 everyday items": "RM bagi sebakul 20 barangan harian",
+  "median household income, RM / month": "pendapatan isi rumah median, RM / bulan",
+  "mean household spending, RM / month": "purata perbelanjaan isi rumah, RM / bulan",
+  "share of households in absolute poverty": "peratusan isi rumah dalam kemiskinan mutlak",
+  "Gini coefficient of household income": "pekali Gini pendapatan isi rumah", "share of the labour force": "peratusan tenaga buruh",
   "Timeline": "Garis masa",
   "Malaysia State of Civilisation Observability": "Pemerhatian Ketamadunan Malaysia",
   "Age": "Umur", "DOSM population estimates": "anggaran penduduk DOSM", "Labour Force Survey": "Survei Tenaga Buruh",

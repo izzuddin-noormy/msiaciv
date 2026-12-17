@@ -312,88 +312,23 @@
   "title_en": "Population Table: State Legislative Assemblies (DUNs)",
   "title_ms": "Jadual Penduduk: Dewan Undangan Negeri (DUN)",
   "description_en": "Population at state legislative assembly (DUN) level from 2020 to 2022, with breakdowns by sex and nationality. The preview table shows data for the latest year only, but you may download the data in full.",
+  "description_ms": "Jumlah penduduk di peringkat dewan undangan negeri (DUN) dari 2020 ke 2022, dengan pecahan mengikut jantina dan kewarganegaraan. Jadual pratonton hanya menunjukkan data bagi tahun terkini, tetapi data penuh boleh dimuat turun.",
   "methodology_en": "The 600 DUNs enumerated in this dataset are based on the most recent electoral boundaries per the redelineation exercises in 2015 (Sabah), 2017 (Sarawak) and 2018 (Peninsular Malaysia). Values for 2020 are based on adjusted data from the Population Census conducted in that year. Values for all other years are intercensal mid-year population estimates. The intercensal estimates were generated using the cohort-component method, which estimates the latest year's population by taking the previous year's value, then adding births, subtracting deaths, and adding net migration. For a deeper understanding of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/population-technotes).",
   "caveat_en": "Values for breakdowns may be slightly different to totals when summed, due to rounding to one decimal place.",
   "data_as_of": "2024",
   "last_updated": "2025-10-31 13:00",
-  "next_update": "2026-10-31 13:00",
   "link_csv": "https://storage.dosm.gov.my/population/population_dun.csv",
   "link_parquet": "https://storage.dosm.gov.my/population/population_dun.parquet",
+  "data_source": [
+   "DOSM"
+  ],
   "frequency": "YEARLY",
   "geography": [
    "DUN"
   ],
   "dataset_begin": 2020,
   "dataset_end": 2024,
-  "data_source": [
-   "DOSM"
-  ],
-  "fields": [
-   {
-    "name": "date",
-    "title": "Date",
-    "description": "[Date] The date in YYYY-MM-DD format, with MM-DD set to 01-01 as this is annual data"
-   },
-   {
-    "name": "state",
-    "title": "State",
-    "description": "[Categorical] One of 13 states; the 3 federal territories are not present in this dataset because they do not have state legislative assemblies."
-   },
-   {
-    "name": "parlimen",
-    "title": "Parliament",
-    "description": "[Categorical] One of 209 parliamentary constituencies; the remaining 13 constituencies in the 3 federal territories are not present in this dataset because they do not contain state legislative assemblies."
-   },
-   {
-    "name": "dun",
-    "title": "DUN",
-    "description": "[Categorical] One of 600 DUNs; for the avoidance of doubt, every DUN is a subset of exactly 1 Parliament (in geographical terms: every DUN is enclaved within a Parliament)."
-   },
-   {
-    "name": "sex",
-    "title": "Sex",
-    "description": "[Categorical] Either both sexes ('both'), male ('male') or female ('female')"
-   },
-   {
-    "name": "age",
-    "title": "Age Group",
-    "description": "[Categorical] Only data for all age groups ('overall') is available for now; the column is included to allow for expansion in future."
-   },
-   {
-    "name": "ethnicity",
-    "title": "Ethnic Group",
-    "description": "[Categorical] All ethnic groups ('overall'), citizen ('citizen'), or non-citizen residents ('other_noncitizen')."
-   },
-   {
-    "name": "population",
-    "title": "Population ('000)",
-    "description": "[Float] Thousands of people ('000 people)"
-   }
-  ],
-  "translations_en": {
-   "date": "Date",
-   "state": "State",
-   "parlimen": "Parliament",
-   "dun": "DUN",
-   "sex": "Sex",
-   "ethnicity": "Ethnic Group",
-   "age": "Age",
-   "population": "Population ('000)",
-   "overall_ethnicity": "All ethnic groups",
-   "bumi_malay": "Malay",
-   "chinese": "Chinese",
-   "indian": "Indian",
-   "bumi_other": "Other Bumiputera",
-   "other_citizen": "Other (citizen)",
-   "other_noncitizen": "Other (non-citizen)",
-   "overall_sex": "Both sexes",
-   "male": "Male",
-   "female": "Female",
-   "overall_age": "All ages",
-   "x": "Age",
-   "y1": "Male",
-   "y2": "Female"
-  }
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
  },
  "gdp_state_real_supply": {
   "title_en": "Annual Real GDP by State & Economic Sector",
@@ -3123,5 +3058,617 @@
    "perbadanan-labuan": "Perbadanan Labuan",
    "perbadanan-putrajaya": "Perbadanan Putrajaya"
   }
+ },
+ "hh_income_dun": {
+  "title_en": "Household Income by DUN",
+  "title_ms": "Pendapatan Isi Rumah mengikut DUN",
+  "description_en": "Mean and median gross monthly household income by DUN constituency from 2019 to 2024.",
+  "description_ms": "Purata dan penengah pendapatan kasar bulanan isi rumah mengikut kawasan DUN dari 2019 hingga 2024.",
+  "methodology_en": "Data on individual salaries and wages [in the formal economy](https://open.dosm.gov.my/dashboard/formal-sector-wages) is easy to obtain from administrative records. However, data on household income is more difficult to tabulate, as it requires the correct definition of a statistical household, as well as the inclusion of non-salary sources of income such as property income, dividends, and interest. For this reason, it requires the use of a representative survey or census.\n\n In Malaysia, data on household income (as well as expenditure and access to basic amenities) is collected through the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. The data shown here was tabulated from household-level HIES records spanning 2019 to 2024 (the latest edition). For a full description of the methodology, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "This data presents nominal values, i.e. they have not been adjusted for inflation. Furthermore, DUN-level data is only published from 2019 (relative to [state-level data](https://open.dosm.gov.my/data-catalogue/hh_income_state) which is available from 1970) as prior HIES samples were not sufficient to support DUN-level granularity.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_income_dun.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_income_dun.parquet",
+  "data_source": [
+   "DOSM"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "DUN"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "hh_expenditure_dun": {
+  "title_en": "Household Expenditure by DUN",
+  "title_ms": "Perbelajaan Isi Rumah mengikut DUN",
+  "description_en": "Mean gross monthly household expenditure by DUN constituency from 2019 to 2024.",
+  "description_ms": "Purata dan penengah perbelajaan kasar bulanan isi rumah mengikut kawasan DUN dari 2019 hingga 2024.",
+  "methodology_en": "In general, data on household expenditure is difficult to tabulate, as it requires the correct definition of a statistical household, as well as the inclusion of all modes of expenditure. For this reason, it requires the use of a representative survey or census.\n\n In Malaysia, data on household expenditure is collected through the Household Expenditure and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. The data shown here was tabulated from household-level HIES records spanning 2019 to 2024 (the latest edition). For a full description of the methodology, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "This data presents nominal values, i.e. they have not been adjusted for inflation. Furthermore, DUN-level data is only published from 2019 (relative to [state-level data](https://open.dosm.gov.my/data-catalogue/hh_expenditure_state) which is available from 1970) as prior HIES samples were not sufficient to support DUN-level granularity.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_expenditure_dun.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_expenditure_dun.parquet",
+  "data_source": [
+   "DOSM"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "DUN"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "hh_poverty_dun": {
+  "title_en": "Poverty by DUN",
+  "title_ms": "Kemiskinan mengikut DUN",
+  "description_en": "Poverty rates by DUN constituency from 2019 to 2024.",
+  "description_ms": "Kadar kemiskinan mengikut kawasan DUN dari 2019 hingga 2024.",
+  "methodology_en": "In general, poverty is defined as having household income below a specific benchmark. Accordingly, statistics on poverty in Malaysia are produced and published together with statistics on household income derived from the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. This dataset presents 2 definitions of poverty:\n 1. **Absolute Poverty**: A household is considered to be in absolute poverty if their gross monthly household income is below the Poverty Line Income (PLI). This indicates that the household does not earn sufficient income to meet basic needs for a dignified life.\n 2. **Relative Poverty**: A household is considered to be in relative poverty if their gross monthly household income is below half the national median income. This measure is used to assess relative deprivation within the district, especially as absolute and hardcore poverty rates approach 0, as is the case for Malaysia.\n\n For full details on the methodology, especially the computation of the PLI and its evolution and nuances, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "Data on hardcore poverty is not available at DUN constituency level. Furthermore, DUN-level data is only published from 2019 (relative to [state-level data](https://open.dosm.gov.my/data-catalogue/hh_poverty_state) which is available from 1970) as prior HIES samples were not sufficient to support DUN-level granularity.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_poverty_dun.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_poverty_dun.parquet",
+  "data_source": [
+   "DOSM"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "DUN"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "hh_inequality_dun": {
+  "title_en": "Income Inequality by DUN",
+  "title_ms": "Ketidaksamarataan Pendapatan mengikut DUN",
+  "description_en": "Gini coefficient at DUN constituency level from 2019 to 2024.",
+  "description_ms": "Pekali Gini di peringkat kawasan DUN dari 2019 hingga 2024.",
+  "methodology_en": "The primary Gini coefficient at state-level is computed based on the distribution of households' gross monthly income, where:\n - Gini coefficient values are bounded within 0 and 1, with higher values indicating greater income inequality.\n - A value of 0 indicates perfect equality (i.e. that every household has the same income).\n - A value of 1 indicates total inequality (i.e. that 1 household earns all the income while all others earn nothing).\n\nBecause the computation of the Gini coefficient relies on household income data, Malaysia's Gini coefficient statistics are produced and published together with statistics on household income derived from the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. For full details on the methodology, especially the computation of the PLI and its evolution and nuances, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "DUN-level data is only published from 2019 (relative to [state-level data](https://open.dosm.gov.my/data-catalogue/hh_inequality_state) which is available from 1970) as prior HIES samples were not sufficient to support DUN-level granularity.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_inequality_dun.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_inequality_dun.parquet",
+  "data_source": [
+   "DOSM"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "DUN"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "hh_expenditure_parlimen": {
+  "title_en": "Household Expenditure by Parliament",
+  "title_ms": "Perbelajaan Isi Rumah mengikut Parlimen",
+  "description_en": "Mean gross monthly household expenditure by parliamentary constituency from 2019 to 2024.",
+  "description_ms": "Purata dan penengah perbelajaan kasar bulanan isi rumah mengikut kawasan parlimen dari 2019 hingga 2024.",
+  "methodology_en": "In general, data on household expenditure is difficult to tabulate, as it requires the correct definition of a statistical household, as well as the inclusion of all modes of expenditure. For this reason, it requires the use of a representative survey or census.\n\n In Malaysia, data on household expenditure is collected through the Household Expenditure and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. The data shown here was tabulated from household-level HIES records spanning 2019 to 2024 (the latest edition). For a full description of the methodology, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "This data presents nominal values, i.e. they have not been adjusted for inflation. Furthermore, Parliment-level data is only published from 2019 (relative to [state-level data](https://open.dosm.gov.my/data-catalogue/hh_expenditure_state) which is available from 1970) as prior HIES samples were not sufficient to support Parliament-level granularity.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_expenditure_parlimen.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_expenditure_parlimen.parquet",
+  "data_source": [
+   "DOSM"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "PARLIMEN"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "hh_inequality_parlimen": {
+  "title_en": "Income Inequality by Parliament",
+  "title_ms": "Ketidaksamarataan Pendapatan mengikut Parlimen",
+  "description_en": "Gini coefficient by parliamentary constituency from 2019 to 2024.",
+  "description_ms": "Pekali Gini mengikut kawasan parlimen dari 2019 hingga 2024.",
+  "methodology_en": "The primary Gini coefficient at state-level is computed based on the distribution of households' gross monthly income, where:\n - Gini coefficient values are bounded within 0 and 1, with higher values indicating greater income inequality.\n - A value of 0 indicates perfect equality (i.e. that every household has the same income).\n - A value of 1 indicates total inequality (i.e. that 1 household earns all the income while all others earn nothing).\n\nBecause the computation of the Gini coefficient relies on household income data, Malaysia's Gini coefficient statistics are produced and published together with statistics on household income derived from the Household Income and Expenditure Survey (HIES), which is conducted at least twice within any 5-year period. For full details on the methodology, especially the computation of the PLI and its evolution and nuances, please refer to the [technical notes](https://open.dosm.gov.my/publications/technical-notes/hies-technotes).",
+  "caveat_en": "Parliament-level data is only published from 2019 (relative to [state-level data](https://open.dosm.gov.my/data-catalogue/hh_inequality_state) which is available from 1970) as prior HIES samples were not sufficient to support Parliament-level granularity.",
+  "data_as_of": "2024",
+  "last_updated": "2025-12-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/hies/hh_inequality_parlimen.csv",
+  "link_parquet": "https://storage.dosm.gov.my/hies/hh_inequality_parlimen.parquet",
+  "data_source": [
+   "DOSM"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "PARLIMEN"
+  ],
+  "dataset_begin": 2019,
+  "dataset_end": 2024,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "lfs_dun": {
+  "title_en": "Annual Principal Labour Force Statistics by DUN",
+  "title_ms": "Statistik Tenaga Buruh Tahunan Utama mengikut DUN",
+  "description_en": "Annual principal labour force statistics at DUN constituency level, including unemployment and participation rates.",
+  "description_ms": "Statistik tahunan utama berkaitan tenaga buruh di peringkat kawasan DUN, termasuk kadar pengangguran dan penyertaan.",
+  "methodology_en": "This data is produced based on the Labour Force Survey (LFS), which is designed to collect representative data on the labour force at national, state, and administrative district level. The raw survey data was subsequently aggregated at the DUN constituency level. Consistency in methodology has been maintained to ensure that the data is comparable over time. Survey findings are a monthly, quarterly and annual basis. For a full description of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/lfs-technotes).",
+  "caveat_en": "The sum of each category may not always equal to the totals shown in related tables because of independent rounding to one decimal place. However, the differences are not obvious.",
+  "data_as_of": "2023",
+  "last_updated": "2025-12-31 12:00",
+  "link_csv": "https://storage.dosm.gov.my/labour/lfs_dun.csv",
+  "link_parquet": "https://storage.dosm.gov.my/labour/lfs_dun.parquet",
+  "data_source": [
+   "DOSM"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "DUN"
+  ],
+  "dataset_begin": 2021,
+  "dataset_end": 2023,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "lfs_qtr_state": {
+  "title_en": "Quarterly Principal Labour Force Statistics by State",
+  "title_ms": "Statistik Tenaga Buruh Suku Tahunan Utama mengikut Negeri",
+  "description_en": "Quarterly principal labour force statistics by state, including unemployment and participation rates.",
+  "description_ms": "Statistik suku tahunan utama berkaitan tenaga buruh mengikut negeri, termasuk kadar pengangguran dan penyertaan.",
+  "methodology_en": "This data is produced based on the Labour Force Survey (LFS), which is designed to collect representative data on the labour force at national and state level. Consistency in methodology has been maintained to ensure that the data is comparable over time. Survey findings are a monthly, quarterly and annual basis. For a full description of the methodology, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/lfs-technotes).",
+  "caveat_en": "The sum of each category may not always equal to the totals shown in related tables because of independent rounding to one decimal place. However, the differences are not obvious.",
+  "data_as_of": "2026-Q3",
+  "last_updated": "2026-11-11 12:00",
+  "link_csv": "https://storage.dosm.gov.my/labour/lfs_qtr_state.csv",
+  "link_parquet": "https://storage.dosm.gov.my/labour/lfs_qtr_state.parquet",
+  "data_source": [
+   "DOSM"
+  ],
+  "frequency": "QUARTERLY",
+  "geography": [
+   "NATIONAL",
+   "STATE"
+  ],
+  "dataset_begin": 2017,
+  "dataset_end": 2026,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "wages_real_state": {
+  "title_en": "Annual Real Salaries & Wages by State",
+  "title_ms": "Gaji & Upah Benar Tahunan mengikut Negeri",
+  "description_en": "Real median and mean monthly salaries & wages of all employees, both Malaysian citizens and non-citizens, by state, at 2010 prices.",
+  "description_ms": "Penengah dan purata gaji & upah benar bulanan semua pekerja, iaitu warganegara Malaysia dan bukan warganegara, mengikut negeri, pada harga 2010.",
+  "methodology_en": "This data is produced from the Salaries & Wages Survey (SWS), which DOSM conducts alongside the Labour Force Survey (LFS) through personal interviews with households in private living quarters, covering urban and rural areas in all states.\n\n**Salaries & wages** refer to the monthly wage rate received by employees in the public and private sectors from their principal job in the reference month, comprising:\n- basic wages\n- cost-of-living allowances\n- other guaranteed and regularly paid allowances in cash or in kind\n- overtime payments\n\nThey exclude bonuses, gratuities, family allowances and social security payments made by employers. The statistics cover employees aged 15-64; employers, own-account workers, unpaid family workers, domestic workers employed by households and casual workers are not covered.\n\nReal salaries & wages are nominal salaries & wages adjusted for inflation using the Consumer Price Index (CPI) of each state, and are expressed at 2010 prices: real salaries & wages = nominal salaries & wages x CPI (2010) / CPI (year).",
+  "caveat_en": "",
+  "data_as_of": "2025",
+  "last_updated": "2026-09-21 12:00",
+  "link_csv": "https://storage.dosm.gov.my/labour/wages_real_state.csv",
+  "link_parquet": "https://storage.dosm.gov.my/labour/wages_real_state.parquet",
+  "data_source": [
+   "DOSM"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 2010,
+  "dataset_end": 2025,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "births_annual_state": {
+  "title_en": "Annual Live Births by State",
+  "title_ms": "Kelahiran Hidup Tahunan mengikut Negeri",
+  "description_en": "Annual number of births with signs of life upon delivery, by state.",
+  "description_ms": "Jumlah kelahiran tahunan yang bernyawa semasa dilahirkan, mengikut negeri.",
+  "methodology_en": "A live birth is a birth with signs of life upon delivery, even if only for a short while. The data on live births by state is tabulated based on information reported during the births registration process, specifically in the in Register of Birth Form (JPN.LM01). In particular, the 'state' reported in this dataset is based on the place of usual residence of the mother, not the geographical location in which the baby was born. For example, a baby born in a hospital in Kedah to a family who resides in Perlis will be counted as a live birth for Perlis. For a deeper understanding of the methodology and associated definition, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/vitalstats-technotes).",
+  "caveat_en": "This data is derived based on births registered with JPN. Accordingly, if a birth is not registered with JPN (for instance, if a foreigner chooses to register their child in their home country, or if a resident in a remote area does not register the birth of their child), it will not count in this dataset.",
+  "data_as_of": "2025",
+  "last_updated": "2026-10-15 13:00",
+  "link_csv": "https://storage.dosm.gov.my/demography/birth_state.csv",
+  "link_parquet": "https://storage.dosm.gov.my/demography/birth_state.parquet",
+  "data_source": [
+   "JPN",
+   "DOSM"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 2000,
+  "dataset_end": 2025,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "deaths_state": {
+  "title_en": "Annual Deaths by State",
+  "title_ms": "Kematian Tahunan mengikut Negeri",
+  "description_en": "Annual number of deaths registered with JPN, by state.",
+  "description_ms": "Jumlah kematian tahunan yang didaftarkan dengan JPN, mengikut negeri.",
+  "methodology_en": "The data on deaths in Malaysia is tabulated based on information reported during the deaths registration process, specifically in the in Register of Death Form (JPN.LM02). The 'state' reported in this dataset is based on the place of usual residence of the deceased, not the geographical location in which the deceased passed away. For example, a person who passes away at a hospital in Kuala Lumpur but resided in Selangor will be recorded as a death for Selangor. For a deeper understanding of the methodology and associated definition, please refer to the [Technical Notes](https://open.dosm.gov.my/publications/technical-notes/vitalstats-technotes).",
+  "caveat_en": "This data is derived based on deaths registered with JPN. Therefore, if a death is not registered with JPN (for instance, if the death of a foreigner is registered in their home country, or the death of resident in a remote area is not registered), it will generally not count in this dataset. However, adjustment has been made to the number of deaths in Sabah to account for the under-reporting of deaths detected based on the 'Study of Under Reporting of Deaths in Sabah', which was conducted by DOSM and approved by the Steering Committee on Implementation of Civil Registration and Vital Statistics in 2016.",
+  "data_as_of": "2025",
+  "last_updated": "2026-10-15 13:00",
+  "link_csv": "https://storage.dosm.gov.my/demography/death_state.csv",
+  "link_parquet": "https://storage.dosm.gov.my/demography/death_state.parquet",
+  "data_source": [
+   "JPN",
+   "DOSM"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 2000,
+  "dataset_end": 2025,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "life_expectancy_state": {
+  "title_en": "Life Expectancy by State & Sex",
+  "title_ms": "Jangkaan Hayat mengikut Negeri & Jantina",
+  "description_en": "Life expectancy at birth by state and sex.",
+  "description_ms": "Jangkaan hayat ketika lahir mengikut negeri dan jantina.",
+  "methodology_en": "Life tables are compiled from deaths registered with the National Registration Department (JPN) and mid-year population estimates, using the Coale-Demeny (West) model life tables. To smooth out random fluctuations, the final life table for a year uses the average number of deaths in that year and the years immediately before and after it; preliminary figures use an estimate of deaths for the following year, while estimates for the latest year use deaths in that year only. Life expectancy is the average number of years a person is expected to live from a given age, if the age-specific mortality rates of that year were to remain the same throughout their lifetime. Life expectancy at birth is not affected by the age structure of the population.",
+  "caveat_en": "Before 2016 (life expectancy at birth) and before 2020 (life tables), figures for Sabah include W.P. Labuan and figures for Selangor include W.P. Putrajaya, with no separate figures for W.P. Labuan and W.P. Putrajaya. Figures for Sabah are not available for 2001-2007. Figures for Sabah for 2008-2009 (and, in the life tables, 2008-2012) were compiled before a downward revision of Sabah's estimates from 2010 onwards, and are not comparable with later years. Figures for both sexes combined are available from 2012 onwards.\n\nEach annual release revises the two preceding years: figures for the latest year are estimates and those for the year before are preliminary, and both will be revised in the next release. Every year in this dataset is taken from the most recent release that covers it. Figures from 2020 onwards are based on population estimates from the Population and Housing Census of Malaysia 2020, while figures for 2010-2019 are based on the 2010 Census and will be revised in future.",
+  "data_as_of": "2026",
+  "last_updated": "2026-09-30 18:00",
+  "link_csv": "https://storage.dosm.gov.my/demography/life_expectancy_state.csv",
+  "link_parquet": "https://storage.dosm.gov.my/demography/life_expectancy_state.parquet",
+  "data_source": [
+   "JPN",
+   "DOSM"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 2001,
+  "dataset_end": 2026,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "water_access": {
+  "title_en": "Access to Treated Water by State & Strata",
+  "title_ms": "Akses ke Air Dirawat Mengikut Negeri & Strata",
+  "description_en": "Annual access of households to treated piped water by state and strata.",
+  "description_ms": "Akses isi rumah kepada sumber air paip dirawat mengikut negeri dan strata.",
+  "methodology_en": "In Malaysia, all public and private operators of water provision services must be licensed by the National Water Services Commission (SPAN), and must report key performance indicators as specified in the terms of the license issued by SPAN. This dataset represents part of that reporting, and is compiled from the transactional operational records of water supply companies across Malaysia. Official data on the [number of households](https://data.gov.my/data-catalogue/hh_profile_state) from the Department of Statistics (DOSM) is used as the target population, or the denominator for calculating percentage coverage.\n\nIt should be noted that:\n- Data for Sarawak includes LAKU Management Sdn. Bhd. (Bintulu, Miri & Limbang, Sibu Water Board, Kuching Water Board and Sarawak Rural Water Supply Department (JBALB). Figures for the rural areas of Sarawak exclude partly treated portable water supplied by the other agencies such as Ministry of Rural and Regional Development, Ministry of Health and private water supply.\n- Data for W.P. Kuala Lumpur and W.P. Putrajaya are subsumed under Selangor.",
+  "caveat_en": "This data shows the proportion of households with connected water supply. This is different from access to the public water supply system, as households may choose not to have a connected water supply, and instead use alternative sources such as ground water. This phenomenon is especially prevalent in Kelantan. For 2025, figures are available for Peninsular Malaysia and W.P. Labuan only, and are therefore not available for Sabah, Sarawak and Malaysia as a whole.",
+  "data_as_of": "2025",
+  "last_updated": "2026-10-11 12:00",
+  "link_csv": "https://storage.data.gov.my/water/water_access.csv",
+  "link_parquet": "https://storage.data.gov.my/water/water_access.parquet",
+  "data_source": [
+   "SPAN",
+   "NRES"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE"
+  ],
+  "dataset_begin": 2000,
+  "dataset_end": 2025,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "healthcare_staff": {
+  "title_en": "Healthcare Staff by State and Staff Type",
+  "title_ms": "Kakitangan Kesihatan mengikut Negeri dan Jenis Kakitangan",
+  "description_en": "Number of public sector healthcare staff at national and state level, with a breakdown by staff type.",
+  "description_ms": "Bilangan kakitangan kesihatan sektor awam di peringkat nasional dan negeri, dengan pecahan mengikut jenis kakitangan.",
+  "methodology_en": "This dataset is tabulated from the operational individual-level records maintained by the Health Informatics Centre (PIK) of the Ministry of Health. The data reflects the number of active healthcare staff as at 31 December each year.",
+  "caveat_en": "—",
+  "data_as_of": "2022-12-31 23:59",
+  "last_updated": "2024-09-01 12:00",
+  "link_csv": "https://storage.data.gov.my/healthcare/healthcare_staff.csv",
+  "link_parquet": "https://storage.data.gov.my/healthcare/healthcare_staff.parquet",
+  "data_source": [
+   "MOH"
+  ],
+  "frequency": "YEARLY",
+  "geography": [
+   "NATIONAL",
+   "STATE"
+  ],
+  "dataset_begin": 2014,
+  "dataset_end": 2022,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "registration_transactions_car": {
+  "title_en": "Car Registration Transactions",
+  "title_ms": "Transaksi Pendaftaran Kereta",
+  "description_en": "Car registration transactions from 2000 to the present. The table below provides a preview of the full dataset, which contains hundreds of thousands of transactions per year.",
+  "description_ms": "Transaksi pendaftaran kereta dari 2000 sehingga kini. Jadual di bawah memberi pratonton kepada dataset penuh yang mengandungi beratus ribu transaksi bagi setiap tahun.",
+  "methodology_en": "This dataset contains the actual transactional records of all cars registered with the Road Transport Department (JPJ) since 2000, excluding any personal identifiable data **(note: no personal data as defined by Act 709 is ever handled or even received by the data.gov.my team in the process of producing this dataset)**. Under Malaysian law, all vehicles must be registered with JPJ and be assigned a registration plate number before they can be used on the road.\n\nWhile there has been cleaning and validation conducted prior to publication, no other amendment or aggregation has been performed; each row in the dataset represents 1 registration transaction. This is the most granular form of the data, i.e. the single source of truth from which all other car registration statistics are derived, including those shown on data.gov.my.",
+  "caveat_en": "This dataset captures the registration of cars, not the sale or import or any other transaction. Therefore, if a car is not registered for use on the road, it will not be present in this dataset (e.g. cars which are purchased purely for private display).\n\nFurthermore, it should be noted that this dataset was extremely difficult to prepare, especially for data from the early 2000s when data collection systems were not as sophisticated as they are now. Accordingly, if you spot any errors in the dataset or have any suggestions to improve its quality, please write to help.dtsa@jdn.gov.my so the data.gov.my team can work with JPJ to fix or improve it as soon as possible.",
+  "data_as_of": "2026-11-30 23:59",
+  "last_updated": "2026-12-10 00:10",
+  "link_csv": "https://storage.data.gov.my/transportation/cars_YYYY-MM-DD.csv",
+  "link_parquet": "https://storage.data.gov.my/transportation/cars_YYYY-MM-DD.parquet",
+  "link_editions": [
+   "2026",
+   "2025",
+   "2024",
+   "2023",
+   "2022",
+   "2021",
+   "2020",
+   "2019",
+   "2018",
+   "2017",
+   "2016",
+   "2015",
+   "2014",
+   "2013",
+   "2012",
+   "2011",
+   "2010",
+   "2009",
+   "2008",
+   "2007",
+   "2006",
+   "2005",
+   "2004",
+   "2003",
+   "2002",
+   "2001",
+   "2000"
+  ],
+  "data_source": [
+   "JPJ",
+   "MOT"
+  ],
+  "frequency": "DAILY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 2000,
+  "dataset_end": 2026,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "registration_transactions_motorcycle": {
+  "title_en": "Motorcycle Registration Transactions",
+  "title_ms": "Transaksi Pendaftaran Motosikal",
+  "description_en": "Motorcycle registration transactions from 2000 to the present. The table below provides a preview of the full dataset, which contains hundreds of thousands of transactions per year.",
+  "description_ms": "Transaksi pendaftaran motosikal dari 2000 sehingga kini. Jadual di bawah memberi pratonton kepada dataset penuh yang mengandungi beratus ribu transaksi bagi setiap tahun.",
+  "methodology_en": "This dataset contains the actual transactional records of all motorcycles registered with the Road Transport Department (JPJ) since 2000, excluding any personal identifiable data **(note: no personal data as defined by Act 709 is ever handled or even received by the data.gov.my team in the process of producing this dataset)**. Under Malaysian law, all vehicles must be registered with JPJ and be assigned a registration plate number before they can be used on the road.\n\nWhile there has been cleaning and validation conducted prior to publication, no other amendment or aggregation has been performed; each row in the dataset represents 1 registration transaction. This is the most granular form of the data, i.e. the single source of truth from which all other motorcycle registration statistics are derived, including those shown on data.gov.my.",
+  "caveat_en": "This dataset captures the registration of motorcycles, not the sale or import or any other transaction. Therefore, if a motorcycle is not registered for use on the road, it will not be present in this dataset (e.g. motorcycles which are purchased purely for private display).\n\nFurthermore, it should be noted that this dataset was extremely difficult to prepare, especially for data from the early 2000s when data collection systems were not as sophisticated as they are now. Accordingly, if you spot any errors in the dataset or have any suggestions to improve its quality, please write to help.dtsa@jdn.gov.my so the data.gov.my team can work with JPJ to fix or improve it as soon as possible.",
+  "data_as_of": "2026-11-30 23:59",
+  "last_updated": "2026-12-10 00:10",
+  "link_csv": "https://storage.data.gov.my/transportation/motorcycles_YYYY-MM-DD.csv",
+  "link_parquet": "https://storage.data.gov.my/transportation/motorcycles_YYYY-MM-DD.parquet",
+  "link_editions": [
+   "2026",
+   "2025",
+   "2024",
+   "2023",
+   "2022",
+   "2021",
+   "2020",
+   "2019",
+   "2018",
+   "2017",
+   "2016",
+   "2015",
+   "2014",
+   "2013",
+   "2012",
+   "2011",
+   "2010",
+   "2009",
+   "2008",
+   "2007",
+   "2006",
+   "2005",
+   "2004",
+   "2003",
+   "2002",
+   "2001",
+   "2000"
+  ],
+  "data_source": [
+   "JPJ",
+   "MOT"
+  ],
+  "frequency": "DAILY",
+  "geography": [
+   "STATE"
+  ],
+  "dataset_begin": 2000,
+  "dataset_end": 2026,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "pricecatcher": {
+  "title_en": "PriceCatcher: Transactional Records",
+  "title_ms": "PriceCatcher: Rekod Transaksi",
+  "description_en": "The table below provides a preview of the full dataset, which contains over a million price records per month. We recommend that you download and work with the data in your preferred coding environment - Microsoft Excel will likely be insufficient due to the size of the dataset. This data should be used in conjuction with the Item Lookup and Premise Lookup tables.",
+  "description_ms": "Jadual di bawah memberi pratonton kepada set data penuh, yang mengandungi lebih daripada sejuta rekod harga bagi setiap bulan. Kami sarankan anda memuat turun dan menganalisa data dengan menggunakan kod - Microsoft Excel mungkin tidak memadai kerana saiz set data ini. Set data ini harus digunakan bersama dengan Jadual Carian Barangan dan Jadual Carian Premis.",
+  "methodology_en": " Prices are collected and verified by groundstaff on a daily basis, with over 2 million prices collected every month.",
+  "caveat_en": "This data is collected for the purpose of price surveillance, and is excellent for high-frequency analysis of specific items in specific locations. Inflation surveillance requires a different approach, in particular to ensure proper representativeness. Inflation analysis should be conducted using DOSM's CPI data. Therefore, PriceCatcher data should be used as a complement rather than a replacement to CPI data.",
+  "data_as_of": "2026-12-17 23:59",
+  "last_updated": "2026-12-18 12:00",
+  "link_csv": "https://storage.data.gov.my/pricecatcher/pricecatcher_YYYY-MM-DD.csv",
+  "link_parquet": "https://storage.data.gov.my/pricecatcher/pricecatcher_YYYY-MM-DD.parquet",
+  "link_editions": [
+   "2026-12",
+   "2026-11",
+   "2026-10",
+   "2026-09",
+   "2026-08",
+   "2026-07",
+   "2026-06",
+   "2026-05",
+   "2026-04",
+   "2026-03",
+   "2026-02",
+   "2026-01",
+   "2025-12",
+   "2025-11",
+   "2025-10",
+   "2025-09",
+   "2025-08",
+   "2025-07",
+   "2025-06",
+   "2025-05",
+   "2025-04",
+   "2025-03",
+   "2025-02",
+   "2025-01",
+   "2024-12",
+   "2024-11",
+   "2024-10",
+   "2024-09",
+   "2024-08",
+   "2024-07",
+   "2024-06",
+   "2024-05",
+   "2024-04",
+   "2024-03",
+   "2024-02",
+   "2024-01",
+   "2023-12",
+   "2023-11",
+   "2023-10",
+   "2023-09",
+   "2023-08",
+   "2023-07",
+   "2023-06",
+   "2023-05",
+   "2023-04",
+   "2023-03",
+   "2023-02",
+   "2023-01",
+   "2022-12",
+   "2022-11",
+   "2022-10",
+   "2022-09",
+   "2022-08",
+   "2022-07",
+   "2022-06",
+   "2022-05",
+   "2022-04",
+   "2022-03",
+   "2022-02",
+   "2022-01"
+  ],
+  "data_source": [
+   "KPDN",
+   "DOSM"
+  ],
+  "frequency": "DAILY",
+  "geography": [
+   "DISTRICT"
+  ],
+  "dataset_begin": 2022,
+  "dataset_end": 2025,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "lookup_premise": {
+  "title_en": "PriceCatcher: Premise Lookup",
+  "title_ms": "PriceCatcher: Jadual Carian Premis",
+  "description_en": "Lookup table, to be left-joined against premise code in the main PriceCatcher data.",
+  "description_ms": "Jadual carian, untuk dipadankan (left-join) dengan kod premis (premise code) dalam dataset PriceCatcher utama.",
+  "methodology_en": " Prices are collected and verified by groundstaff on a daily basis, with over 2 million prices collected every month.",
+  "caveat_en": "This data is collected for the purpose of price surveillance, and is excellent for high-frequency analysis of specific items in specific locations. Inflation surveillance requires a different approach, in particular to ensure proper representativeness. Inflation analysis should be conducted using DOSM's CPI data.",
+  "data_as_of": "2026-12-07 23:59",
+  "last_updated": "2026-12-08 12:00",
+  "link_csv": "https://storage.data.gov.my/pricecatcher/lookup_premise.csv",
+  "link_parquet": "https://storage.data.gov.my/pricecatcher/lookup_premise.parquet",
+  "data_source": [
+   "KPDN",
+   "DOSM"
+  ],
+  "frequency": "INFREQUENT",
+  "geography": [
+   "DISTRICT"
+  ],
+  "dataset_begin": 2022,
+  "dataset_end": 2025,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "lookup_item": {
+  "title_en": "PriceCatcher: Item Lookup",
+  "title_ms": "PriceCatcher: Jadual Carian Barangan",
+  "description_en": "Lookup table, to be left-joined against item code in the main PriceCatcher data.",
+  "description_ms": "Jadual carian, untuk dipadankan (left-join) dengan kod barang (item code) dalam dataset PriceCatcher utama.",
+  "methodology_en": " Prices are collected and verified by groundstaff on a daily basis, with over 2 million prices collected every month.",
+  "caveat_en": "This data is collected for the purpose of price surveillance, and is excellent for high-frequency analysis of specific items in specific locations. Inflation surveillance requires a different approach, in particular to ensure proper representativeness. Inflation analysis should be conducted using DOSM's CPI data.",
+  "data_as_of": "2026-12-17 23:59",
+  "last_updated": "2026-12-17 23:59",
+  "link_csv": "https://storage.data.gov.my/pricecatcher/lookup_item.csv",
+  "link_parquet": "https://storage.data.gov.my/pricecatcher/lookup_item.parquet",
+  "data_source": [
+   "KPDN",
+   "DOSM"
+  ],
+  "frequency": "INFREQUENT",
+  "geography": [
+   "DISTRICT"
+  ],
+  "dataset_begin": 2022,
+  "dataset_end": 2026,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "ridership_od_rapidrail_daily": {
+  "title_en": "Daily Origin-Destination Ridership: Rapid Rail (KV)",
+  "title_ms": "Penumpang Asal-Destinasi Harian: Rapid Rail (KV)",
+  "description_en": "Daily origin-destination ridership data covering the entire Rapid Rail network in the Klang Valley. The table provides a brief preview of the data, but you may download the data in full.",
+  "description_ms": "Data penumpang asal-destinasi harian untuk jaringan Rapid Rail di Lembah Klang. Jadual memberikan pratonton kepada set data, tetapi anda boleh memuat turun set data penuh.",
+  "methodology_en": "This dataset is derived from anonymous transactional data generated by Rapid's tap-in-tap-out system, which governs the gates at all rail stations in the Klang Valley. The origin-destination totals are calculated by summing passenger counts across all station-station pairs at daily frequency.",
+  "caveat_en": "Because the size of the complete dataset for each year since 2023 exceeds the row limit of Microsoft Excel (1,048,576), we recommend working with the data programatically, preferably using the parquet files provided.",
+  "data_as_of": "2026-12-16 23:59",
+  "last_updated": "2026-12-17 16:03",
+  "link_csv": "https://storage.data.gov.my/transportation/rail/rapidrail_YYYY-MM-DD_daily.csv",
+  "link_parquet": "https://storage.data.gov.my/transportation/rail/rapidrail_YYYY-MM-DD_daily.parquet",
+  "link_editions": [
+   "2026",
+   "2025",
+   "2024",
+   "2023"
+  ],
+  "data_source": [
+   "Prasarana",
+   "MOT"
+  ],
+  "frequency": "DAILY",
+  "geography": [
+   "NATIONAL",
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2023,
+  "dataset_end": 2026,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
+ },
+ "ridership_od_komuter": {
+  "title_en": "Hourly Origin-Destination Ridership: Komuter",
+  "title_ms": "Penumpang Asal-Destinasi secara Jam: Komuter",
+  "description_en": "Hourly origin-destination ridership data for the Komuter service. The table provides a brief preview of the data, but you may download the data in full.",
+  "description_ms": "Data penumpang asal-destinasi secara jam untuk perkhidmatan Komuter. Jadual memberikan pratonton kepada set data, tetapi anda boleh memuat turun set data penuh.",
+  "methodology_en": "This dataset is derived from anonymous transactional data generated by the KTMB Integrated Ticketing System (KITS). The origin-destination totals are calculated by summing passenger counts across all station-station pairs at hourly frequency. This data represents the most 'raw' form of the data provided by KTMB to support national open data, and is the single source of truth from which all other Komuter ridership datasets are derived.",
+  "caveat_en": "Because the size of the complete dataset from 2023 onwards exceeds the row limit of Microsoft Excel (1,048,576), we recommend working with the data programatically, preferably using the parquet files provided.",
+  "data_as_of": "2026-12-16 23:59",
+  "last_updated": "2026-12-17 03:31",
+  "link_csv": "https://storage.data.gov.my/transportation/ktmb/komuter_YYYY-MM-DD.csv",
+  "link_parquet": "https://storage.data.gov.my/transportation/ktmb/komuter_YYYY-MM-DD.parquet",
+  "link_editions": [
+   "2026",
+   "2025",
+   "2024",
+   "2023"
+  ],
+  "data_source": [
+   "KTMB",
+   "MOT"
+  ],
+  "frequency": "DAILY",
+  "geography": [
+   "NATIONAL",
+   "STATE",
+   "DISTRICT"
+  ],
+  "dataset_begin": 2023,
+  "dataset_end": 2025,
+  "_meta_commit": "a7c37c04e0b6afeed47147e13a1ab53c3f0a95ba"
  }
 }
