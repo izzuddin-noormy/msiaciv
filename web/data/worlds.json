@@ -1,0 +1,13 @@
+{
+  "about": "AI world models of cities, made with World Labs' Atlas from the map's City View (atlas/build-world.mjs writes this file). status: planned while a world is being made; splat: the .spz file the viewer loads; camera: the City View camera Atlas estimated (Y-up, looking along -Z), where the viewer starts; target: the middle of the scene.",
+  "worlds": [
+    {
+      "city": "1401",
+      "slug": "kuala-lumpur",
+      "title": "Aerial skyline",
+      "status": "planned",
+      "source": "City View",
+      "model": "World Labs Atlas"
+    }
+  ]
+}

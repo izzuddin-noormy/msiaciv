@@ -124,6 +124,13 @@ such as Claude can drive it too.
 Your data stays in the server's own folder (`msiaciv-data/`). The public map reads it only while your browser is
 connected, and nothing is uploaded to msiaciv.vercel.app.
 
+## AI world models (in progress)
+
+Click a city and **View AI world model** opens a 3D world of it that you can walk around, made by
+[World Labs' Atlas](https://docs.atlas.worldlabs.ai) from the map's own City View and drawn with
+[Spark](https://sparkjs.dev). Each world is built once with [`atlas/`](atlas/README.md) and shipped as a `.spz` file,
+so the site holds no API key. Kuala Lumpur, as an aerial skyline, is the first world being built.
+
 ## Quick start
 
 ```bash

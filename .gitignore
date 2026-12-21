@@ -11,3 +11,6 @@ dist/
 usaciv.zip
 node_modules/
 msiaciv-data/
+atlas/.atlas-key
+atlas/worlds/*/state.json
+atlas/worlds/*/*.request.json
