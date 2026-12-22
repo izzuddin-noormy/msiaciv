@@ -138,7 +138,7 @@ def look_at(pos, target):
     return r, u, f, q
 
 
-def cameras(n_low, n_high, dist, target):
+def cameras(n_low, n_high, dist, target, n_mid=0, n_near=0):
     out = []
     # the first camera is the viewer's opening shot: from the south, looking north over the centre
     for k in range(n_low):
@@ -147,6 +147,13 @@ def cameras(n_low, n_high, dist, target):
     for k in range(n_high):
         a = math.radians(90 + 45 + 360 * k / n_high)
         out.append((dist * 0.92, 48.0, a))
+    # closer rings, so the world stays sharp when you fly in: about 2 km and 1 km out (at real scale), lower down
+    for k in range(n_mid):
+        a = math.radians(90 + 15 + 360 * k / n_mid)
+        out.append((dist * 0.42, 24.0, a))
+    for k in range(n_near):
+        a = math.radians(90 + 360 * k / n_near)
+        out.append((dist * 0.24, 40.0, a))
     cams = []
     for d, el, az in out:
         e = math.radians(el)
@@ -169,7 +176,7 @@ def main(a):
     fx = (W_IMG / 2) / math.tan(math.radians(HFOV / 2))
     target = [0.0, 120.0, 0.0]
     frames, previews = [], []
-    for k, pos in enumerate(cameras(a.low, a.high, a.dist, target)):
+    for k, pos in enumerate(cameras(a.low, a.high, a.dist, target, a.mid, a.near)):
         r, u, f, q = look_at(pos, target)
         (tmp / "p.txt").write_text(" ".join(map(str, [*pos, *r, *u, *f, fx, fx, W_IMG / 2, H_IMG / 2, W_IMG, H_IMG])))
         subprocess.run([str(exe), str(tmp / "hm.f32"), str(nx), str(nz), str(x0), str(z0), str(CELL), str(tmp / "p.txt"), str(tmp / "d.f32")], check=True)
@@ -211,6 +218,8 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True)
     ap.add_argument("--low", type=int, default=8, help="cameras around the city at 27° elevation")
     ap.add_argument("--high", type=int, default=4, help="cameras at 48° elevation")
+    ap.add_argument("--mid", type=int, default=12, help="cameras about 2 km out, at 24° elevation")
+    ap.add_argument("--near", type=int, default=12, help="cameras about 1.2 km out, at 40° elevation (above the roofs, looking into the streets)")
     ap.add_argument("--dist", type=float, default=5000, help="camera distance from the centre, metres")
     ap.add_argument("--seed", type=int, default=7)
     main(ap.parse_args())

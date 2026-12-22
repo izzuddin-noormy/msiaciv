@@ -6,10 +6,10 @@
       "slug": "kuala-lumpur",
       "title": "Aerial skyline",
       "status": "ready",
-      "quality": "draft",
+      "quality": "refined",
       "source": "Data blockout, City View style",
       "model": "World Labs Atlas",
-      "splat": "worlds/kuala-lumpur/draft.spz",
+      "splat": "worlds/kuala-lumpur/refined.spz",
       "camera": {
         "position": [
           0,
