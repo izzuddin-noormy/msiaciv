@@ -1,7 +1,8 @@
 // AI world model: a walk-around 3D world of a city, made with World Labs' Atlas and shown with Spark.js.
 //
 //   * web/data/worlds.json lists the worlds that exist (atlas/build-world.mjs writes it). A city with a world gets a
-//     "View AI world model" button in its quick panel; a city whose world is still being made gets a disabled one.
+//     "View AI world model" button in its City View, its quick panel and the panels of its states; a city whose
+//     world is still being made gets a disabled one.
 //   * The viewer (viewer.js) is a full-screen overlay. three.js and Spark load only when it first opens, from
 //     web/vendor/, so the map itself downloads nothing extra.
 //   * The worlds are built once, offline, and shipped as .spz files: no API key is in the page and nobody pays per
@@ -51,34 +52,61 @@ export async function install(app) {
     viewer.openWorld(world);
   }
 
-  function addButton(city) {
-    const world = worlds.get(String(city.id));
-    const head = app.panels.element?.querySelector(".cp-head");
-    if (!world || !head || head.querySelector(".wm-open")) return;
-    const ready = world.status !== "planned" && world.splat;
+  function button(city, world, { named = false } = {}) {
+    const ready = world.status !== "planned" && !!world.splat;
     const b = document.createElement("button");
     b.type = "button";
     b.className = "wm-open";
+    b.dataset.city = city.id;
     b.disabled = !ready;
+    const place = named ? `<span>${esc(city.name)}</span> · ` : "";
     const sub = ready
-      ? `<span>${esc(world.title || "")}</span> · <span>World Labs Atlas</span>`
-      : "<span>Being built with World Labs Atlas</span>";
+      ? `${place}<span>${esc(world.title || "")}</span> · <span>World Labs Atlas</span>`
+      : `${place}<span>Being built with World Labs Atlas</span>`;
     b.innerHTML = `<span aria-hidden="true">${icon("globe", "◈", { size: 15 })}</span><span>View AI world model<small>${sub}</small></span>${ready ? '<span class="wm-go" aria-hidden="true">›</span>' : ""}`;
     b.title = ready
       ? `Walk around an AI-generated 3D world of ${city.name}, made by World Labs' Atlas from the map's City View`
       : `The AI world of ${city.name} isn't finished yet`;
     if (ready) b.onclick = () => open({ ...world, cityName: city.name });
-    head.appendChild(b);
+    return b;
   }
 
-  // Wrap the quick city panel (after City View has wrapped it, so both buttons appear).
-  const prev = app.panels.city;
-  app.panels.city = (city, ctx) => {
-    prev(city, ctx);
-    if (app.mode !== "city") addButton(city);
+  // Where the button belongs right now:
+  //   * City View (a click on a city's banner opens it directly): its header;
+  //   * the quick city panel (search, links, lists, or after leaving City View): its header;
+  //   * a state's panel (a click on a plain hex selects the state): the worlds of cities in that state, by name.
+  const abbr = (st) => st?.abbr || st?.code || st?.usps;
+  function wanted() {
+    const sel = app.state.selectedCity;
+    if (app.mode === "city") return { head: document.querySelector(".cv-dock .cv-head"), cities: sel ? [sel] : [], named: false };
+    const panel = app.panels.element;
+    if (!panel || panel.hidden) return null;
+    const head = panel.querySelector(".cp-head");
+    if (panel.dataset.kind === "city") return { head, cities: sel ? [sel] : [], named: false };
+    if (panel.dataset.kind === "state") {
+      const code = abbr(app.data.states[app.state.selectedState]);
+      return { head, named: true, cities: [...worlds.keys()].map((id) => app.cityById.get(id)).filter((c) => c && code && c.states?.includes(code)) };
+    }
+    return null;
+  }
+  function sync() {
+    const w = wanted();
+    if (!w?.head) return;
+    const list = w.cities.filter((c) => worlds.has(String(c.id)));
+    const have = [...w.head.querySelectorAll(".wm-open")];
+    if (have.length === list.length && have.every((b, k) => b.dataset.city === String(list[k].id))) return;
+    have.forEach((b) => b.remove());
+    for (const c of list) w.head.appendChild(button(c, worlds.get(String(c.id)), w));
+  }
+  // Panels are redrawn from several places (selection, links, entering and leaving City View), so follow the page
+  // itself instead of wrapping each caller: at most one cheap check per frame, and only after something changed.
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; sync(); });
   };
-  // A city panel opened before this extension installed (a #city= link) gets its button now.
-  const sel = app.state?.selectedCity;
-  if (sel && app.mode !== "city") addButton(sel);
+  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+  sync();
   app.worldModels = { worlds, open };
 }

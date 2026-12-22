@@ -429,6 +429,7 @@ export function render(el, m, h) {
 
   // Member counties arrive with counties.json (loaded once, on demand).
   const host = el.querySelector("[data-counties]");
+  if (!host) return;
   Promise.resolve(h.loadCounties()).then((data) => {
     if (host.isConnected) host.innerHTML = countiesTable(m, data);
   }, () => { if (host.isConnected) host.innerHTML = `<p class="muted cv-note">District table not available.</p>`; });
