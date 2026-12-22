@@ -353,7 +353,7 @@ const PHRASES = {
   "Click or drag to jump": "Klik atau seret untuk melompat", "Press / or Ctrl K to search": "Tekan / atau Ctrl K untuk mencari",
   "Panels": "Panel", "Details": "Butiran", "Open City View": "Buka Paparan Bandar", "View AI world model": "Lihat model dunia AI",
   "Being built with World Labs Atlas": "Sedang dibina dengan World Labs Atlas", "Aerial skyline": "Latar langit dari udara",
-  "Drag to orbit · scroll to zoom · right-drag to pan · Esc to close": "Seret untuk berputar · skrol untuk zum · seret klik kanan untuk menganjak · Esc untuk tutup",
+  "Drag to turn · W A S D to move · scroll to zoom · double-click to fly there · Esc to close": "Seret untuk berpusing · W A S D untuk bergerak · skrol untuk zum · klik dua kali untuk terbang ke situ · Esc untuk tutup",
   "Loading the world…": "Memuatkan dunia…", "The 3D viewer could not load.": "Pemapar 3D tidak dapat dimuatkan.",
   "The world could not load.": "Dunia ini tidak dapat dimuatkan.",
  "Open the city screen": "Buka skrin bandar",
