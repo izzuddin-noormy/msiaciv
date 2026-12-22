@@ -22,6 +22,8 @@ export function setLang(l) {
 
 // --- whole sentences / texts -----------------------------------------------------------------------------------
 const SENTENCES = {
+  "An AI-generated 3D world, made by World Labs' Atlas from this map's City View.": "Dunia 3D yang dijana AI, dibuat oleh Atlas daripada World Labs berdasarkan Paparan Bandar peta ini.",
+  "It is an artist's impression, not a survey of the real city.": "Ia gambaran artis, bukan tinjauan bandar sebenar.",
   // About / Almanac
   "About this map": "Tentang peta ini",
   "How it's built": "Cara ia dibina",
@@ -354,7 +356,7 @@ const PHRASES = {
   "Drag to orbit · scroll to zoom · right-drag to pan · Esc to close": "Seret untuk berputar · skrol untuk zum · seret klik kanan untuk menganjak · Esc untuk tutup",
   "Loading the world…": "Memuatkan dunia…", "The 3D viewer could not load.": "Pemapar 3D tidak dapat dimuatkan.",
   "The world could not load.": "Dunia ini tidak dapat dimuatkan.",
-  "An AI-generated 3D world, made by World Labs' Atlas from this map's City View. It is an artist's impression, not a survey of the real city.": "Dunia 3D yang dijana AI, dibuat oleh Atlas daripada World Labs berdasarkan Paparan Bandar peta ini. Ia gambaran artis, bukan tinjauan bandar sebenar.", "Open the city screen": "Buka skrin bandar",
+ "Open the city screen": "Buka skrin bandar",
   "Open that state": "Buka negeri itu", "Advisors": "Penasihat", "All advisors": "Semua penasihat", "Your council": "Majlis anda",
   "Council": "Majlis", "Explore the data": "Teroka data", "Explore": "Teroka", "Your own questions": "Soalan anda sendiri",
   // yields & national
