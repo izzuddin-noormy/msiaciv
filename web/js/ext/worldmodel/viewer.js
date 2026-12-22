@@ -70,6 +70,12 @@ export async function openWorld(world) {
   const controls = new OrbitControls(camera, canvas);
   controls.target.copy(target);
   controls.enableDamping = true;
+  // Stay above the model: an aerial world has nothing to see from below its base, only haze.
+  const d0 = camera.position.distanceTo(target);
+  controls.minPolarAngle = 0.05;
+  controls.maxPolarAngle = (world.maxPolarDeg ?? 68) * Math.PI / 180;
+  controls.minDistance = d0 * 0.35;
+  controls.maxDistance = d0 * 1.6;
   controls.update();
 
   const resize = () => {

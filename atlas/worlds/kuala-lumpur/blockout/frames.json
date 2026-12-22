@@ -1,0 +1,402 @@
+{
+  "city": "1401",
+  "name": "Kuala Lumpur",
+  "target": [
+    0.0,
+    120.0,
+    0.0
+  ],
+  "metresPerHexRadius": 500.0,
+  "seed": 7,
+  "tiles": 253,
+  "city_hexes": 38,
+  "blocks": 674,
+  "landmarks": [
+    {
+      "name": "Petronas Twin Towers",
+      "x": 331,
+      "z": -849,
+      "height": 452
+    },
+    {
+      "name": "Petronas Twin Towers",
+      "x": 421,
+      "z": -849,
+      "height": 452
+    },
+    {
+      "name": "Merdeka 118",
+      "x": -923,
+      "z": -39,
+      "height": 679
+    },
+    {
+      "name": "KL Tower",
+      "x": -430,
+      "z": -889,
+      "height": 421
+    }
+  ],
+  "frames": [
+    {
+      "depth": "depth-00.png",
+      "zMin": 3199.636474609375,
+      "zMax": 13528.611328125,
+      "coverage": 0.996,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            0.0,
+            2389.952,
+            4455.033
+          ],
+          "quaternion": [
+            -0.233445,
+            0.0,
+            0.0,
+            0.97237
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "depth": "depth-01.png",
+      "zMin": 2996.5546875,
+      "zMax": 13706.0009765625,
+      "coverage": 0.981,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            -3150.184,
+            2389.952,
+            3150.184
+          ],
+          "quaternion": [
+            -0.215675,
+            -0.37211,
+            -0.089336,
+            0.898353
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "depth": "depth-02.png",
+      "zMin": 3072.6123046875,
+      "zMax": 13242.947265625,
+      "coverage": 0.989,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            -4455.033,
+            2389.952,
+            0.0
+          ],
+          "quaternion": [
+            -0.165071,
+            -0.687569,
+            -0.165071,
+            0.687569
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "depth": "depth-03.png",
+      "zMin": 3119.28759765625,
+      "zMax": 13706.0009765625,
+      "coverage": 0.981,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            -3150.184,
+            2389.952,
+            -3150.184
+          ],
+          "quaternion": [
+            0.089336,
+            0.898353,
+            0.215675,
+            -0.37211
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "depth": "depth-04.png",
+      "zMin": 3129.80322265625,
+      "zMax": 13528.611328125,
+      "coverage": 0.996,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            -0.0,
+            2389.952,
+            -4455.033
+          ],
+          "quaternion": [
+            0.0,
+            0.97237,
+            0.233445,
+            -0.0
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "depth": "depth-05.png",
+      "zMin": 3131.47021484375,
+      "zMax": 13706.0009765625,
+      "coverage": 0.981,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            3150.184,
+            2389.952,
+            -3150.184
+          ],
+          "quaternion": [
+            -0.089336,
+            0.898353,
+            0.215675,
+            0.37211
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "depth": "depth-06.png",
+      "zMin": 3105.7373046875,
+      "zMax": 13242.947265625,
+      "coverage": 0.989,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            4455.033,
+            2389.952,
+            -0.0
+          ],
+          "quaternion": [
+            -0.165071,
+            0.687569,
+            0.165071,
+            0.687569
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "depth": "depth-07.png",
+      "zMin": 3130.5537109375,
+      "zMax": 13706.0009765625,
+      "coverage": 0.981,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            3150.184,
+            2389.952,
+            3150.184
+          ],
+          "quaternion": [
+            -0.215675,
+            0.37211,
+            0.089336,
+            0.898353
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "depth": "depth-08.png",
+      "zMin": 3467.85595703125,
+      "zMax": 6604.3076171875,
+      "coverage": 1.0,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            -2176.475,
+            3538.466,
+            2176.475
+          ],
+          "quaternion": [
+            -0.375776,
+            -0.349599,
+            -0.155651,
+            0.844006
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "depth": "depth-09.png",
+      "zMin": 3395.78173828125,
+      "zMax": 6672.52099609375,
+      "coverage": 1.0,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            -2176.475,
+            3538.466,
+            -2176.475
+          ],
+          "quaternion": [
+            0.155651,
+            0.844006,
+            0.375776,
+            -0.349599
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "depth": "depth-10.png",
+      "zMin": 3481.75634765625,
+      "zMax": 6672.52099609375,
+      "coverage": 1.0,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            2176.475,
+            3538.466,
+            -2176.475
+          ],
+          "quaternion": [
+            -0.155651,
+            0.844006,
+            0.375776,
+            0.349599
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "depth": "depth-11.png",
+      "zMin": 3571.40234375,
+      "zMax": 6672.52099609375,
+      "coverage": 1.0,
+      "camera": {
+        "extrinsics": {
+          "position": [
+            2176.475,
+            3538.466,
+            2176.475
+          ],
+          "quaternion": [
+            -0.375776,
+            0.349599,
+            0.155651,
+            0.844006
+          ],
+          "coordinateSystem": "rub"
+        },
+        "intrinsics": {
+          "fx": 1154.5905633737111,
+          "fy": 1154.5905633737111,
+          "cx": 640.0,
+          "cy": 360.0,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    }
+  ]
+}

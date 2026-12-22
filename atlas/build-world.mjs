@@ -32,13 +32,18 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) =>
 }, []));
 if (!args.city || !args.slug) {
   console.log("usage: node atlas/build-world.mjs --city <id> --slug <name> [--title <text>] [--quality draft|refined]\n" +
-    "       [--prompt <scene description>] [--views 8] [--turn 10] [--stop pose|views|splats] [--dry-run]");
+    "       [--mode chisel] [--prompt <scene description>] [--views 8] [--turn 10] [--stop pose|views|chisel] [--dry-run]");
   process.exit(1);
 }
 const QUALITY = args.quality === "refined" ? "refined" : "draft";
 const DIR = path.join(HERE, "worlds", args.slug);
 const STATE = path.join(DIR, "state.json");
-const PROMPT = typeof args.prompt === "string" ? args.prompt :
+const PROMPT = typeof args.prompt === "string" ? args.prompt : args.mode === "chisel" ?
+  "An aerial diorama of Kuala Lumpur in a warm hand-painted illustrated style: raised green hexagonal tiles with " +
+  "thin grooves between them, a dense cluster of modern glass skyscrapers at the centre, slender twin towers with " +
+  "stepped tops, a very tall tapering spire tower, a telecom tower with a round pod on a small forested hill, low " +
+  "red-roofed houses, mosques with domes, trees, winding roads and rail lines, soft warm afternoon light, gentle " +
+  "haze in the distance. No people, no text, no labels." :
   "A high aerial view over a hand-painted diorama map of Kuala Lumpur: green hexagonal tiles carrying small " +
   "illustrated buildings, a domed palace, mosques with minarets, clusters of towers, trees, hills and roads, " +
   "the sea along the west coast, soft warm daylight.";
@@ -182,6 +187,8 @@ async function main() {
     await save(state);
   }
 
+  if (args.mode === "chisel") return chisel(state, files);
+
   // 2. pose
   const poseBody = { frames: files.map((f) => ({ imageAsset: state.assets[f] })), targetResolution: GRID };
   const pose = state.pose?.response || (await task("images2PosedRGBD", poseBody, state, "pose"));
@@ -207,6 +214,52 @@ async function main() {
   const splats = state[stage]?.response || (await task("posedImages2Splats", splatBody, state, stage));
   if (!splats) return done(state);
 
+  return publish(state, splats, frames[0].camera, centre);
+}
+
+// --mode chisel: Atlas paints a 3D blockout made from the map's data (atlas/blockout.py), styled after the City View.
+async function chisel(state, files) {
+  const bdir = path.join(DIR, "blockout");
+  const meta = JSON.parse(await readFile(path.join(bdir, "frames.json"), "utf8"));
+  state.depth ||= {};
+  for (const f of meta.frames) {
+    if (state.depth[f.depth]) continue;
+    const buf = await readFile(path.join(bdir, f.depth));
+    if (DRY) { state.depth[f.depth] = { assetId: `dry_${f.depth}` }; continue; }
+    const a = await call("POST", "/assets", { asset: { displayName: `${args.slug}-${f.depth}`, base64: buf.toString("base64") } },
+      { idem: `${args.slug}-upload-${createHash("sha256").update(buf).digest("hex").slice(0, 24)}` });
+    state.depth[f.depth] = { assetId: a.id };
+    log(`uploaded ${f.depth} → ${a.id}`);
+    await save(state);
+  }
+  // The blockout is in metres at city scale (kilometres away); Atlas works at room-to-street scale, so the scene is
+  // shrunk uniformly (--units, default 0.02: a 6 km city becomes a 120 m model). A log-depth PNG only encodes depth
+  // relative to zMin and zMax, so scaling them with the cameras keeps the same pixels valid.
+  const k = Number(args.units) || 0.02;
+  const scaled = (cam) => ({ ...cam, extrinsics: { ...cam.extrinsics, position: cam.extrinsics.position.map((v) => v * k) } });
+  const pick = meta.frames.slice(0, Number(args.frames) || meta.frames.length);
+  const body = {
+    targetFrames: pick.map((f) => ({
+      camera: scaled(f.camera),
+      depth: { logDepthAsset: state.depth[f.depth], zMin: f.zMin * k, zMax: f.zMax * k },
+    })),
+    prompt: PROMPT,
+    enhancePrompt: false,
+    styleReferenceImageAsset: state.assets[files[0]],
+    returnDepth: true,
+    modelParameters: { seed: Number(args.seed) || 42 },
+  };
+  const painted = state.chisel?.response || (await task("atlasChisel", body, state, "chisel"));
+  if (args.stop === "chisel" || !painted) return done(state);
+  const splatBody = { posedFrames: painted.frames.map(posed), prompt: PROMPT, enhancePrompt: false };
+  if (QUALITY === "draft") splatBody.refine = false;
+  const stage = `chisel-splats-${QUALITY}`;
+  const splats = state[stage]?.response || (await task("posedImages2Splats", splatBody, state, stage));
+  if (!splats) return done(state);
+  return publish(state, splats, scaled(meta.frames[0].camera), meta.target.map((v) => v * k));
+}
+
+async function publish(state, splats, camera, centre) {
   // 5. publish
   const best = splats.draftSplat || Object.entries(splats.refinedSplats || {}).sort((a, b) => Number(b[0]) - Number(a[0]))[0]?.[1];
   if (!best) throw new Error(`No splat in the response: ${JSON.stringify(splats).slice(0, 400)}`);
@@ -219,14 +272,15 @@ async function main() {
   await writeFile(out, Buffer.from(await res.arrayBuffer()));
   log(`wrote ${path.relative(ROOT, out)} (${((await stat(out)).size / 1e6).toFixed(1)} MB)`);
 
-  const intr = frames[0].camera.intrinsics;
+  const intr = camera.intrinsics;
   const entry = {
     city: String(args.city), slug: args.slug, title: typeof args.title === "string" ? args.title : "AI world model",
-    status: "ready", quality: QUALITY, source: "City View", model: "World Labs Atlas",
+    status: "ready", quality: QUALITY, source: args.mode === "chisel" ? "Data blockout, City View style" : "City View",
+    model: "World Labs Atlas",
     splat: `worlds/${args.slug}/${QUALITY}.spz`,
     camera: {
-      position: frames[0].camera.extrinsics.position,
-      quaternion: frames[0].camera.extrinsics.quaternion,
+      position: camera.extrinsics.position,
+      quaternion: camera.extrinsics.quaternion,
       fovY: (2 * Math.atan(intr.height / (2 * intr.fy)) * 180) / Math.PI,
     },
     target: centre,

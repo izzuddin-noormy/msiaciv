@@ -12,7 +12,26 @@ capture_city.py  ──►  input/*.png  ──►  build-world.mjs  ──►  
 (City View shots)                       (Atlas tasks)          + web/data/worlds.json
 ```
 
-## What Atlas does
+## Two ways to build
+
+- **From the City View** (`--mode` left out): Atlas poses the City View shots and builds around them. The City View is
+  a flat painting seen from straight above, so the result is a flat board with little height. Kept for reference.
+- **From a data blockout** (`--mode chisel`, used for Kuala Lumpur): `blockout.py` turns the city's hexes into a 3D
+  diorama from the map's own data (raised hex tiles; building blocks whose number follows the built-up share and whose
+  height follows population density; the terrain; for Kuala Lumpur, approximate shapes of the Petronas Twin Towers,
+  Merdeka 118 and KL Tower) and renders its depth from 12 cameras circling the city. Atlas's `atlasChisel` paints
+  those views from the depth alone, styled after the City View, then `posedImages2Splats` builds the 3D world.
+
+```bash
+python3 atlas/blockout.py 1401 --out atlas/worlds/kuala-lumpur/blockout     # check blockout/preview.png
+node atlas/build-world.mjs --city 1401 --slug kuala-lumpur --title "Aerial skyline" --mode chisel --quality draft
+```
+
+The blockout is built in metres at city scale. Atlas works best at a much smaller scale, so the cameras and depths are
+shrunk by `--units` (default 0.02, so a 6 km city becomes a 120 m model) before they are sent. At full scale the
+same request failed.
+
+## What Atlas does (City View mode)
 
 Atlas has no single "make a world" call. `build-world.mjs` chains four of its tasks:
 
@@ -58,6 +77,10 @@ rate card in the Atlas platform.
 | `--turn` | 10 | Degrees between the generated cameras. Larger turns show more, but Atlas invents more. |
 | `--stop pose\|views` | (none) | Stops after that step, to check its output in `atlas/worlds/<slug>/state.json` |
 | `--dry-run` | off | Writes each request to `atlas/worlds/<slug>/*.request.json` without calling Atlas |
+| `--mode chisel` | off | Paints the data blockout in `atlas/worlds/<slug>/blockout/` instead of posing the City View |
+| `--units` | 0.02 | Chisel mode: scale applied to the blockout's cameras and depths |
+| `--frames` | all | Chisel mode: send only the first N views (a cheap test) |
+| `--seed` | 42 | Chisel mode: Atlas's random seed. Change it for another take with the same layout. |
 
 Each step's operation and result are saved in `atlas/worlds/<slug>/state.json` (git-ignored, because it holds
 signed download links). A rerun waits on an operation that is still running instead of starting a new one, and every
